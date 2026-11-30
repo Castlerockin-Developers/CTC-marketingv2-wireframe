@@ -45,7 +45,7 @@ export function GuideList() {
       <p className={`${tw.cap} text-center`} style={{ marginTop: 12 }} aria-live="polite">{cat === 'All' && !q ? '' : `${n} guide${n === 1 ? '' : 's'} shown`}</p>
       {featShown && (
         <article className="grid grid-cols-[7fr_5fr] gap-0 bg-white border border-l200 rounded-[20px] overflow-hidden m:grid-cols-[1fr] m:rounded-2xl" style={{ marginTop: 32 }}>
-          <Frame className="!border-0 !rounded-none !min-h-[360px] m:!min-h-[200px]" src={`/images/guides/${POST_SLUG}.jpg`} alt="Study desk with a laptop showing a timed aptitude test and a handwritten weekly placement checklist" />
+          <Frame className="!border-0 !rounded-none !min-h-[360px] m:!min-h-[200px]" src={`/images/guides/${POST_SLUG}.jpg`} alt="Study desk by a window at sunrise with a desk calendar, clock, mock test sheets and an interview preparation notebook" />
           <div className="p-10 flex flex-col justify-center gap-3.5 m:p-6">
             <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bGold}`}>Featured</span>{FEATURED.cats.map((c) => <span className={`${tw.badge} ${tw.bV}`} key={c}>{c}</span>)}</div>
             <h2 className={tw.h3}>{FEATURED.title}</h2><p className={tw.sm}>{FEATURED.summary}</p>

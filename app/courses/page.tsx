@@ -20,7 +20,7 @@ export default function CoursesHub() {
       ] }}
       band={{ h: 'Pick one course and start tonight', p: 'Short lessons, practice after every module, placement problems at the end.', cta: ['Start a free course', APP_URL], link: ['Compare plans', '/pricing/'] }}
       sticky={['Placement courses', 'First modules free', 'Start free', APP_URL]}>
-      <PageBanner art="/images/art/rooftop.webp" pos="20% 75%" eyebrow="Courses" h1="Courses built for placements"
+      <PageBanner art="/images/art/courses.webp" pos="50% 50%" eyebrow="Courses" h1="Courses built for placements"
         sub="Learn a language or brush up aptitude with short lessons and practice after every module. Each course ends with placement-style problems."
         cta={['Start a free course', APP_URL]} crumb={<Crumb items={[['Home', '/'], ['Courses']]} />} />
 

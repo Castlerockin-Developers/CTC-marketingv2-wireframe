@@ -73,7 +73,7 @@ export default function Home() {
       <Main>
         {/* 1 ---------- hero: painted campus, one filled button ---------- */}
         <section className="px-4 pt-2 m:px-2" data-hide-sticky>
-          <Art src="/images/art/campus.webp" pos="50% 100%" eager className="flex min-h-[min(88vh,860px)] items-start justify-center m:min-h-[680px]"
+          <Art src="/images/art/hero.webp" pos="50% 70%" eager className="flex min-h-[min(88vh,860px)] items-start justify-center m:min-h-[680px]"
             shade="bg-[linear-gradient(180deg,rgba(10,24,70,.5)_0%,rgba(10,24,70,.34)_55%,rgba(10,24,70,0)_85%)]">
             <div className="max-w-[920px] px-6 pt-[104px] text-center text-white m:pt-14">
               <p className="text-[15px] font-medium text-white/85">For engineering students in India</p>
@@ -155,7 +155,7 @@ export default function Home() {
           <JourneyBar items={[['Learn and practise', 'practise'], ['Prove it under test conditions', 'prove'], ['Get your CTC Score', 'ctc-score']]} />
           <div className={tw.wrap}>
             <section id="practise" className="scroll-mt-36 pt-24">
-              <ChapterHead n="01" art="/images/art/rooftop.webp" title="Practise like it’s the real test" sub="Take courses, drill topics and work through company prep in your browser, any time." cta={['Start practising free', APP_URL]} />
+              <ChapterHead n="01" art="/images/art/practise.webp" title="Practise like it’s the real test" sub="Take courses, drill topics and work through company prep in your browser, any time." cta={['Start practising free', APP_URL]} />
               <Feature h="Practice that matches real tests" p="Company prep follows the patterns recruiters use, including Capgemini’s game-based challenges you can actually play." link={['See company prep', '/prep/']}>
                 <FeatureTabs tabs={[
                   { title: 'Company patterns', body: 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free sample and full mocks.', visual: <PracticeWin /> },
@@ -167,7 +167,7 @@ export default function Home() {
             </section>
 
             <section id="prove" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="02" art="/images/art/lake.webp" title="Sit the test before the test" sub="Sit timed, AI-proctored tests on Windows, macOS or Linux, so the real test feels familiar." cta={['Get the desktop app', DOWNLOAD_URL]} />
+              <ChapterHead n="02" art="/images/art/proctored.webp" title="Sit the test before the test" sub="Sit timed, AI-proctored tests on Windows, macOS or Linux, so the real test feels familiar." cta={['Get the desktop app', DOWNLOAD_URL]} />
               <Feature h="Test conditions, not just questions" p="Proctored mocks in the desktop app train you for timers, camera checks and locked screens.">
                 <FeatureTabs tabs={[
                   { title: 'Proctored mock tests', body: 'Full timed mocks with AI monitoring in a secure window.', visual: <ProctorWin /> },
@@ -185,7 +185,7 @@ export default function Home() {
             </section>
 
             <section id="ctc-score" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="03" art="/images/art/campus.webp" title="Know when you’re ready" sub="Your CTC Score runs from 0 to 10. Instead of telling a recruiter you’re ready, you can show them." cta={['Get my CTC Score', APP_URL]} />
+              <ChapterHead n="03" art="/images/art/ready.webp" title="Know when you’re ready" sub="Your CTC Score runs from 0 to 10. Instead of telling a recruiter you’re ready, you can show them." cta={['Get my CTC Score', APP_URL]} />
               <div className="mt-28 grid grid-cols-[6fr_5fr] items-center gap-14 m:mt-20 m:grid-cols-1 m:gap-10">
                 <div>
                   <h3 data-blur className="font-head text-[34px] font-bold leading-[42px] tracking-[-.02em] text-ink m:text-[26px] m:leading-[32px]">One number that shows how placement-ready you are</h3>
@@ -247,7 +247,7 @@ export default function Home() {
 
         {/* 8 ---------- student stories: glass over painted art (placeholder quotes) ---------- */}
         <section className="px-4 pt-4 m:px-2">
-          <Art src="/images/art/lake.webp" shade="bg-[rgba(6,12,36,.62)]" className="py-sec">
+          <Art src="/images/art/stories.webp" shade="bg-[rgba(6,12,36,.62)]" className="py-sec">
             <div className={tw.wrap}>
               <h2 data-blur className="mx-auto max-w-[760px] text-center font-head text-h2 font-bold tracking-[-.02em] text-white">Students who prepared with Crack The Campus</h2>
               <div className="mt-14 grid grid-cols-3 gap-5 m:grid-cols-1" data-reveal="">
@@ -334,7 +334,7 @@ export default function Home() {
 
         {/* 12 ---------- closing: painted dusk, one clear action ---------- */}
         <section className="px-4 py-4 m:px-2" data-hide-sticky>
-          <Art src="/images/art/rooftop.webp" pos="50% 40%" className="flex min-h-[560px] items-center justify-center py-24 m:min-h-[480px]" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
+          <Art src="/images/art/metro.webp" pos="50% 60%" className="flex min-h-[560px] items-center justify-center py-24 m:min-h-[480px]" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
             <div className="max-w-[760px] px-6 text-center text-white">
               <h2 data-blur className="font-head text-h1 font-bold tracking-[-.02em] text-white">Your next placement test is closer than you think</h2>
               <p className="mx-auto mt-5 max-w-[560px] text-[18px] leading-7 text-white/85">Start with a free account. Practise company tests, take a proctored mock and see your CTC Score.</p>

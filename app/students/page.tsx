@@ -21,7 +21,7 @@ export default function Students() {
         ['Can I practise on my phone?', 'Yes, practice and courses work in a mobile browser. Proctored mocks and contests need the desktop app on a laptop or PC.'],
       ] }}
       band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practise company tests, take a proctored mock and see your CTC Score.', cta: ['Start practising free', APP_URL], link: ['Talk to us', '/contact/'], micro: 'Free forever plan · No credit card' }}>
-      <PageBanner art="/images/art/rooftop.webp" pos="30% 60%" eyebrow="For students" h1="Placement preparation for engineering students"
+      <PageBanner art="/images/art/students.webp" pos="50% 35%" eyebrow="For students" h1="Placement preparation for engineering students"
         sub="Whether your first drive is next month or next year, prepare in the order recruiters test you: aptitude, coding, company patterns, then interviews."
         cta={['Start practising free', APP_URL]} link={['Find your company', '#companies']} />
 

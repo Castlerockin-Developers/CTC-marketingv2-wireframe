@@ -153,7 +153,7 @@ export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: s
     <section className="px-4 py-4 m:px-2" data-hide-sticky={hide ? '' : undefined}>
       <div className="relative isolate flex min-h-[520px] items-center justify-center overflow-hidden rounded-[32px] py-24 m:min-h-[440px] m:rounded-[20px]" data-reveal="">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export; art is pre-compressed */}
-        <img src="/images/art/rooftop.webp" alt="" data-parallax loading="lazy" decoding="async" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: '50% 40%' }} />
+        <img src="/images/art/metro.webp" alt="" data-parallax loading="lazy" decoding="async" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: '50% 60%' }} />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,40,.5),rgba(8,12,40,.3)_50%,rgba(8,12,40,.6))]" />
         <div className="max-w-[760px] px-6 text-center text-white">
           <h2 className="font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>

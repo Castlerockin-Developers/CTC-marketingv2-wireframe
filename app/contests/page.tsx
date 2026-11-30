@@ -24,7 +24,7 @@ export default function Contests() {
       ] }}
       band={{ h: 'The next contest is open', p: `Code Nova 3 runs on ${CONTEST.date}. Registration is free.`, cta: ['Register free', '/contests/code-nova-3/'], link: ['Download the app', '/download/'] }}
       sticky={['Code Nova 3', 'Free to enter', 'Register free', '/contests/code-nova-3/']}>
-      <PageBanner art="/images/art/campus.webp" pos="50% 80%" eyebrow="Contests" h1="Monthly coding contests for college students"
+      <PageBanner art="/images/art/contests.webp" pos="50% 60%" eyebrow="Contests" h1="Monthly coding contests for college students"
         sub="Every month, test your skills against students from other colleges in a proctored contest. Top performers win rewards, and every finisher earns recognition on their CTC Score profile."
         cta={['Register for Code Nova 3', '/contests/code-nova-3/']} link={['Past results', '#results']} crumb={<Crumb items={[['Home', '/'], ['Contests']]} />} />
 

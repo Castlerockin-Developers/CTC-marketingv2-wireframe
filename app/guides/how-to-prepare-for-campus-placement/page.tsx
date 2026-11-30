@@ -59,7 +59,7 @@ export default function Post() {
               <p className={`${tw.lead} ${tw.heroLead}`} style={{ marginTop: 16 }}>{DESC}</p>
               <div className="flex gap-3 items-center flex-wrap text-[14.5px] text-tx3 mt-5"><span><b style={{ color: 'var(--tx)' }}>{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>8 min read</span></div>
             </div>
-            <Frame className="mt-10" src="/images/guides/how-to-prepare-for-campus-placement.jpg" eager alt="Study desk with a laptop showing a timed aptitude test and a handwritten weekly placement checklist" ratio="16/9" />
+            <Frame className="mt-10" src="/images/guides/how-to-prepare-for-campus-placement.jpg" eager alt="Study desk by a window at sunrise with a desk calendar, clock, mock test sheets and an interview preparation notebook" ratio="16/9" />
           </div></div>
         </section>
 

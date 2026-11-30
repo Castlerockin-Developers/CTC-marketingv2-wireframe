@@ -38,7 +38,7 @@ export default function Contest() {
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Register free</Btn>{cal}</div>
               <Micro className={tw.heroMicro} icon="monitor" style={{ marginTop: 16 }}>{CONTEST.date}, {CONTEST.time} IST, {CONTEST.duration}. Desktop app on Windows, macOS or Linux.</Micro>
             </div>
-            <div><Frame src="/images/contest/code-nova-3.jpg" eager alt="Code Nova 3 contest artwork: glowing code brackets around a star burst on deep indigo" ratio="4/3" /></div>
+            <div><Frame src="/images/contest/code-nova-3.jpg" eager alt="Code Nova 3: a developer typing on a keyboard in front of two monitors showing code and a contest dashboard" ratio="4/3" /></div>
           </div>
         </section>
 

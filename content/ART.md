@@ -1,21 +1,36 @@
-# Painted art series (public/images/art)
+# Site imagery (public/images)
 
-Generated with ElevenLabs (krea-3, 16:9). Keep one style anchor so the series stays consistent:
-"Wide 16:9 painterly hand-painted anime-style landscape, lush animated film background, bright Ghibli-like matte painting … Large open sky in the upper third for a headline. No text, no letters, no logos."
+Source files are the 5x artboard PNGs in `/images` (not served). Each is exported at web size:
+banners as WebP 1920px wide (quality 78), covers as JPG 1280px wide (quality 80, mozjpeg).
 
-| File | Used in | Status |
+## Banners (public/images/art)
+
+| File | Source | Used in |
 |---|---|---|
-| campus.webp | hero, "Know when you're ready" | done |
-| rooftop.webp | "Practise" chapter, closing CTA | done |
-| lake.webp | "Prove" chapter, proof bento | done |
-| hilltop.webp | to replace campus in the Score chapter | to generate |
-| aerial.webp | colleges page hero | to generate |
-| metro.webp | to replace rooftop in the closing CTA | to generate |
+| hero.webp | Artboard 32 (paper planes over the city) | homepage hero |
+| practise.webp | Artboard 16 (student coding, mountain view) | homepage chapter 01 |
+| proctored.webp | Artboard 17 (laptop with test UI by the sea) | homepage chapter 02 |
+| ready.webp | Artboard 36 (plane taking off at sunrise) | homepage chapter 03 |
+| stories.webp | Artboard 8 (students around a laptop) | homepage student stories |
+| metro.webp | Artboard 35 (metro at golden hour) | homepage closing CTA, `Band` closing CTA |
+| contests.webp | Artboard 38 (chessboard) | /contests banner |
+| courses.webp | Artboard 12 (library desk, placement prep) | /courses banner |
+| prep.webp | Artboard 22 (open-plan office) | /prep banner |
+| students.webp | Artboard 5 (students at laptops) | /students banner |
 
-Prompts still to run (free plan hit its daily limit):
-- hilltop: "Sunrise seen from a hilltop above the clouds near Bengaluru: a winding stone path climbing to a viewpoint, rocky boulders and wild grass, a sea of soft clouds below with the city skyline peeking through, golden sun on the horizon, sky in deep cerulean blue with violet and peach gradients."
-- aerial: "High aerial view of a green Indian engineering college campus in late morning: sandstone academic blocks around quadrangles, a cricket ground, tree-lined roads, a library with a dome, hostels, distant hills and a soft haze, cerulean sky with towering white cumulus clouds touched with soft violet."
-- metro: "Golden hour over a wide meadow of wildflowers on the edge of an Indian city: an elevated metro train crossing a curved concrete viaduct, a modern glass tech park in the distance with a soft glow, sky in deep blue blending to violet and warm amber with long luminous clouds."
+## Covers
 
-Export at 2K if the plan allows, then save as WebP (quality ~78, about 120–160 KB at 1360px).
+| File | Source |
+|---|---|
+| guides/how-to-prepare-for-campus-placement.jpg | Artboard 37 |
+| guides/capgemini-game-based-aptitude-test.jpg | Artboard 6 |
+| guides/what-is-a-proctored-exam.jpg | Artboard 18 |
+| guides/time-speed-distance.jpg | Artboard 23 |
+| guides/pseudo-code-questions.jpg | Artboard 2 |
+| guides/fresher-resume-format.jpg | Artboard 15 |
+| guides/hr-interview-questions.jpg | Artboard 28 |
+| guides/improve-college-placement-record.jpg | Artboard 26 |
+| guides/code-nova-2-results.jpg | Artboard 14 |
+| contest/code-nova-3.jpg | Artboard 1 |
 
+Unused so far: Artboards 3, 4, 7, 9, 10, 11, 13, 19, 20, 21, 24, 25, 27, 29, 30, 31, 33, 34.
