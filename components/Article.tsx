@@ -42,15 +42,15 @@ export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, ch
             <span className={`${tw.badge} ${tw.bV}`}>{cat}</span>
             <h1 className={`${tw.h1} mt-4`}>{title}</h1>
             <p className={`${tw.lead} mt-4 max-w-[680px]`}>{desc}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14.5px] text-tx3"><span><b className="font-medium text-ink">{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>{read}</span></div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-tx3"><span><b className="font-medium text-ink">{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>{read}</span></div>
             {cover && <Frame className="mt-10" src={cover.src} eager alt={cover.alt} ratio="16/9" />}
           </div></div>
         </section>
 
-        <section className={`${tw.sec} !pt-16`}><div className={tw.wrap}><div className="grid grid-cols-[240px_minmax(0,680px)] justify-center gap-16 m:grid-cols-[1fr] m:gap-0">
+        <section className={`${tw.sec} !pt-16`}><div className={tw.wrap}><div className="grid grid-cols-[240px_minmax(0,680px)] justify-center gap-16 m:grid-cols-[minmax(0,1fr)] m:gap-0">
           <Toc items={toc} />
           <article className={tw.prose} id="article">
-            <details className="hidden m:mb-8 m:block m:rounded-xl m:border m:border-line m:bg-white"><summary className="m:flex m:min-h-[52px] m:cursor-pointer m:list-none m:items-center m:justify-between m:px-4 m:font-semibold m:text-tx">On this page <Icon name="down" /></summary><ol className="m:list-none m:!px-2 m:!pb-2 m:!pt-0">{toc.map(([id, t]) => <li key={id}><a className="m:flex m:min-h-11 m:items-center m:px-2 m:text-[15px] m:!text-tx2 m:!no-underline" href={`#${id}`}>{t}</a></li>)}</ol></details>
+            <details className="hidden m:mb-8 m:block m:rounded-xl m:border m:border-line m:bg-s1"><summary className="m:flex m:min-h-[52px] m:cursor-pointer m:list-none m:items-center m:justify-between m:px-4 m:font-semibold m:text-tx">On this page <Icon name="down" /></summary><ol className="m:list-none m:!px-2 m:!pb-2 m:!pt-0">{toc.map(([id, t]) => <li key={id}><a className="m:flex m:min-h-11 m:items-center m:px-2 m:text-[15px] m:!text-tx2 m:!no-underline" href={`#${id}`}>{t}</a></li>)}</ol></details>
             {children}
             <CtaBox {...cta} />
             <section id="faq" aria-labelledby="faq-h">
@@ -67,7 +67,7 @@ export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, ch
               </div>
               <p className="mt-6"><Link href="/contact/">Ask us anything</Link></p>
             </section>
-            <section className="block rounded-[20px] border border-line bg-white p-8 m:px-5 m:py-6" aria-labelledby="about-author">
+            <section className="block rounded-[20px] border border-line bg-s1 p-8 m:px-5 m:py-6" aria-labelledby="about-author">
               <h2 className={`${tw.h3} mb-5 border-b border-line pb-5`} id="about-author">About the author</h2>
               <p className="text-[15px] text-muted">{AUTHOR.role}</p>
               <p className="font-head text-[24px] font-bold text-ink">{AUTHOR.name}</p>

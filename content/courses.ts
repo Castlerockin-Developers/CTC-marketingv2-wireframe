@@ -73,7 +73,6 @@ export const COURSES: Course[] = [
     objection: ['“C++ looks complicated.”', 'You only need a focused subset for coding rounds; the course teaches exactly that subset.'],
     sample: { label: 'C++ course, STL', tags: ['C++', 'STL'], q: 'Which STL container keeps unique keys in sorted order?', opts: ['std::set', 'std::vector', 'std::unordered_map'] },
     practice: [
-      { t: 'Monthly contests', b: 'Compete in C++ and climb the leaderboard.', href: '/contests/', link: 'See contests' },
       { t: 'Microsoft prep', b: 'Online assessment practice for freshers.', href: '/prep/microsoft/', link: 'Start Microsoft prep' },
       { t: 'Coding practice', b: 'From foundation to advanced tracks.', href: '/coding/', link: 'Open practice' },
     ],

@@ -1,9 +1,8 @@
 import { Page } from '@/components/blocks';
 import { LeadForm, type FieldDef } from '@/components/interactive';
 import { CHECK_LI, CHECKS, Crumb, Icon, Sec } from '@/components/ui';
-import { FORM_CARD, FORM_NOTE, FSUB, split, tw } from '@/components/tw';
+import { FORM_CARD, FSUB, split, tw } from '@/components/tw';
 import { EMAIL } from '@/content/site';
-import { PHONE, REPLY_TIME } from '@/content/dummy';
 
 // Content doc §4.25 Book a demo.
 export const metadata = {
@@ -38,19 +37,19 @@ export default function Demo() {
         <div className={split('11')} style={{ alignItems: 'start' }}>
           <div>
             <h1 className={tw.h1}>Book a 20-minute demo</h1>
-            <p className={`${tw.lead} mt-5`}>See the admin suite with your own use case. We’ll reply within {REPLY_TIME} to confirm a time.</p>
+            <p className={`${tw.lead} mt-5`}>See the admin suite with your own use case. We’ll reply to confirm a time.</p>
             <h2 className={`${tw.h4} mt-10`}>What we’ll cover</h2>
             <ul className={`${CHECKS} mt-4`}>
               {['Your placement goals and batch size', 'A live proctored exam from the student and admin side', 'Readiness reports', 'Rollout and pricing for your college'].map((t) => <li className={CHECK_LI} key={t}><Icon name="checkc" /><span>{t}</span></li>)}
             </ul>
-            <div className="mt-10 rounded-[24px] border border-line bg-white p-6">
+            <div className="mt-10 rounded-[24px] border border-line bg-s1 p-6">
               <p className="font-medium text-ink">Prefer to talk?</p>
-              <p className="mt-1 text-[15px] text-body">Call <a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+              <p className="mt-1 text-[15px] text-body">Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
             </div>
           </div>
           <LeadForm next="/colleges/demo/thank-you/" subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
-            note={<p className={FORM_NOTE}><Icon name="lock" />We use your details only to arrange the demo.</p>}
-            success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you within ${REPLY_TIME} to confirm a time.` }}>
+            note="We use your details only to arrange the demo."
+            success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you to confirm a time.` }}>
             <h2 className={tw.h3s}>Your details</h2>
             <p className={FSUB}>All fields are required unless marked optional.</p>
           </LeadForm>

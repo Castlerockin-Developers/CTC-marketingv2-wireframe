@@ -40,7 +40,7 @@ export default function MockTests() {
             <article key={n} className={`${card({ i: true })} ${proc ? '!border-tint2' : ''}`}>
               <div className="flex items-center justify-between gap-3">
                 <span className={`${tw.badge} ${proc ? tw.bV : tw.bN}`}>{proc ? 'Proctored' : 'Practice'}</span>
-                <span className="font-mono text-[12px] uppercase tracking-[.06em] text-muted">{proc ? 'Desktop app' : 'Browser'}</span>
+                <span className="text-[13px] font-medium text-muted">{proc ? 'Desktop app' : 'Browser'}</span>
               </div>
               <h3 className={`${tw.h3s} mt-6`}>{n}</h3>
               <p className="mt-2 !text-[15px] !text-muted">{topic}</p>

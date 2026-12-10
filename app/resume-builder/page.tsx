@@ -13,7 +13,7 @@ export const metadata = {
 /** A resume line being rewritten: the product visual for this page. */
 function ResumeWin() {
   return (
-    <div className="overflow-hidden rounded-[16px] border border-line bg-white" aria-hidden="true">
+    <div className="overflow-hidden rounded-[16px] border border-line bg-s1" aria-hidden="true">
       <div className="border-b border-line px-4 py-2.5 text-[12px] font-medium text-muted">Resume builder · Projects</div>
       <div className="space-y-3 p-5 text-[14px] leading-6">
         <p className="rounded-xl bg-alt p-3 text-muted line-through decoration-[rgba(110,110,115,.5)]">Made a website for college project using HTML, CSS.</p>

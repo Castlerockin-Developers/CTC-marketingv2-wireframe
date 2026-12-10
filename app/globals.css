@@ -7,42 +7,46 @@
    Components style themselves with Tailwind (components/tw.ts); this file holds tokens, resets and motion hooks only. */
 
 :root, .site, .light {
-  --ink:#1D1D1F; --body:#424245; --muted:#6E6E73;
-  --act:#5B44E3; --act-h:#4A35C9; --act-p:#3E2BAE; --link-c:#4F3BD6;
-  --lav:#A294F9; --lav-h:#BCB2FA;
-  --alt:#FAF8F3; --tint:#F1EEFE; --tint2:#E6E1FD; --line:#ECE8E1; --line2:#D8D3CA; --line-ui:#8A857C; /* warm 'exam paper' neutrals */
-  --l50:var(--alt); --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
+  --ink:#1C1641; --body:#292065; --muted:#3B2E8A;
+  --act:#4938B2; --act-h:#3B2E8A; --act-p:#292065; --link-c:#4938B2;
+  --lav:#A294F9; --lav-h:#BCB2FA; /* --lav is 2.4:1 on light surfaces: decorative or dark-background text only */
+  --err-bg:#FDECEA; --ok-bg:#E7F6EC; --code:#0B0B0F;
+  --alt:#ECE9FE; --tint:#ECE9FE; --tint2:#D9D4FC; --line:#D9D4FC; --line2:#BCB2FA; --line-ui:#7765EC; /* lavender palette */
+  --l50:#F7F5FE; --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
   --l500:var(--line-ui); --l700:var(--muted); --l800:var(--act-h); --l900:var(--body); --l950:var(--ink);
   --p300:var(--act); --p600:var(--lav); --p700:var(--lav);
   --ok:#067647; --err:#B42318;
-  --bg:#FFFFFF; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
+  --bg:#F7F5FE; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
   --tx:var(--ink); --tx2:var(--body); --tx3:var(--muted);
-  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#EBEBF0;
+  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#D9D4FC;
   --f-head:var(--font-head),'Plus Jakarta Sans',system-ui,sans-serif;
   --f-body:var(--font-inter),'Inter',system-ui,sans-serif;
   --f-mono:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;
-  --sh-1:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
-  --sh-2:0 8px 30px rgba(0,0,0,.08);
-  --sh-3:0 24px 60px rgba(0,0,0,.14);
+  --sh-1:0 1px 2px rgba(28,22,65,.04),0 2px 8px rgba(28,22,65,.04);
+  --sh-2:0 8px 30px rgba(28,22,65,.08);
+  --sh-3:0 24px 60px rgba(28,22,65,.14);
   --t-fast:200ms; --t-med:300ms; --ease:cubic-bezier(.2,.7,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
   --r:16px; --r-lg:24px;
-  --fs-display:64px; --lh-display:72px; --fs-h1:56px; --lh-h1:64px; --fs-h2:48px; --lh-h2:56px;
-  --fs-h3:28px; --lh-h3:36px; --fs-h3s:22px; --lh-h3s:30px; --fs-h4:20px; --lh-h4:28px;
+  /* fluid headings: same sizes as before at 375px (mobile) and 1440px+ (desktop), no jump at the breakpoints, so 125% zoom or a 1280px laptop doesn't land on a different size */
+  --fs-display:clamp(38px,28.85px + 2.44vw,64px); --lh-display:calc(var(--fs-display)*1.125);
+  --fs-h1:clamp(34px,26.2px + 2.07vw,56px); --lh-h1:calc(var(--fs-h1)*1.15);
+  --fs-h2:clamp(30px,23.7px + 1.69vw,48px); --lh-h2:calc(var(--fs-h2)*1.17);
+  --fs-h3:clamp(22px,19.9px + .56vw,28px); --lh-h3:calc(var(--fs-h3)*1.28);
+  --fs-h3s:22px; --lh-h3s:30px; --fs-h4:20px; --lh-h4:28px;
   --fs-lead:19px; --lh-lead:30px; --fs-body:17px; --lh-body:28px; --fs-sm:15px; --lh-sm:24px;
-  --sec:120px; --gut:24px; --mar:40px;
+  --sec:102px; --gut:24px; --mar:40px;
 }
 @media (max-width:1279px) {
-  :root, .site, .light { --mar:32px; --fs-display:52px; --lh-display:60px; --fs-h1:46px; --lh-h1:54px; --fs-h2:40px; --lh-h2:48px; --sec:96px }
+  :root, .site, .light { --mar:32px; --sec:80px }
 }
 @media (max-width:767px) {
-  :root, .site, .light { --fs-display:38px; --lh-display:44px; --fs-h1:34px; --lh-h1:40px; --fs-h2:30px; --lh-h2:36px; --fs-h3:22px; --lh-h3:28px;
-    --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px;
-    --sec:72px; --gut:16px; --mar:20px }
+  :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px;
+    --sec:56px; --gut:16px; --mar:20px }
 }
 
 /* element defaults: wrapped in :where() so any Tailwind class overrides them */
 @layer base {
-  :where(.site) { color:var(--tx2); background:#fff; font-family:var(--f-body); font-size:var(--fs-body); line-height:var(--lh-body); -webkit-font-smoothing:antialiased }
+  :where(.site) { color:var(--tx2); background:var(--bg); font-family:var(--f-body); font-size:var(--fs-body); line-height:var(--lh-body); -webkit-font-smoothing:antialiased }
   :where(.site *, .site *::before, .site *::after) { box-sizing:border-box; border:0 solid }
   :where(.site img, .site svg) { display:block; max-width:100% }
   :where(.site svg, .layer svg) { width:20px; height:20px; flex:none }
@@ -51,8 +55,10 @@
   :where(.site button, .site input, .site select, .site textarea) { font:inherit; color:inherit }
   :where(.site :focus) { outline:none }
   :where(.site :focus-visible) { outline:2px solid var(--focus); outline-offset:2px; border-radius:6px }
-  :where(.site a) { color:var(--link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px }
-  :where(.site a:hover) { text-decoration-thickness:2px }
+  /* links read by colour; the underline appears on hover/focus. Long-form text (guides, legal) keeps it so mid-sentence links stay findable. */
+  :where(.site a) { color:var(--link); text-decoration:none; text-decoration-thickness:1px; text-underline-offset:3px }
+  :where(.site a:hover, .site a:focus-visible, .site article p a, .site article li a) { text-decoration:underline }
+  :where(.site article p a:hover, .site article li a:hover) { text-decoration-thickness:2px }
 }
 
 /* ---------- motion primitives (components/Motion.tsx) ---------- */
@@ -69,14 +75,13 @@ html.lenis, html.lenis body { height:auto }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain }
 .lenis.lenis-stopped { overflow:clip }
 
-/* Viewport-bottom soft blur (Rocketlane "gradual blur"): content dissolves into the edge. */
-.edge-blur { position:fixed; left:0; right:0; bottom:0; height:56px; pointer-events:none; z-index:30;
-  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  mask-image:linear-gradient(transparent, #000); -webkit-mask-image:linear-gradient(transparent, #000) }
-@media (max-width:767px) { .edge-blur { display:none } }
+/* No backdrop-filter on fixed/sticky layers: re-blurring the page under them every frame caused scroll jank (77 of ~285 frames dropped). */
 
 @media (prefers-reduced-motion:reduce) {
   .site *, .site *::before, .site *::after, .layer * { transition-duration:1ms !important; animation-duration:1ms !important; scroll-behavior:auto !important }
 }
 
 @keyframes tab-fill-y { from { transform:scaleY(0) } to { transform:scaleY(1) } }
+
+/* GSAP leaves not-yet-scrolled reveals hidden inline; print everything in its final state */
+@media print { [data-reveal], [data-reveal] > *, [data-blur], main h1, main h2 { opacity:1 !important; visibility:visible !important; transform:none !important; filter:none !important } }

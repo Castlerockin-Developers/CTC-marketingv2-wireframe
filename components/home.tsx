@@ -45,7 +45,7 @@ export function CompanySwap({ items, cells = 4, every = 3200 }: { items: Co[]; c
   }, { dependencies: [k], scope: root });
 
   return (
-    <div ref={root} className="grid grid-cols-4 border-l border-t border-line bg-white m:grid-cols-2">
+    <div ref={root} className="grid grid-cols-4 border-l border-t border-line bg-s1 m:grid-cols-2">
       {Array.from({ length: cells }, (_, i) => {
         const cur = at(k, i), prev = k ? at(k - 1, i) : null;
         return (
@@ -94,12 +94,12 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
         ))}
       </div>
       <div className="relative overflow-hidden rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5FF_0%,transparent_55%),radial-gradient(80%_110%_at_100%_100%,#BFE3FF_0%,transparent_60%),linear-gradient(135deg,#EEF0FF,#F4F8FF)]">
-        <div className="grid aspect-[4/3] t:aspect-[16/10] m:aspect-auto m:min-h-[320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto t:aspect-[16/10] m:aspect-auto m:min-h-[320px]">
           {tabs.map((t, i) => (
             <div key={t.title} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`}
-              className={`[grid-area:1/1] flex items-center justify-center p-10 transition-[opacity,transform,filter] duration-700 ease-snap m:p-5 ${i === cur ? 'opacity-100 scale-100 blur-0' : 'pointer-events-none opacity-0 scale-[.98] blur-[6px]'}`}
+              className={`[grid-area:1/1] flex items-center justify-center p-10 has-[[data-shot]]:p-3 transition-[opacity,transform,filter] duration-700 ease-snap m:p-5 m:has-[[data-shot]]:p-2 ${i === cur ? 'opacity-100 scale-100 blur-0' : 'pointer-events-none opacity-0 scale-[.98] blur-[6px]'}`}
               inert={i !== cur}>
-              <div className="w-full max-w-[440px] drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]">{t.visual}</div>
+              <div className="w-full max-w-[440px] has-[[data-shot]]:max-w-none drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]">{t.visual}</div>
             </div>
           ))}
         </div>
@@ -125,7 +125,7 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
     });
   }, { scope: root });
   return (
-    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-white/85 backdrop-blur-xl m:top-16">
+    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-white/[.97] m:top-16">
       <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none gap-8 px-mar m:gap-4">
         {items.map(([t, id], i) => (
           <li key={id} className="flex-1">

@@ -1,5 +1,4 @@
 // Real facts and shared structure, taken from ctc-light-mockups.html / the content doc.
-import { REPLY_TIME } from './dummy';
 
 // Web app (ctc-wapp). Required for production builds (checked in next.config.mjs).
 export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/$/, '') || '#';
@@ -37,34 +36,32 @@ export const MAPS_URL = 'https://maps.app.goo.gl/y6P9HgeWedwsfCiz9';
 export type NavItem = { title: string; desc?: string; icon: string; href: string };
 
 export const STUDENT_NAV: NavItem[] = [
-  { title: 'Company prep', desc: 'Patterns and mock tests for Infosys, Wipro, Capgemini and more', icon: 'building', href: '/prep/' },
-  { title: 'Aptitude', desc: 'Quant, reasoning and verbal, topic by topic', icon: 'sigma', href: '/aptitude/' },
-  { title: 'Coding', desc: 'Placement-style problems in Python, Java, C and C++', icon: 'code', href: '/coding/' },
-  { title: 'Courses', desc: 'Skill tracks from beginner to placement-ready', icon: 'book', href: '/courses/' },
+  { title: 'Prep Desk', desc: 'Company-wise tracks and mocks for Infosys, Wipro, Capgemini and more', icon: 'building', href: '/prep/' },
+  { title: 'Skill Center', desc: 'Courses in coding and aptitude, beginner to placement-ready', icon: 'book', href: '/courses/' },
   { title: 'Mock tests', desc: 'Timed and proctored, free to start', icon: 'clock', href: '/mock-tests/' },
   { title: 'Resume builder', desc: 'An ATS-friendly fresher resume in minutes', icon: 'file', href: '/resume-builder/' },
-  { title: 'CTC Score', desc: 'Your placement readiness score from 0 to 10', icon: 'target', href: '/ctc-score/' },
-  { title: 'Download the app', desc: 'Windows, macOS and Linux', icon: 'dl', href: DOWNLOAD_URL },
+  { title: 'CTC Score', desc: 'Your placement readiness score from 0 to 10', icon: 'chart', href: '/ctc-score/' },
+  { title: 'AI Interviewer', desc: 'Practise technical and HR interviews, get a report', icon: 'chat', href: '/ai-interviewer/' },
 ];
 export const COLLEGE_NAV: NavItem[] = [
-  { title: 'Platform overview', desc: 'One admin suite for your placement programme', icon: 'grid', href: '/colleges/' },
+  { title: 'Platform overview', desc: 'One admin suite for your whole placement cell', icon: 'grid', href: '/colleges/' },
+  { title: 'Placement training (CRT)', desc: 'Skill Center and Prep Desk tracks assigned to every batch', icon: 'layers', href: '/colleges/placement-training/' },
   { title: 'Proctored exams', desc: 'Run your internal tests in a secure app', icon: 'shield', href: '/colleges/proctored-exams/' },
-  { title: 'Placement training (CRT)', desc: 'Aptitude, coding and company tracks for every batch', icon: 'layers', href: '/colleges/placement-training/' },
   { title: 'Readiness analytics', desc: 'Know who is ready before hiring season', icon: 'chart', href: '/colleges/readiness-analytics/' },
-  { title: 'Case studies', desc: 'How colleges use Crack The Campus', icon: 'file', href: '/colleges/case-studies/' },
+  { title: 'Case studies', desc: 'Results from colleges already on Crack The Campus', icon: 'file', href: '/colleges/case-studies/' },
 ];
 export const RESOURCE_NAV: NavItem[] = [
   { title: 'Placement guides', icon: 'book', href: '/guides/' },
   { title: 'Help docs', icon: 'info', href: '/docs/' },
   { title: 'FAQ', icon: 'chat', href: '/faq/' },
-  { title: 'Compare platforms', icon: 'layers', href: '/compare/' },
 ];
 
+// Footer per Revamp doc §2.2. Careers/Press are "[if hiring]"/"[when available]" in the doc, so Careers stays as a mail link and Press is left out.
 export const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
-  { title: 'Students', links: [['Company prep', '/prep/'], ['Aptitude', '/aptitude/'], ['Coding', '/coding/'], ['Courses', '/courses/'], ['Mock tests', '/mock-tests/'], ['Contests', '/contests/'], ['Download the app', DOWNLOAD_URL]] },
+  { title: 'Students', links: [['Prep Desk', '/prep/'], ['Skill Center', '/courses/'], ['Aptitude', '/aptitude/'], ['Coding', '/coding/'], ['Contests', '/contests/'], ['Download the app', DOWNLOAD_URL]] },
   { title: 'Colleges', links: [['Platform overview', '/colleges/'], ['Proctored exams', '/colleges/proctored-exams/'], ['Placement training', '/colleges/placement-training/'], ['Readiness analytics', '/colleges/readiness-analytics/'], ['Case studies', '/colleges/case-studies/'], ['Book a demo', '/colleges/demo/']] },
-  { title: 'Company', links: [['About us', '/about/'], ['Contact', '/contact/'], ['Careers', 'mailto:info@crackthecampus.com?subject=Careers'], ['Pricing', '/pricing/']] },
-  { title: 'Resources', links: [['Placement guides', '/guides/'], ['Help docs', '/docs/'], ['FAQ', '/faq/'], ['Compare platforms', '/compare/'], ['CTC Score explained', '/ctc-score/']] },
+  { title: 'Company', links: [['About us', '/about/'], ['Contact', '/contact/'], ['Careers', 'mailto:info@crackthecampus.com?subject=Careers']] },
+  { title: 'Resources', links: [['Placement guides', '/guides/'], ['Help docs', '/docs/'], ['FAQ', '/faq/'], ['CTC Score explained', '/ctc-score/']] },
 ];
 
 /** logoH: rendered logo height in px, tuned per mark so wide wordmarks and square marks look the same size.
@@ -86,13 +83,12 @@ export const NOT_AFFILIATED = 'Company names are used only to describe the tests
 export type Faq = [string, string];
 
 export const FAQ_HOME: Faq[] = [
-  ['Is Crack The Campus free?', 'Yes. The free plan has no time limit and needs no credit card. It includes 1 AI-powered resume, 5 CTC assessments, practice assessments, limited AI help and limited contests. Pro plans add more assessments, advanced courses and full contest access.'],
-  ['What is the CTC Score, and who can see it?', 'The CTC Score is a placement readiness score from 0 to 10, based on your skills, practice and proctored test results. It is not your salary “CTC”. Only you can see it, unless you share your profile link with a recruiter.'],
-  ['Do I need the desktop app?', 'You can learn and practise in the browser. You need the free desktop app (Windows, macOS or Linux) for proctored mock tests and contests, because they run in a secure, monitored window.'],
-  ['Which companies can I prepare for?', 'Company prep currently covers Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, with more being added.'],
-  ['How are tests proctored?', 'Proctored tests run in the desktop app with AI monitoring and screen-lock protection, similar to the conditions many companies use in online hiring tests.'],
-  ['How is this different from free practice websites?', 'Free sites give you questions. Crack The Campus adds company-pattern mocks, proctored test conditions and a score that tracks your readiness over time.'],
-  ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for proctored internal exams, readiness analytics and curriculum-linked practice. Book a demo on the colleges page.'],
+  ['Is Crack The Campus free?', 'Yes. The free plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more assessments, advanced courses and full contest access.'],
+  ['What is the CTC Score, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
+  ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mocks and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
+  ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, with more being added. You can request a company from the company prep page.'],
+  ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
+  ['When should I start preparing?', 'Ideally in your third year, and at least a few weeks before your first drive. Start with a company sample to see where you stand, then follow the topics your report suggests.'],
 ];
 
 export const PLAN_PRICES = {
@@ -111,8 +107,6 @@ export const GUIDES: Guide[] = [
   { slug: 'fresher-resume-format', title: 'Fresher resume format for engineering students (with examples)', summary: 'A one-page layout that passes ATS filters, with project bullet examples for CSE, ECE and Mech.', cat: 'Resume', read: '9 min read', alt: 'Student working on a laptop at a desk in a hostel room', planned: true },
   { slug: 'hr-interview-questions', title: 'HR interview questions for freshers (with sample answers)', summary: 'The 12 questions that come up most, and how to answer them honestly in under a minute.', cat: 'Interviews', read: '10 min read', alt: 'Interview room with two chairs and a notepad on the table, overlooking a tech park', planned: true },
   { slug: 'improve-college-placement-record', title: 'How to improve your college’s placement record', summary: 'What placement cells that improved first-round clear rates did differently, term by term.', cat: 'For colleges', read: '8 min read', alt: 'Wide stone steps leading up to a glass-fronted college building', planned: true },
-  { slug: 'code-nova-2-results', title: 'Code Nova 2: results and what top scorers did', summary: 'How the top 10 approached the three problems, and the habits they shared.', cat: 'Contests', read: '5 min read', alt: 'Laptop with code on a balcony table overlooking a campus at sunset', planned: true },
 ];
 
 export const POST_SLUG = 'how-to-prepare-for-campus-placement';
-export const REPLY = REPLY_TIME;

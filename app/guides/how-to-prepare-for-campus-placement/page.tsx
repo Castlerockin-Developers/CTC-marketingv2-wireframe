@@ -47,7 +47,7 @@ export default function Post() {
       <Header progress />
       <JsonLd data={[
         { '@context': 'https://schema.org', '@type': 'Article', headline: TITLE, description: DESC, mainEntityOfPage: URL, dateModified: '2026-11-18',
-          author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role }, publisher: { '@type': 'Organization', name: 'Crack The Campus', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } } },
+          author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role }, publisher: { '@type': 'Organization', name: 'Crack The Campus', logo: { '@type': 'ImageObject', url: `${SITE_URL}/ctc-icon.png` } } },
       ]} />
       <Main>
         <section className={`${tw.hero} ${tw.heroCompact}`} style={{ paddingBottom: 48 }}>
@@ -57,16 +57,16 @@ export default function Post() {
               <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bV}`}>Company guides</span><span className={`${tw.badge} ${tw.bN}`}>Assessments</span></div>
               <h1 className={`${tw.h1} ${tw.heroH1}`} style={{ marginTop: 16 }}>{TITLE}</h1>
               <p className={`${tw.lead} ${tw.heroLead}`} style={{ marginTop: 16 }}>{DESC}</p>
-              <div className="flex gap-3 items-center flex-wrap text-[14.5px] text-tx3 mt-5"><span><b style={{ color: 'var(--tx)' }}>{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>8 min read</span></div>
+              <div className="flex gap-3 items-center flex-wrap text-[14px] text-tx3 mt-5"><span><b style={{ color: 'var(--tx)' }}>{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>8 min read</span></div>
             </div>
             <Frame className="mt-10" src="/images/guides/how-to-prepare-for-campus-placement.jpg" eager alt="Study desk by a window at sunrise with a desk calendar, clock, mock test sheets and an interview preparation notebook" ratio="16/9" />
           </div></div>
         </section>
 
-        <section className={`${tw.sec} ${tw.light}`} style={{ paddingTop: 64 }}><div className={tw.wrap}><div className="grid grid-cols-[240px_minmax(0,680px)] gap-16 justify-center m:grid-cols-[1fr] m:gap-0">
+        <section className={`${tw.sec} ${tw.light}`} style={{ paddingTop: 64 }}><div className={tw.wrap}><div className="grid grid-cols-[240px_minmax(0,680px)] gap-16 justify-center m:grid-cols-[minmax(0,1fr)] m:gap-0">
           <Toc items={TOC} />
           <article className={tw.prose} id="article">
-            <details className="hidden m:block m:border m:border-l200 m:rounded-xl m:bg-white m:mb-8"><summary className="m:min-h-[52px] m:flex m:items-center m:justify-between m:px-4 m:font-semibold m:text-tx m:cursor-pointer m:list-none m:[&::-webkit-details-marker]:hidden">On this page <Icon name="down" /></summary><ol className="m:list-none m:!pt-0 m:!px-2 m:!pb-2">{TOC.map(([id, t]) => <li key={id}><a className="m:flex m:items-center m:min-h-11 m:px-2 m:!text-tx2 m:!no-underline m:text-[15px]" href={`#${id}`}>{t}</a></li>)}</ol></details>
+            <details className="hidden m:block m:border m:border-l200 m:rounded-xl m:bg-s1 m:mb-8"><summary className="m:min-h-[52px] m:flex m:items-center m:justify-between m:px-4 m:font-semibold m:text-tx m:cursor-pointer m:list-none m:[&::-webkit-details-marker]:hidden">On this page <Icon name="down" /></summary><ol className="m:list-none m:!pt-0 m:!px-2 m:!pb-2">{TOC.map(([id, t]) => <li key={id}><a className="m:flex m:items-center m:min-h-11 m:px-2 m:!text-tx2 m:!no-underline m:text-[15px]" href={`#${id}`}>{t}</a></li>)}</ol></details>
             <p>Campus placements can feel like one giant, scary event. In reality, they’re a sequence of fairly predictable steps: an online test, one or two interviews and an offer. Once you know the sequence, you can prepare for each step on purpose instead of panicking about all of them at once.</p>
             <p>This guide walks you through the whole process: what happens in a typical drive, what to practise for each round, and a simple plan whether you have a year or a month.</p>
 
@@ -176,9 +176,9 @@ export default function Post() {
               <p className="mt-6"><Link href="/contact/">Ask us anything</Link></p>
             </section>
 
-            <section className="block border border-l200 rounded-[20px] p-8 bg-white m:py-6 m:px-5" aria-labelledby="about-author">
+            <section className="block border border-l200 rounded-[20px] p-8 bg-s1 m:py-6 m:px-5" aria-labelledby="about-author">
               <h2 className={`${tw.h3} pb-5 mb-7 border-b border-line`} id="about-author">About the author</h2>
-              <div className="grid grid-cols-[200px_1fr] gap-8 items-center m:grid-cols-[1fr] m:gap-5">
+              <div className="grid grid-cols-[200px_1fr] gap-8 items-center m:grid-cols-[minmax(0,1fr)] m:gap-5">
                 {AUTHOR.photo
                   // eslint-disable-next-line @next/next/no-img-element -- static export, photo pre-sized
                   ? <img className={AUTHOR_PHOTO} src={AUTHOR.photo} alt={`${AUTHOR.name}, ${AUTHOR.role} at Crack The Campus`} width={200} height={200} loading="lazy" />

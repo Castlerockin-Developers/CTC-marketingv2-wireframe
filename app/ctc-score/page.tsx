@@ -12,9 +12,9 @@ export const metadata = {
 
 const BANDS: [band: string, range: string, means: string, next: string, shade: string][] = [
   ['Getting started', '0–3.9', 'You’re building basics.', 'Focus on aptitude topics and one language.', 'bg-tint2'],
-  ['Building', '4–5.9', 'You can clear some sections reliably.', 'Add company-pattern practice and timed sets.', 'bg-lav'],
-  ['Ready', '6–7.9', 'You’re close to clearing most mass-recruiter tests.', 'Take full proctored mocks weekly.', 'bg-[#7C67EC]'],
-  ['Strong', '8–10', 'You’re performing consistently under test conditions.', 'Keep your score current and target harder roles.', 'bg-act'],
+  ['Building', '4–6.9', 'You can clear some sections reliably.', 'Add company-pattern practice and timed sets.', 'bg-lav'],
+  ['Ready', '7.0–7.9', 'You’re close to clearing most mass-recruiter tests.', 'Take full proctored mocks weekly.', 'bg-[#7C67EC]'],
+  ['Strong', '8+', 'You’re performing consistently under test conditions.', 'Keep your score current and target harder roles.', 'bg-act'],
 ];
 
 export default function CtcScore() {
@@ -50,7 +50,7 @@ export default function CtcScore() {
                 <p className="font-mono text-[13px] font-medium tracking-[.04em] text-muted">{range}</p>
                 <h3 className={`${tw.h3s} mt-1`}>{band}</h3>
                 <p className="mt-3 min-h-[78px] text-[16px] leading-[26px] text-body m:min-h-0">{means}</p>
-                <p className="mt-4 border-t border-line pt-4 text-[15px] leading-6 text-ink"><span className="mb-1 block font-mono text-[11.5px] uppercase tracking-[.08em] text-muted">Next</span>{next}</p>
+                <p className="mt-4 border-t border-line pt-4 text-[15px] leading-6 text-ink"><span className="mb-1 block text-[13px]  text-muted">Next</span>{next}</p>
               </div>
             </div>
           ))}

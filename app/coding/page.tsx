@@ -20,7 +20,7 @@ export default function Coding() {
         ['What are hidden test cases?', 'Extra inputs your code is checked against without you seeing them. They catch edge cases, just like real assessments.'],
         ['Can I practise coding on my phone?', 'Reading problems, yes; writing code is far easier on a laptop, and timed mocks need the desktop app.'],
       ] }}
-      band={{ h: 'Write working code under a timer', p: 'Start with a free foundation problem, then take a timed coding mock in the desktop app.', cta: ['Solve a free coding problem', APP_URL], link: ['See this month’s contest', '/contests/'] }}
+      band={{ h: 'Write working code under a timer', p: 'Start with a free foundation problem, then take a timed coding mock in the desktop app.', cta: ['Solve a free coding problem', APP_URL] }}
       sticky={['Coding practice', 'Foundation problems free', 'Start', APP_URL]}>
       <Hero crumb={[['Home', '/'], ['Coding']]} h1="Coding practice for placements"
         sub="Placement coding rounds reward correct, working code under a timer. Practise the problem types companies use, in the language you’ll actually write in."
@@ -43,9 +43,8 @@ export default function Coding() {
         'Problems tagged by topic, difficulty and company pattern',
         'Hidden test cases like real assessments',
         'Timed coding mocks in the proctored desktop app',
-        <>Monthly <Link href="/contests/">coding contests</Link></>,
         <>Progress that counts towards your <Link href="/ctc-score/">CTC Score</Link></>,
-      ]} visual={<DashWin title="Your coding, by topic" label="Coding tracker" unit="solved" rows={[['Arrays', 76], ['Strings', 68], ['Recursion', 41], ['Hashing', 55], ['Sorting', 63]]} />} />
+      ]} visual={<DashWin shot="skills" title="Your coding, by topic" label="Coding tracker" unit="solved" rows={[['Arrays', 76], ['Strings', 68], ['Recursion', 41], ['Hashing', 55], ['Sorting', 63]]} />} />
 
       <Steps alt h="How to practise coding for placements" items={[
         ['Pick one language', 'And stick to it.'],

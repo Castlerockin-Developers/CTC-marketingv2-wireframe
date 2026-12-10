@@ -6,7 +6,7 @@ import { btn, INP, SITE, tw } from './tw';
 import { GUIDES, POST_SLUG, type Guide } from '@/content/site';
 import { AUTHOR } from '@/content/dummy';
 
-const CATS = ['All', 'Company guides', 'Aptitude', 'Coding', 'Interviews', 'Resume', 'Assessments', 'Contests', 'For colleges'];
+const CATS = ['All', 'Company guides', 'Aptitude', 'Coding', 'Interviews', 'Resume', 'Assessments', 'For colleges'];
 const FEATURED = { title: 'How to prepare for campus placement: a step-by-step plan', summary: 'A step-by-step plan for campus placements: aptitude, coding, company tests, resume and interviews, by year of study.', cats: ['Company guides', 'Assessments'] };
 
 const Cover = ({ g }: { g: Guide }) => <Frame className="!border-0 !rounded-none" src={`/images/guides/${g.slug}.jpg`} alt={g.alt} ratio="16/9" />;
@@ -19,7 +19,7 @@ export function PostCard({ g }: { g: Guide }) {
       <div className="pt-5 px-6 pb-6 flex flex-col gap-2.5 flex-1">
         <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bV}`}>{g.cat}</span>{g.planned && <span className={`${tw.badge} ${tw.bWarn}`}>Coming soon</span>}</div>
         <h3 className="font-head text-[20px] leading-7 text-tx !mb-0">{g.planned ? g.title : <Link className={`!text-tx !no-underline ${tw.stretch}`} href={`/guides/${g.slug}/`}>{g.title}</Link>}</h3><p>{g.summary}</p>
-        <p className="!text-[13.5px] !text-tx3 mt-auto">{AUTHOR.name}, {g.read}</p>
+        <p className="!text-[14px] !text-tx3 mt-auto">{AUTHOR.name}, {g.read}</p>
       </div>
     </article>
   );
@@ -40,11 +40,11 @@ export function GuideList() {
         <input className={`${INP} border-l500 pl-12 pr-3.5 !min-h-14 !rounded-[14px]`} id="gsearch" type="search" placeholder="Search guides: Infosys, aptitude, resume…" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
       <div className="flex gap-2 flex-wrap justify-center m:flex-nowrap m:overflow-x-auto m:justify-start m:mx-[calc(var(--mar)*-1)] m:pt-0.5 m:px-mar m:pb-2" role="group" aria-label="Filter guides by category">
-        {CATS.map((c) => <button key={c} type="button" className="min-h-11 px-[18px] rounded-full border border-l200 bg-white text-l900 font-medium text-[15px] cursor-pointer whitespace-nowrap hover:border-l500 hover:text-l950 aria-pressed:bg-act aria-pressed:text-white aria-pressed:border-act" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>)}
+        {CATS.map((c) => <button key={c} type="button" className="min-h-11 px-[18px] rounded-full border border-l200 bg-s1 text-l900 font-medium text-[15px] cursor-pointer whitespace-nowrap hover:border-l500 hover:text-l950 aria-pressed:bg-act aria-pressed:text-white aria-pressed:border-act" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>)}
       </div>
       <p className={`${tw.cap} text-center`} style={{ marginTop: 12 }} aria-live="polite">{cat === 'All' && !q ? '' : `${n} guide${n === 1 ? '' : 's'} shown`}</p>
       {featShown && (
-        <article className="grid grid-cols-[7fr_5fr] gap-0 bg-white border border-l200 rounded-[20px] overflow-hidden m:grid-cols-[1fr] m:rounded-2xl" style={{ marginTop: 32 }}>
+        <article className="grid grid-cols-[7fr_5fr] gap-0 bg-s1 border border-l200 rounded-[20px] overflow-hidden m:grid-cols-[minmax(0,1fr)] m:rounded-2xl" style={{ marginTop: 32 }}>
           <Frame className="!border-0 !rounded-none !min-h-[360px] m:!min-h-[200px]" src={`/images/guides/${POST_SLUG}.jpg`} alt="Study desk by a window at sunrise with a desk calendar, clock, mock test sheets and an interview preparation notebook" />
           <div className="p-10 flex flex-col justify-center gap-3.5 m:p-6">
             <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bGold}`}>Featured</span>{FEATURED.cats.map((c) => <span className={`${tw.badge} ${tw.bV}`} key={c}>{c}</span>)}</div>
@@ -86,7 +86,7 @@ export function Toc({ items }: { items: [string, string][] }) {
   return (
     <nav className="sticky top-[104px] self-start m:hidden" aria-label="On this page">
       <p className="text-[13px] font-semibold tracking-normal normal-case text-tx3 mb-3">On this page</p>
-      <ol className="list-none border-l-2 border-l200">{items.map(([id, t]) => <li key={id}><a href={`#${id}`} className={`block py-[7px] pr-0 pl-4 -ml-0.5 border-l-2 !no-underline text-[14.5px] leading-[21px] hover:!text-tx ${on === id ? 'border-l400 !text-l800 font-semibold' : 'border-transparent !text-tx2'}`} aria-current={on === id ? 'location' : undefined}>{t}</a></li>)}</ol>
+      <ol className="list-none border-l-2 border-l200">{items.map(([id, t]) => <li key={id}><a href={`#${id}`} className={`block py-[7px] pr-0 pl-4 -ml-0.5 border-l-2 !no-underline text-[14px] leading-[21px] hover:!text-tx ${on === id ? 'border-l400 !text-l800 font-semibold' : 'border-transparent !text-tx2'}`} aria-current={on === id ? 'location' : undefined}>{t}</a></li>)}</ol>
     </nav>
   );
 }
@@ -121,7 +121,7 @@ export function ExitIntent() {
       <div className={`site ${SITE}`} style={{ position: 'absolute', inset: 0, background: 'transparent' }}>
         <div className={`${tw.scrim} opacity-100`} onClick={() => setOpen(false)} />
         <div className="absolute inset-0 flex items-center justify-center p-5" style={{ pointerEvents: 'none' }}>
-          <div className="relative bg-white border border-l200 rounded-2xl shadow-3 w-full max-w-[480px] p-8 transition-[transform,opacity] duration-med ease-site overscroll-contain m:py-7 m:px-5" role="dialog" aria-modal="true" aria-labelledby="mh" style={{ pointerEvents: 'auto' }}>
+          <div className="relative bg-s1 border border-l200 rounded-2xl shadow-3 w-full max-w-[480px] p-8 transition-[transform,opacity] duration-med ease-site overscroll-contain m:py-7 m:px-5" role="dialog" aria-modal="true" aria-labelledby="mh" style={{ pointerEvents: 'auto' }}>
             <button ref={closeRef} className={`${tw.iconBtn} absolute top-3 right-3`} type="button" aria-label="Close" onClick={() => setOpen(false)}><Icon name="x" /></button>
             <span className={`${tw.ic} ${tw.icGold}`}><Icon name="target" /></span>
             <h2 className={tw.h3s} id="mh">Try 10 free company-style questions</h2>

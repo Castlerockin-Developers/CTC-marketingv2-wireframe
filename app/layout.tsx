@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: 'Company-wise aptitude and coding practice, proctored mock tests and a CTC Score from 0 to 10 for engineering students and colleges in India.',
   openGraph: { siteName: 'Crack The Campus', type: 'website', locale: 'en_IN' },
   twitter: { card: 'summary_large_image', creator: '@crackthecampus' },
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/ctc-icon.png' },
   // Same Search Console property as the live site.
   verification: { google: 'nRIXqWPiT5hLeDvzV50i9y_N2scWMntn4ql2Hs3RACc' },
 };
@@ -26,10 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${head.variable} ${inter.variable} ${mono.variable}`}>
       <body className={`site ${SITE}`}>
-        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'Crack The Campus', url: SITE_URL, email: EMAIL, logo: `${SITE_URL}/icon.svg`,
+        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'Crack The Campus', url: SITE_URL, email: EMAIL, logo: `${SITE_URL}/ctc-icon.png`,
           address: { '@type': 'PostalAddress', streetAddress: 'Ground Floor, ThiDiff Tech Park, Singasandra', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560068', addressCountry: 'IN' } }} />
         {children}
-        <div className="edge-blur" aria-hidden="true" />
         <Motion />
       </body>
     </html>

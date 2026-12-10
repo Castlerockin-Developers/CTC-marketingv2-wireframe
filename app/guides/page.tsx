@@ -9,8 +9,8 @@ import { tw } from '@/components/tw';
 import { APP_URL } from '@/content/site';
 
 export const metadata = {
-  title: 'Placement guides for engineering students',
-  description: 'What each company tests, how to practise it and how to walk into test day ready. Updated every hiring season.',
+  title: { absolute: 'Placement Guides for Engineering Students | CTC' },
+  description: 'Company hiring patterns, aptitude and coding plans, resume tips and contest recaps for campus placements.',
   alternates: { canonical: '/guides/' },
 };
 

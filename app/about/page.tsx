@@ -2,14 +2,14 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { FaqSec, Main } from '@/components/sections';
-import { ArrowLink, Band, Btn, Frame, Head, Proof, Quotes, Sec } from '@/components/ui';
-import { btn, card, heroGrid, split, tw } from '@/components/tw';
+import { ArrowLink, Band, Btn, Frame, Head, Proof, Sec } from '@/components/ui';
+import { card, heroGrid, split, tw } from '@/components/tw';
 import { ADDRESS_LONG, APP_URL } from '@/content/site';
-import { PRESS, STATS, STUDENT_QUOTES, TEAM } from '@/content/dummy';
+import { STATS } from '@/content/dummy';
 
 export const metadata = {
-  title: 'About us: the team behind Crack The Campus',
-  description: 'Crack The Campus is a Bengaluru campus-to-career platform helping engineering students prove they’re ready for their first job.',
+  title: { absolute: 'About Crack The Campus -- Bengaluru' },
+  description: 'Who we are, why we built Crack The Campus, and the team behind it in Bengaluru.',
   alternates: { canonical: '/about/' },
 };
 
@@ -21,10 +21,10 @@ export default function About() {
         <section className={`${tw.hero} ${tw.heroCompact}`}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${heroGrid()} ${tw.enter}`}>
             <div>
-              <span className={tw.eyebrow}>About Crack The Campus</span>
-              <h1 className={`${tw.h1} ${tw.heroH1}`}>We help engineering students prove they’re ready for their first job</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Crack The Campus is a campus-to-career platform based in Bengaluru, built for engineering students and the colleges that train them.</p>
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Start practising free</Btn><a className={btn('g')} data-btn="g" href="#team">Meet the team</a></div>
+              <h1 className={`${tw.h1} ${tw.heroH1}`}>About Crack The Campus</h1>
+              <p className={`${tw.lead} ${tw.heroLead}`}>We help every engineering student prove they’re ready for their first job, and help colleges see that readiness early.</p>
+              <p className="mt-4 text-body">Crack The Campus is a campus-to-career platform based in Bengaluru, built for engineering students and the colleges that train them.</p>
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Start practising free</Btn></div>
             </div>
             <div><Frame alt="The Crack The Campus team at the Bengaluru office" ratio="4/3" icon="camera" /></div>
           </div>
@@ -34,15 +34,14 @@ export default function About() {
           <div className={`${split()}`} data-reveal="split" style={{ alignItems: 'start' }}>
             <h2 className={tw.h2}>Why we started</h2>
             <div className={`[.site_&>*+*]:mt-4 ${tw.lead}`}>
-              <p>We founded Crack The Campus in {STATS.founded} after years of running placement training in Karnataka colleges. Students practised on scattered free sites, then froze in their first proctored online test.</p>
+              <p>Students practised on scattered free sites, then froze in their first proctored online test.</p>
               <p>We built company prep on the web first, then a proctored desktop app so practice felt like the real thing, then the CTC Score to show progress. Colleges asked for the same tools, so we built the admin suite.</p>
-              <p>Today {STATS.students} students and {STATS.colleges} colleges use Crack The Campus to prepare for placements.</p>
             </div>
           </div>
         </Sec>
 
         <Sec className={tw.light} style={{ padding: '56px 0' }}>
-          <Proof label="Crack The Campus in numbers" stats={[[STATS.students, 'students'], [STATS.colleges, 'colleges'], [STATS.drives, 'proctored assessments run'], [STATS.founded, 'founded']]} />
+          <Proof label="Crack The Campus in numbers" stats={[[STATS.drives, 'proctored drives run']]} />
         </Sec>
 
         <Sec>
@@ -54,19 +53,7 @@ export default function About() {
           </div>
         </Sec>
 
-        <Sec className={tw.light} id="team">
-          <Head h="The team" />
-          <div className={`${tw.cols} ${tw.c4} ${tw.m2} [&_figure]:rounded-2xl [&_figure]:mb-4 [&_h3]:text-[18px] [&_h3]:leading-[26px] [&_h3]:m-0 [&_h3]:font-head [&_h3]:text-tx [&_p]:text-[14.5px] [&_p]:leading-[22px] [&_p]:mt-2`} data-reveal="kids">
-            {TEAM.map((t) => (
-              <article key={t.name}>
-                <Frame alt={`${t.name}, ${t.role} at Crack The Campus`} ratio="1/1" icon="user" />
-                <h3>{t.name}</h3><p className="!text-[14px] text-tx3">{t.role}</p><p>{t.bio}</p>
-              </article>
-            ))}
-          </div>
-        </Sec>
 
-        <Sec id="stories"><Head h="Students who prepared with Crack The Campus" /><Quotes items={STUDENT_QUOTES} /></Sec>
 
         <Sec className={tw.light}>
           <div className={`${split()} ${tw.rev} ${tw.imgLast}`} data-reveal="split">
@@ -75,14 +62,6 @@ export default function About() {
           </div>
         </Sec>
 
-        <Sec id="press">
-          <Head h="Press and recognition" />
-          <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
-            {PRESS.map((p) => (
-              <article className={card()} key={p.headline}><span className={`${tw.badge} ${tw.bN}`}>{p.outlet}</span><h3 className={tw.h4} style={{ marginTop: 12 }}>{p.headline}</h3><p className={tw.cap} style={{ marginTop: 6 }}>{p.date}</p></article>
-            ))}
-          </div>
-        </Sec>
 
         <FaqSec h="About us" intro={false} items={[
           ['Where is Crack The Campus based?', 'Our office is at ThiDiff Tech Park, Singasandra, Bengaluru. We work with students and colleges across India online.'],

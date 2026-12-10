@@ -9,11 +9,12 @@ export default {
   corePlugins: { preflight: false },
   theme: {
     // desktop-first, matching the design: t = tablet and below, m = mobile
-    screens: { t: { max: '1279px' }, m: { max: '767px' } },
+    screens: { t: { max: '1279px' }, nav: { max: '1023px' }, m: { max: '767px' } },
     extend: {
       colors: {
         ...Object.fromEntries([50, 100, 200, 300, 400, 500, 700, 800, 900, 950].map((n) => [`l${n}`, v(`l${n}`)])),
         ink: v('ink'), body: v('body'), muted: v('muted'),
+        err: { DEFAULT: v('err'), bg: v('err-bg') }, ok: { DEFAULT: v('ok'), bg: v('ok-bg') }, code: v('code'),
         act: { DEFAULT: v('act'), h: v('act-h'), p: v('act-p') },
         lav: { DEFAULT: v('lav'), h: v('lav-h') },
         alt: v('alt'), tint: v('tint'), tint2: v('tint2'),
@@ -22,7 +23,6 @@ export default {
         bg: v('bg'), s1: v('s1'), s2: v('s2'), bd: v('bd'), bd2: v('bd2'),
         tx: v('tx'), tx2: v('tx2'), tx3: v('tx3'), link: v('link'), linkc: v('link-c'), eyebrow: v('eyebrow'), focus: v('focus'),
         p300: v('p300'), p600: v('p600'), p700: v('p700'),
-        ok: v('ok'), err: v('err'),
       },
       fontFamily: { head: v('f-head'), body: v('f-body'), mono: v('f-mono') },
       fontSize: {

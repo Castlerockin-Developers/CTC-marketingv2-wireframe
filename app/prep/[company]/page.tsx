@@ -6,10 +6,10 @@ import Footer from '@/components/Footer';
 import SampleQuiz from '@/components/SampleQuiz';
 import { Faq, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
-import { Band, Btn, Card, Checks, Chips, Crumb, Head, Micro, Note, Quotes, Sec, DashWin, PracticeWin, Shot } from '@/components/ui';
+import { Band, Btn, Card, Checks, Chips, Crumb, Head, Micro, Note, Sec, PracticeWin, PrepDeskWin, Shot } from '@/components/ui';
 import { btn, card, heroGrid, split, tw } from '@/components/tw';
 import { APP_URL, COMPANIES } from '@/content/site';
-import { INFOSYS, INFOSYS_QUOTES } from '@/content/dummy';
+import { INFOSYS } from '@/content/dummy';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPANIES.map((c) => ({ company: c.slug }));
@@ -64,7 +64,7 @@ export default async function CompanyPrep({ params }: P) {
         {isInfosys && (
           <Sec className={tw.light}>
             <Head h="Which Infosys role are you preparing for?" p="Infosys hires freshers into different tracks: the Systems Engineer (SE) role and coding-heavy tracks such as Specialist Programmer (SP) and Digital Specialist Engineer (DSE). The online test is the same starting point, but coding difficulty rises for SP and DSE." />
-            <div className="grid grid-cols-[1fr_1fr] gap-6 m:grid-cols-[1fr] m:gap-4">
+            <div className="grid grid-cols-[1fr_1fr] gap-6 m:grid-cols-[minmax(0,1fr)] m:gap-4">
               {[['SE', 'Systems Engineer', 'Focus on reasoning, maths and verbal, plus basic coding.'], ['SP / DSE', 'Specialist Programmer, Digital Specialist Engineer', 'Add advanced coding problems and timed coding mocks.']].map(([t, s, d], k) => (
                 <label className={card({ i: true })} style={{ cursor: 'pointer', flexDirection: 'row', gap: 16, alignItems: 'flex-start' }} key={t}>
                   <input type="radio" name="track" defaultChecked={k === 0} style={{ width: 20, height: 20, accentColor: 'var(--act)', marginTop: 6, flex: 'none' }} />
@@ -95,7 +95,7 @@ export default async function CompanyPrep({ params }: P) {
 
         <Sec className={tw.light}>
           <div className={`${split()} ${tw.rev} ${tw.imgLast}`} data-reveal="split">
-            <Shot alt={`${name} prep dashboard showing section-wise progress`}><DashWin label="Web app, company prep" title={`${name} prep, section-wise progress`} unit="done" rows={[['Quant', 72], ['Reasoning', 58], ['Verbal', 81], ['Pseudocode', 44], ['Coding', 35]]} /></Shot>
+            <PrepDeskWin />
             <div>
               <h2 className={tw.h2} style={{ marginBottom: 24 }}>What you get in full {name} prep</h2>
               <Checks items={['Topic-wise practice for every section', `${INFOSYS.mocks} full-length proctored mocks in the desktop app`, ...(isInfosys ? ['Separate coding sets for SP and DSE'] : ['Previous hiring patterns and difficulty levels']), 'Section-wise analytics and your CTC Score']} />
@@ -131,12 +131,6 @@ export default async function CompanyPrep({ params }: P) {
           </div>
         </Sec>
 
-        {isInfosys && (
-          <Sec className={tw.light}>
-            <Head h="Students placed at Infosys after CTC prep" />
-            <Quotes items={INFOSYS_QUOTES} />
-          </Sec>
-        )}
 
         <Sec>
           <Head h="Prepare for other companies" />

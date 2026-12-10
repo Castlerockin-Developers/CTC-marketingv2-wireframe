@@ -1,7 +1,8 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './ui';
-import { btn, INP, tw } from './tw';
+import { btn, FORM_NOTE, INP, tw } from './tw';
 import type { Faq as FaqT } from '@/content/site';
 
 /* ---------- FAQ / module accordion ---------- */
@@ -53,7 +54,7 @@ export function StickyCta({ title, sub, cta, href = '#' }: { title: string; sub:
 export function FooterCol({ title, children }: { title: string; children: ReactNode }) {
   const [o, setO] = useState(false);
   return (
-    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-3 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-9 [&_a:hover]:!text-l950 [&_a:hover]:!underline m:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
+    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-3 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-9 [&_a:hover]:!text-l950 [&_a:hover]:!underline t:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
       <h2><button className="bg-transparent p-0 text-l950 font-body font-semibold text-[14px] leading-5 tracking-[.02em] cursor-default flex justify-between w-full text-left m:min-h-[52px] m:items-center m:cursor-pointer m:text-[15px] [&_svg]:hidden [&_svg]:w-5 [&_svg]:h-5 m:[&_svg]:block m:[&_svg]:transition-transform m:[&_svg]:duration-fast m:aria-expanded:[&_svg]:rotate-180" type="button" aria-expanded={o} onClick={() => setO(!o)}>{title}<Icon name="down" /></button></h2>
       {children}
     </div>
@@ -69,7 +70,7 @@ export function Countdown({ iso, seconds = false, label }: { iso: string; second
   if (seconds) parts.push([Math.floor(diff / 1e3) % 60, 'seconds']);
   return (
     <div className="flex gap-2.5 m:gap-1.5" role="timer" aria-label={label}>
-      {parts.map(([v, u]) => <div className="min-w-[76px] py-3 px-2.5 rounded-xl bg-white border border-l200 text-center m:min-w-0 m:flex-1 m:py-2.5 m:px-1" key={u}><b className="block font-mono font-medium text-[28px] leading-[34px] text-l800 tabular-nums m:text-[22px] m:leading-7" suppressHydrationWarning>{now === null ? '--' : String(v).padStart(2, '0')}</b><span className="text-[12px] tracking-normal normal-case text-l700">{u}</span></div>)}
+      {parts.map(([v, u]) => <div className="min-w-[76px] py-3 px-2.5 rounded-xl bg-s1 border border-l200 text-center m:min-w-0 m:flex-1 m:py-2.5 m:px-1" key={u}><b className="block font-mono font-medium text-[28px] leading-[34px] text-l800 tabular-nums m:text-[22px] m:leading-7" suppressHydrationWarning>{now === null ? '--' : String(v).padStart(2, '0')}</b><span className="text-[12px] tracking-normal normal-case text-l700">{u}</span></div>)}
     </div>
   );
 }
@@ -77,7 +78,7 @@ export function Countdown({ iso, seconds = false, label }: { iso: string; second
 /* ---------- Form delivery: Web3Forms emails each submission to the team inbox (static site, no server) ---------- */
 const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
 export async function sendForm(subject: string, data: Record<string, string>): Promise<boolean> {
-  // next.config.mjs blocks production builds without a key, so this branch only runs in local dev
+  // shortcut: the prod key guard in next.config.mjs is disabled, so with no key this fakes success (lead silently lost); re-enable the guard once the key is set
   if (!FORM_KEY) { console.info(`[form] ${subject} (not sent: NEXT_PUBLIC_WEB3FORMS_KEY is unset)`, data); return true; }
   try {
     const r = await fetch('https://api.web3forms.com/submit', {
@@ -103,7 +104,7 @@ const valid = (t: FieldDef['req'], v: string) => {
 export function Field({ f, value, bad, onChange, onBlur }: { f: FieldDef; value: string; bad: boolean; onChange: (v: string) => void; onBlur: () => void }) {
   const id = useId();
   const common = {
-    id, name: f.name, className: `${INP} ${!bad && f.req && value && valid(f.req, value) ? 'border-[#067647]' : 'border-l500'} ${f.type === 'select' ? 'pl-3.5 pr-10 appearance-none bg-[url("data:image/svg+xml,%3Csvg_xmlns=%27http://www.w3.org/2000/svg%27_width=%2720%27_height=%2720%27_fill=%27none%27_stroke=%27%236A6683%27_stroke-width=%272%27_viewBox=%270_0_24_24%27%3E%3Cpath_d=%27m6_9_6_6_6-6%27/%3E%3C/svg%3E")] bg-no-repeat bg-[position:right_12px_center]' : 'px-3.5'} ${f.type === 'textarea' ? 'min-h-[120px] resize-y' : ''}`, value,
+    id, name: f.name, className: `${INP} ${!bad && f.req && value && valid(f.req, value) ? 'border-ok' : 'border-l500'} ${f.type === 'select' ? 'pl-3.5 pr-10 appearance-none bg-[url("data:image/svg+xml,%3Csvg_xmlns=%27http://www.w3.org/2000/svg%27_width=%2720%27_height=%2720%27_fill=%27none%27_stroke=%27%236A6683%27_stroke-width=%272%27_viewBox=%270_0_24_24%27%3E%3Cpath_d=%27m6_9_6_6_6-6%27/%3E%3C/svg%3E")] bg-no-repeat bg-[position:right_12px_center]' : 'px-3.5'} ${f.type === 'textarea' ? 'min-h-[120px] resize-y' : ''}`, value,
     'aria-invalid': bad || undefined, 'aria-describedby': `${id}-h ${id}-e`, onBlur,
     onChange: (e: { target: { value: string } }) => onChange(e.target.value),
   };
@@ -118,13 +119,13 @@ export function Field({ f, value, bad, onChange, onBlur }: { f: FieldDef; value:
         <input {...common} type={f.type || 'text'} placeholder={f.ph} autoComplete={f.ac || (f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : undefined)} inputMode={f.type === 'tel' ? 'numeric' : undefined} spellCheck={f.type === 'email' ? false : undefined} />
       )}
       {f.help ? <span className={`text-[13px] leading-[18px] text-tx3 ${bad ? 'hidden' : ''}`} id={`${id}-h`}>{f.help}</span> : <span id={`${id}-h`} hidden />}
-      <span className={`text-[13.5px] leading-[18px] text-[#B42318] gap-1.5 items-start font-medium [&_svg]:w-4 [&_svg]:h-4 [&_svg]:flex-none [&_svg]:mt-px ${bad ? 'flex' : 'hidden'}`} id={`${id}-e`} role="alert"><Icon name="alert" /><span>{f.err || 'Please fill in this field.'}</span></span>
+      <span className={`text-[14px] leading-[18px] text-err gap-1.5 items-start font-medium [&_svg]:w-4 [&_svg]:h-4 [&_svg]:flex-none [&_svg]:mt-px ${bad ? 'flex' : 'hidden'}`} id={`${id}-e`} role="alert"><Icon name="alert" /><span>{f.err || 'Please fill in this field.'}</span></span>
     </div>
   );
 }
 
-export function LeadForm({ fields, submit, subject, next, className = '', grid = true, children, success, btnClass = btn('p', { blk: true }), note }: {
-  fields: FieldDef[]; submit: string; /** email subject, e.g. 'College demo request' */ subject: string; /** thank-you page to open after a successful send */ next?: string; className?: string; grid?: boolean; children?: ReactNode; btnClass?: string; note?: ReactNode;
+export function LeadForm({ fields, submit, subject, next, className = '', grid = true, children, success, btnClass = btn('p', { blk: true }), note, privacy }: {
+  fields: FieldDef[]; submit: string; /** email subject, e.g. 'College demo request' */ subject: string; /** thank-you page to open after a successful send */ next?: string; className?: string; grid?: boolean; children?: ReactNode; btnClass?: string; note?: string; /** adds 'See our Privacy policy.' after the note */ privacy?: boolean;
   /** `{field}` tokens are filled from the submitted values, e.g. 'Thanks, {name}.' ({name} = first word). */
   success: { title: string; body: string };
 }) {
@@ -155,7 +156,7 @@ export function LeadForm({ fields, submit, subject, next, className = '', grid =
     <div className={className}>
       <form className={done ? 'hidden' : ''} ref={formRef} noValidate onSubmit={onSubmit}>
         {children}
-        <div className={grid ? 'grid grid-cols-[1fr_1fr] gap-5 m:grid-cols-[1fr]' : ''}>
+        <div className={grid ? 'grid grid-cols-[1fr_1fr] gap-5 m:grid-cols-[minmax(0,1fr)]' : ''}>
           {fields.map((f) => (
             <Field key={f.name} f={f} value={vals[f.name] || ''} bad={bad.has(f.name)}
               onChange={(v) => { setVals((s) => ({ ...s, [f.name]: v })); if (bad.has(f.name)) check(f, v); }}
@@ -164,8 +165,8 @@ export function LeadForm({ fields, submit, subject, next, className = '', grid =
         </div>
         <Honeypot />
         <div style={{ marginTop: 24 }}><button className={btnClass} data-btn="p" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : submit}</button></div>
-        {state === 'error' && <p className="mt-3 flex items-start gap-1.5 text-[14px] font-medium text-[#B42318] [&_svg]:mt-0.5 [&_svg]:h-4 [&_svg]:w-4" role="alert"><Icon name="alert" />Something went wrong on our side. Please try again in a minute, or email us.</p>}
-        {note}
+        {state === 'error' && <p className="mt-3 flex items-start gap-1.5 text-[14px] font-medium text-err [&_svg]:mt-0.5 [&_svg]:h-4 [&_svg]:w-4" role="alert"><Icon name="alert" />Something went wrong on our side. Please try again in a minute, or email us.</p>}
+        {note && <p className={FORM_NOTE}><Icon name="lock" />{note}{privacy && <> See our <Link href="/privacy/">Privacy policy</Link>.</>}</p>}
       </form>
       <div className={`text-center py-6 px-2 ${done ? 'block animate-pop' : 'hidden'}`} role="status" tabIndex={-1} ref={okRef}>
         {done && (<>

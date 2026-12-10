@@ -33,7 +33,7 @@ export default async function CoursePage({ params }: P) {
       <Hero crumb={[['Home', '/'], ['Courses', '/courses/'], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={c.sub}
         chips={<Chips items={['Beginner', 'Practice after every module', 'First modules free']} />}
         cta={['Start this course free', APP_URL]} link={['Practise what you learn', '#practice']}
-        visual={<PracticeWin label={c.sample.label} tags={c.sample.tags} q={c.sample.q} opts={c.sample.opts} sel={0} />} />
+        visual={<PracticeWin shot="skills" label={c.sample.label} tags={c.sample.tags} q={c.sample.q} opts={c.sample.opts} sel={0} />} />
 
       <Sec>
         <Head h="What you’ll be able to do" />

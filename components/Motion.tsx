@@ -22,7 +22,8 @@ export default function Motion() {
   // One Lenis for the whole session, driven by GSAP's ticker so ScrollTrigger and Lenis share a frame.
   useEffect(() => {
     if (calm()) return;
-    lenis = new Lenis({ autoRaf: false, anchors: { offset: -80 }, lerp: 0.1 });
+    // Frame-based smoothing: follows trackpads and wheels without restarting an animation per tick; 0.12 glides briefly and settles fast.
+    lenis = new Lenis({ autoRaf: false, anchors: { offset: -80 }, lerp: 0.12 });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t: number) => lenis?.raf(t * 1000);
     gsap.ticker.add(tick);

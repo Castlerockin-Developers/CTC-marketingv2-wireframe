@@ -2,10 +2,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Faq, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
-import { ARROW, Btn, Card, Chips, Crumb, Head, PracticeWin, Icon, JsonLd, PH, Quotes, Sec, Shot } from '@/components/ui';
+import { ARROW, Btn, Card, Chips, Crumb, Head, PracticeWin, Icon, JsonLd, PH, Sec, Shot } from '@/components/ui';
 import { btn, card, heroGrid, split, tw } from '@/components/tw';
 import { APP_URL, SITE_URL } from '@/content/site';
-import { COURSE, LEARNER_QUOTES } from '@/content/dummy';
+import { COURSE } from '@/content/dummy';
 import { COURSE_LIST } from '@/content/courses';
 
 export const metadata = {
@@ -39,7 +39,7 @@ export default function Course() {
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Start this course free</Btn><a className={btn('g')} data-btn="g" href="#lesson1">Preview lesson 1</a></div>
             </div>
             <div className={card({ lg: true })} style={{ padding: 0, overflow: 'hidden' }}>
-              <Shot className="!border-0 !rounded-none" alt="Python lesson showing a for loop example"><PracticeWin label="Python course, lesson 4: for loops" tags={['Python', 'Loops']} q="for i in range(1, 6, 2): print(i). What prints?" opts={['1 3 5', '1 2 3 4 5', '2 4 6']} sel={0} /></Shot>
+              <Shot className="!border-0 !rounded-none" alt="Python lesson showing a for loop example"><PracticeWin shot="coding" label="Python course, lesson 4: for loops" tags={['Python', 'Loops']} q="for i in range(1, 6, 2): print(i). What prints?" opts={['1 3 5', '1 2 3 4 5', '2 4 6']} sel={0} /></Shot>
               <div style={{ padding: '20px 24px' }}>
                 <p className={tw.cap} style={{ fontWeight: 600 }}>What’s included</p>
                 <div className={tw.row} style={{ justifyContent: 'space-between', marginTop: 10 }}>
@@ -102,7 +102,6 @@ export default function Course() {
           </div>
         </Sec>
 
-        <Sec className={tw.light}><Head h="What learners say" /><Quotes items={LEARNER_QUOTES} /></Sec>
 
         <FaqSec h="Python course FAQs" intro={false} items={[
           ['Is Python good for placement coding rounds?', 'Yes. It’s concise, so you spend less time typing and more time solving.'],

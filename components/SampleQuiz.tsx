@@ -37,7 +37,7 @@ export default function SampleQuiz({ company, minutes }: { company: string; minu
   const show = (s: typeof state) => (state === s ? 'block' : 'hidden');
 
   return (
-    <div className="bg-white border border-l200 rounded-[20px] overflow-hidden shadow-2" data-hide-sticky="">
+    <div className="bg-s1 border border-l200 rounded-[20px] overflow-hidden shadow-2" data-hide-sticky="">
       <div className="flex items-center justify-between gap-3 py-4 px-6 border-b border-l200 bg-l50 m:py-3 m:px-4"><span className={tw.mono} style={{ color: 'var(--act)', fontSize: 14 }}>{company} sample</span><span className="font-mono font-medium text-l800 text-[13px] inline-flex gap-1.5 items-center"><Icon name="clock" />{minutes}:00</span></div>
       <div className={`h-1.5 bg-l100 ${show('q')}`}><i className="block h-full bg-[linear-gradient(90deg,var(--lav),var(--act))] w-[10%] transition-[width] duration-med" style={{ width: `${(n + 1) * 10}%` }} /></div>
       <div className="p-8 m:p-5">

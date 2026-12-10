@@ -25,17 +25,13 @@ const GROUPS: [id: string, title: string, items: FaqT[], more: [string, string]]
   ], ['Download the app', '/download/']],
   ['ctc-score', 'CTC Score', [
     ['What does my score measure?', 'Readiness for placement tests, from 0 to 10, based on skills, practice and proctored performance.'],
-    ['Is it related to salary CTC?', 'No, the name is a coincidence of initials.'],
+    ['Is it related to salary CTC?', 'No. CTC Score measures how ready you are for a proctored hiring test. It says nothing about salary or placement outcomes.'],
   ], ['About the CTC Score', '/ctc-score/']],
   ['billing', 'Billing', [
     ['How much do plans cost?', 'Free is ₹0. Pro is ₹3,499 for 6 months or ₹5,499 for 12 months. Pro + Placement is ₹7,499 for 6 months or ₹9,999 for 12 months. Taxes as applicable.'],
     ['How do I pay?', 'UPI, cards or net banking.'],
     ['Can I get a refund?', 'See our Refund & cancellation policy.'],
   ], ['Refund & cancellation policy', '/refund-policy/']],
-  ['contests', 'Contests', [
-    ['How often are contests held?', 'Every month. Upcoming dates are on the contests page.'],
-    ['What can I win?', 'Elite-tier winners can win premium tech hardware or course scholarships; Growth-tier winners get access to premium hiring events; every participant gets recognition on their profile.'],
-  ], ['See contests', '/contests/']],
   ['colleges', 'Colleges', [
     ['Can our college run its own exams on Crack The Campus?', 'Yes. Upload your internal tests and run them in the proctored desktop app.'],
     ['How is college pricing calculated?', 'Per student per year, based on cohort size, integrations and support. Book a demo for a quote.'],

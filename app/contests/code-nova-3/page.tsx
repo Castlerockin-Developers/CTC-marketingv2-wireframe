@@ -46,7 +46,7 @@ export default function Contest() {
           <Head h="Contest details" />
           <dl className="grid grid-cols-5 overflow-hidden rounded-[24px] border border-line bg-white t:grid-cols-3 m:grid-cols-1" data-reveal="">
             {[['Format', CONTEST.format], ['Duration', CONTEST.duration], ['Eligibility', CONTEST.eligibility], ['Languages', CONTEST.languages], ['Where', 'Crack The Campus desktop app']].map(([k, v]) => (
-              <div className="border-line p-7 [&+&]:border-l t:[&:nth-child(4)]:border-l-0 t:[&:nth-child(n+4)]:border-t m:!border-l-0 m:p-5 m:[&+&]:border-t" key={k}><dt className="font-mono text-[12px] font-medium uppercase tracking-[.08em] text-muted">{k}</dt><dd className="mt-3 text-[17px] font-semibold leading-[26px] text-ink">{v}</dd></div>
+              <div className="border-line p-7 [&+&]:border-l t:[&:nth-child(4)]:border-l-0 t:[&:nth-child(n+4)]:border-t m:!border-l-0 m:p-5 m:[&+&]:border-t" key={k}><dt className="text-[13px] font-medium text-muted">{k}</dt><dd className="mt-3 text-[17px] font-semibold leading-[26px] text-ink">{v}</dd></div>
             ))}
           </dl>
         </Sec>
@@ -59,7 +59,7 @@ export default function Contest() {
               return (
                 <div className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${k === 0 ? 'bg-[#211A4A] text-white' : k === 1 ? 'border border-tint2 bg-tint' : 'border border-line bg-white'}`} key={h}>
                   {k === 0 && <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(162,148,249,.45),transparent_65%)]" />}
-                  <p className={`relative font-mono text-[12px] font-medium uppercase tracking-[.08em] ${k === 0 ? 'text-lav' : 'text-muted'}`}>{h}</p>
+                  <p className={`relative text-[13px] font-medium ${k === 0 ? 'text-lav' : 'text-muted'}`}>{h}</p>
                   <p className={`relative mt-4 font-head font-extrabold leading-none tracking-[-.03em] ${ranks ? 'text-[64px] m:text-[52px]' : 'text-[30px] leading-9'} ${k === 0 ? 'text-white' : 'text-ink'}`}>{ranks || r}</p>
                   {ranks && <p className={`relative mt-2 text-[14px] ${k === 0 ? 'text-white/60' : 'text-muted'}`}>Ranks</p>}
                   <p className={`relative mt-auto pt-8 text-[17px] leading-7 ${k === 0 ? 'text-white/85' : 'text-body'}`}>{p}</p>

@@ -74,7 +74,7 @@ export function Cards({ h, p, items, cols = 3, alt, id }: { h: string; p?: React
 }
 
 /** Numbered steps: heading sticks on the left, big numbered rows on the right (plain strings become step titles). */
-export function Steps({ h, p, items, alt, id, cta }: { h: string; p?: ReactNode; items: (string | [string, string] | [string, string, string])[]; alt?: boolean; id?: string; cta?: Link2 }) {
+export function Steps({ h, p, items, alt, id, cta, aside }: { h: string; p?: ReactNode; items: (string | [string, string] | [string, string, string])[]; alt?: boolean; id?: string; cta?: Link2; aside?: ReactNode }) {
   return (
     <Sec className={alt ? tw.light : ''} id={id}>
       <div className="grid grid-cols-[5fr_7fr] gap-16 t:gap-10 m:grid-cols-1 m:gap-8">
@@ -82,6 +82,7 @@ export function Steps({ h, p, items, alt, id, cta }: { h: string; p?: ReactNode;
           <h2 className={tw.h2}>{h}</h2>
           {p && <p className={`${tw.lead} mt-4`}>{p}</p>}
           {cta && <div className="mt-8"><Btn href={cta[1]}>{cta[0]}</Btn></div>}
+          {aside && <div className="mt-8">{aside}</div>}
         </div>
         <ol className="list-none border-b border-line" data-reveal="kids">
           {items.map((s, k) => {
@@ -89,7 +90,7 @@ export function Steps({ h, p, items, alt, id, cta }: { h: string; p?: ReactNode;
             return (
               <li key={t} className="grid grid-cols-[88px_1fr] items-baseline gap-4 border-t border-line py-8 m:grid-cols-[56px_1fr] m:py-6">
                 <span className="font-head text-[44px] font-extrabold leading-none tracking-[-.03em] text-[#C4B9F6] m:text-[32px]" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
-                <div>{tag && <p className="mb-1.5 font-mono text-[12.5px] uppercase tracking-[.06em] text-muted">{tag}</p>}<h3 className={tw.h3s}>{t}</h3>{d && <p className="mt-2 text-[17px] leading-7 text-body">{d}</p>}</div>
+                <div>{tag && <p className="mb-1.5 text-[13px] font-medium text-muted">{tag}</p>}<h3 className={tw.h3s}>{t}</h3>{d && <p className="mt-2 text-[17px] leading-7 text-body">{d}</p>}</div>
               </li>
             );
           })}

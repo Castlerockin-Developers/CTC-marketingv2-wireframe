@@ -8,7 +8,7 @@ import { btn, split, tw } from '@/components/tw';
 import { APP_URL, SITE_URL } from '@/content/site';
 
 export const metadata = {
-  title: 'Pricing: free plan, Pro and Pro + Placement',
+  title: { absolute: 'Pricing: Free & Pro Placement Prep Plans | CTC' },
   description: 'Start free with no credit card. Pro from ₹3,499 for 6 months; Pro + Placement from ₹7,499. Institutional licences for colleges.',
   alternates: { canonical: '/pricing/' },
 };
@@ -44,7 +44,7 @@ export default function Pricing() {
           <div className={`${split()}`} data-reveal="split" style={{ alignItems: 'start' }}>
             <h2 className={tw.h2}>What “placement support” includes</h2>
             <div>
-              <p className={tw.lead}>Four one-to-one mock interviews with industry reviewers, two resume reviews, weekly drive alerts for your branch and graduation year, and priority registration for partner hiring events.</p>
+              <p className={tw.lead}>Extra help to prepare for the hiring season and apply to drives. Email us for the current list of what is included.</p>
               <div className={`${tw.alert} ${tw.aInfo}`} style={{ marginTop: 24 }}><Icon name="info" /><span>Placement support helps you prepare and apply. It does not guarantee a job offer.</span></div>
             </div>
           </div>

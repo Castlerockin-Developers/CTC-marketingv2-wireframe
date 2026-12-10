@@ -47,10 +47,10 @@ export default function Aptitude() {
             <article key={g} className={`${card({ lg: true })} flex flex-col`}>
               <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
                 <h3 className={tw.h3s}>{g}</h3>
-                <span className="font-mono text-[12.5px] uppercase tracking-[.06em] text-muted">{ts.length} topics</span>
+                <span className="text-[13px] font-medium text-muted">{ts.length} topics</span>
               </div>
               <ul className="mb-8 list-none">
-                {ts.map((t) => <li key={t}><a href={APP_URL} className="group flex items-center justify-between border-b border-line py-2.5 text-[15.5px] !text-body !no-underline hover:!text-act">{t}<span className="text-line-2 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-act"><Icon name="arrow" /></span></a></li>)}
+                {ts.map((t) => <li key={t}><a href={APP_URL} className="group flex items-center justify-between border-b border-line py-2.5 text-[15px] !text-body !no-underline hover:!text-act">{t}<span className="text-line-2 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-act"><Icon name="arrow" /></span></a></li>)}
               </ul>
               <Btn kind="s" href={APP_URL} className="mt-auto self-start">Practise {g.toLowerCase()}</Btn>
             </article>
@@ -64,7 +64,7 @@ export default function Aptitude() {
         'Full aptitude mocks in company patterns',
         'Topic-wise accuracy and speed tracking',
         <>The <Link href="/courses/aptitude-reasoning/">Aptitude & Logical Reasoning course</Link> for structured learning</>,
-      ]} visual={<DashWin title="Your aptitude, by topic" label="Topic tracker" unit="accuracy" rows={[['Percentages', 84], ['Time and work', 62], ['Series', 78], ['Seating arrangements', 51], ['Reading comprehension', 70]]} />} />
+      ]} visual={<DashWin shot="dashboard" title="Your aptitude, by topic" label="Topic tracker" unit="accuracy" rows={[['Percentages', 84], ['Time and work', 62], ['Series', 78], ['Seating arrangements', 51], ['Reading comprehension', 70]]} />} />
 
       <Steps alt h="How to prepare for an aptitude test for placement" items={[
         ['Find weak topics', 'Take one full aptitude mock.'],

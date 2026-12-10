@@ -44,7 +44,7 @@ export default function Pseudocode() {
       <Sec className={tw.light} id="example">
         <Head h="Worked example" p="What does this print?" />
         <div className="grid grid-cols-[1fr_1fr] gap-6 m:grid-cols-1" data-reveal="kids">
-          <pre className="m-0 overflow-x-auto rounded-[20px] bg-[#0B0B0F] p-7 font-mono text-[15px] leading-7 text-white"><code>{CODE}</code></pre>
+          <pre className="m-0 overflow-x-auto rounded-[20px] bg-code p-7 font-mono text-[15px] leading-7 text-white"><code>{CODE}</code></pre>
           <div className={`${tw.tablebox}`}>
             <table className={tw.dtable}>
               <thead><tr><th scope="col">i</th><th scope="col">total</th></tr></thead>

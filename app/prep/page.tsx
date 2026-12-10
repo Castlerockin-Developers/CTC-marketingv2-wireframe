@@ -1,18 +1,19 @@
-import Link from 'next/link';
 import { Page, PageBanner, Prose, Steps } from '@/components/blocks';
-import { Crumb, Head, Icon, Sec } from '@/components/ui';
+import { Crumb, Head, Sec } from '@/components/ui';
+import { CompanyGrid } from './CompanyGrid';
 import { APP_URL, NOT_AFFILIATED } from '@/content/site';
 
 // Content doc §3.3 Company prep hub. The doc asks for company names as text here, not logos.
-// Capgemini leads (the only card whose doc copy names its rounds, so the only one with round tags).
+// The featured card is random per visit and follows hover (CompanyGrid); its round tags show only while featured.
+// Only Capgemini's rounds come from the content doc; the other tags are placeholders to verify against it.
 const COS: [name: string, body: string, href: string, link: string, tags?: string[]][] = [
   ['Capgemini', 'Pseudocode, aptitude, English and the game-based aptitude round. Play the games before test day.', '/prep/capgemini/', 'Start Capgemini prep', ['Pseudocode', 'Aptitude', 'English', 'Game-based aptitude']],
-  ['Infosys', 'Pattern by round, free sample and full mocks.', '/prep/infosys/', 'Start Infosys prep'],
-  ['Wipro', 'Elite NTH pattern, eligibility and mocks.', '/prep/wipro/', 'Start Wipro prep'],
-  ['HCL', 'Test pattern and practice for HCL fresher hiring.', '/prep/hcl/', 'Start HCL prep'],
-  ['LTIMindtree', 'Aptitude test practice and mocks.', '/prep/ltimindtree/', 'Start LTIMindtree prep'],
-  ['Oracle', 'Aptitude and technical practice for freshers.', '/prep/oracle/', 'Start Oracle prep'],
-  ['Microsoft', 'Online assessment practice for freshers.', '/prep/microsoft/', 'Start Microsoft prep'],
+  ['Infosys', 'Pattern by round, free sample and full mocks.', '/prep/infosys/', 'Start Infosys prep', ['Reasoning', 'Maths', 'Verbal', 'Pseudocode']],
+  ['Wipro', 'Elite NTH pattern, eligibility and mocks.', '/prep/wipro/', 'Start Wipro prep', ['Aptitude', 'Essay writing', 'Coding']],
+  ['HCL', 'Test pattern and practice for HCL fresher hiring.', '/prep/hcl/', 'Start HCL prep', ['Quantitative', 'Logical', 'Verbal']],
+  ['LTIMindtree', 'Aptitude test practice and mocks.', '/prep/ltimindtree/', 'Start LTIMindtree prep', ['Aptitude', 'Logical', 'Verbal', 'Coding']],
+  ['Oracle', 'Aptitude and technical practice for freshers.', '/prep/oracle/', 'Start Oracle prep', ['Aptitude', 'Technical MCQ', 'Coding']],
+  ['Microsoft', 'Online assessment practice for freshers.', '/prep/microsoft/', 'Start Microsoft prep', ['Online assessment', 'Coding', 'Problem solving']],
   ['More companies', 'We’re adding new companies every season. Tell us which one you need.', '/contact/', 'Request a company'],
 ];
 export const metadata = {
@@ -38,22 +39,7 @@ export default function PrepHub() {
 
       <Sec id="companies">
         <Head h="Choose your company" />
-        <ul className="grid list-none grid-cols-4 gap-4 t:grid-cols-2 m:grid-cols-1" data-reveal="kids">
-          {COS.map(([name, body, href, link, tags], k) => {
-            const lead = k === 0, more = href === '/contact/';
-            return (
-              <li key={name} className={lead ? 'col-span-2 row-span-2 m:col-span-1' : more ? 'col-span-2 m:col-span-1' : ''}>
-                <Link href={href} className={`group relative flex h-full flex-col rounded-[24px] p-7 !no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 ${lead ? 'bg-ink p-10 text-white hover:shadow-[0_24px_60px_rgba(29,29,31,.25)] m:p-7' : more ? 'border-[1.5px] border-dashed border-line-2 bg-transparent hover:border-ink' : 'border border-line bg-white hover:border-line-2 hover:shadow-2'}`}>
-                  <span className={`font-head font-extrabold tracking-[-.025em] ${lead ? 'text-[56px] leading-[60px] m:text-[40px] m:leading-[44px]' : 'text-[28px] leading-9'} ${lead ? 'text-white' : 'text-ink'}`}>{name}</span>
-                  {tags && <span className="mt-6 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[14px] font-medium text-white">{t}</span>)}</span>}
-                  <span className={`mt-4 block ${lead ? 'max-w-[440px] text-[18px] leading-[30px] text-white/75' : 'text-[15px] leading-6 text-body'}`}>{body}</span>
-                  <span className={`mt-auto flex items-center gap-2 pt-8 font-medium ${lead ? 'text-lav' : 'text-act'}`}>{link}<span className="transition-transform duration-200 group-hover:translate-x-1"><Icon name="arrow" /></span></span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-6 text-[13.5px] text-muted">{NOT_AFFILIATED}</p>
+        <CompanyGrid cos={COS} />
       </Sec>
 
       <Steps alt h="How company prep works" items={[

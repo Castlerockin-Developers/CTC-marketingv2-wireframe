@@ -7,7 +7,7 @@ import { APP_URL, COLLEGE_INCLUDES, PLAN_PRICES } from '@/content/site';
 
 type Len = '6' | '12';
 const checks = (items: string[], c = '') => <ul className={`${CHECKS} text-[15px] leading-[22px] ${c}`}>{items.map((t) => <li className="flex gap-3 items-start [&_svg]:w-5 [&_svg]:h-5 [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-act" key={t}><Icon name="checkc" /><span>{t}</span></li>)}</ul>;
-const PLAN = 'bg-white border border-l200 rounded-[20px] p-8 flex flex-col relative m:p-6';
+const PLAN = 'bg-s1 border border-l200 rounded-[20px] p-8 flex flex-col relative m:p-6';
 const PLAN_H3 = 'font-head text-[22px] leading-[30px] text-tx';
 const PD = 'text-[15px] leading-[22px] text-tx3 mt-1.5 min-h-11';
 const planBtn = (kind: 'p' | 's') => `${btn(kind, { blk: true })} my-6`;
@@ -24,7 +24,7 @@ export function PricingPlans() {
       {o.rec && <span className={`${tw.badge} ${tw.bGold} absolute -top-3.5 left-8`}>Recommended</span>}
       <h3 className={PLAN_H3}>{o.name}</h3><p className={PD}>{o.desc}</p>
       <div className="flex items-baseline gap-2 mt-5 flex-wrap"><b className="font-head font-bold text-[44px] leading-[52px] text-tx tracking-[-.02em] tabular-nums">{o.price}</b><span className="text-tx3 text-[15px]">{o.per}</span></div>
-      <p className="text-[14px] text-tx3 min-h-[22px]">{o.was ? <><span className={tw.sr}>Previously </span><s className="text-tx3">{o.was}</s></> : ' '}</p>
+      <p className="text-[14px] text-tx3 min-h-[22px]">{o.was ? <><span className={tw.sr}>Previously </span><s className="text-tx3">{o.was}</s></> : ' '}</p>
       {o.cta}{checks(o.feats)}
     </article>
   );
@@ -38,15 +38,15 @@ export function PricingPlans() {
         </div>
         <div className={`inline-flex ${tw.seg}`} role="group" aria-label="Plan length" style={{ visibility: aud === 'col' ? 'hidden' : undefined }}>
           <button className={tw.segBtn} type="button" aria-pressed={len === '6'} onClick={() => setLen('6')}>6 months</button>
-          <button className={`${tw.segBtn} m:leading-[18px]`} type="button" aria-pressed={len === '12'} onClick={() => setLen('12')}>12 months<span className="font-medium text-[12.5px] ml-1.5 text-inherit opacity-90 m:block m:m-0 m:text-[11.5px] m:leading-[14px]">save up to 50%</span></button>
+          <button className={`${tw.segBtn} m:leading-[18px]`} type="button" aria-pressed={len === '12'} onClick={() => setLen('12')}>12 months<span className="font-medium text-[13px] ml-1.5 text-inherit opacity-90 m:block m:m-0 m:text-[12px] m:leading-[14px]">save up to 50%</span></button>
         </div>
       </div>
       {aud === 'stu' ? (
         <>
-          <div className="grid grid-cols-[repeat(3,1fr)] gap-6 items-stretch mt-12 m:grid-cols-[1fr] m:gap-7 m:mt-8" style={{ textAlign: 'left' }}>
+          <div className="grid grid-cols-[repeat(3,1fr)] gap-6 items-stretch mt-12 m:grid-cols-[minmax(0,1fr)] m:gap-7 m:mt-8" style={{ textAlign: 'left' }}>
             {plan({ name: 'Free', desc: 'No credit card required. Start now, upgrade when you’re ready.', price: '₹0', per: 'forever', cta: <a className={planBtn('s')} data-btn="s" href={APP_URL}>Start free</a>, feats: ['1 AI-powered resume', '5 CTC assessments', 'Practice assessments', 'Limited AI help', 'Limited contests'] })}
             {plan({ name: 'Pro', desc: 'Assessments, courses and contests for a focused prep window.', ...P('pro'), cta: <a className={planBtn('s')} data-btn="s" href={APP_URL}>Get Pro</a>, feats: ['13 resume exports', '23 CTC assessments a month', 'Advanced courses', 'Full contest access', 'Internship opportunities', 'Extended AI limits', 'Detailed analytics'] })}
-            {plan({ rec: true, name: 'Pro + Placement', desc: 'Everything in Pro, plus placement support for the hiring season.', ...P('pp'), cta: <span data-hide-sticky=""><a className={planBtn('p')} data-btn="p" href={APP_URL}>Get Pro + Placement</a></span>, feats: ['18 resume exports', '25 CTC assessments a month', 'Twice the AI limits of Pro', 'Everything in Pro', '4 mock interviews, 2 resume reviews and drive alerts'] })}
+            {plan({ rec: true, name: 'Pro + Placement', desc: 'Everything in Pro, plus placement support for the hiring season.', ...P('pp'), cta: <span data-hide-sticky=""><a className={planBtn('p')} data-btn="p" href={APP_URL}>Get Pro + Placement</a></span>, feats: ['18 resume exports', '25 CTC assessments a month', 'Twice the AI limits of Pro', 'Everything in Pro', 'Placement support for the hiring season'] })}
           </div>
           <p className={NOTE} style={{ textAlign: 'center' }}><Icon name="info" />Struck-through prices are the earlier list prices. Confirm they were really charged before launch, or remove them.</p>
         </>
@@ -56,7 +56,7 @@ export function PricingPlans() {
           <h3 className={PLAN_H3} style={{ marginTop: 12 }}>Institutional licence, custom quote</h3>
           <p className={PD}>Priced per student per year, based on cohort size, integrations and support. Invoicing and custom terms available.</p>
           {checks(COLLEGE_INCLUDES, CHECKS2)}
-          <div className={tw.ctaRow} style={{ marginTop: 28 }}><Link className={`${btn('p')} my-6`} data-btn="p" href="/colleges/#demo">Get a quote</Link><Link className={ARROW} href="/colleges/">Explore the college platform<Icon name="arrow" /></Link></div>
+          <div className={tw.ctaRow} style={{ marginTop: 28 }}><Link className={`${btn('p')} my-6`} data-btn="p" href="/colleges/demo/">Get a quote</Link><Link className={ARROW} href="/colleges/">Explore the college platform<Icon name="arrow" /></Link></div>
         </div>
       )}
     </>
@@ -86,11 +86,11 @@ export function CompareTable() {
       <div className={`hidden m:flex m:mb-3 ${tw.seg}`} role="group" aria-label="Choose a plan to compare">
         {PLANS_H.map(([t], k) => <button className={tw.segBtn} key={t} type="button" aria-pressed={col === k + 1} onClick={() => setCol(k + 1)}>{t}</button>)}
       </div>
-      <table className="w-full border-separate border-spacing-0 text-[15.5px]">
+      <table className="w-full border-separate border-spacing-0 text-[15px]">
         <caption className={tw.sr}>Feature comparison of Free, Pro and Pro + Placement</caption>
         <thead className="m:hidden">
           <tr>
-            <th scope="col" className="sticky top-[72px] z-[2] w-[34%] border-b border-line-2 bg-alt pb-5 align-bottom text-left font-mono text-[12px] font-medium uppercase tracking-[.08em] text-muted">Compare features</th>
+            <th scope="col" className="sticky top-[72px] z-[2] w-[34%] border-b border-line-2 bg-alt pb-5 align-bottom text-left text-[13px] font-medium text-muted">Compare features</th>
             {PLANS_H.map(([n, pr, cta, href], k) => (
               <th scope="col" key={n} className={`sticky top-[72px] z-[2] border-b border-line-2 px-5 pb-5 pt-6 text-left align-bottom font-normal ${k === 2 ? 'rounded-t-[20px] bg-tint' : 'bg-alt'}`}>
                 <span className="block font-head text-[20px] font-bold text-ink">{n}</span>
@@ -102,7 +102,7 @@ export function CompareTable() {
         </thead>
         {GROUPS.map(([g, rows], gi) => (
           <tbody key={g}>
-            <tr><th scope="rowgroup" className="pb-3 pt-9 text-left font-mono text-[12px] font-medium uppercase tracking-[.08em] text-act m:pt-6">{g}</th>{[0, 1, 2].map((k) => <td key={k} className={`${k === 2 ? HL : ''} ${hide(k)}`} />)}</tr>
+            <tr><th scope="rowgroup" className="pb-3 pt-9 text-left text-[13px] font-medium text-act m:pt-6">{g}</th>{[0, 1, 2].map((k) => <td key={k} className={`${k === 2 ? HL : ''} ${hide(k)}`} />)}</tr>
             {rows.map((r, ri) => {
               const last = gi === GROUPS.length - 1 && ri === rows.length - 1;
               return (

@@ -10,8 +10,8 @@ import type { Quote } from '@/content/dummy';
 // arrow chip, underlined text links for everything secondary, painted art cards, result cards.
 type PillKind = 'act' | 'white';
 const PILL: Record<PillKind, [string, string]> = {
-  act: ['bg-act !text-white hover:bg-act-h', 'bg-white text-act'],
-  white: ['bg-white !text-ink hover:bg-alt', 'bg-act text-white'],
+  act: ['bg-act !text-white hover:bg-act-h', 'bg-s1 text-act'],
+  white: ['bg-s1 !text-ink hover:bg-alt', 'bg-act text-white'],
 };
 
 /** The one filled button on a screen: label plus a round arrow chip that nudges on hover. */
@@ -25,10 +25,10 @@ export function Pill({ href, kind = 'act', children, className = '' }: { href: s
   );
 }
 
-/** Secondary action: an underlined text link with a sliding arrow (light or on-dark). */
+/** Secondary action: a text link with a sliding arrow (light or on-dark). */
 export function TextLink({ href, children, dark, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium underline decoration-1 underline-offset-4 ${dark ? '!text-white decoration-white/50 hover:decoration-white' : '!text-ink decoration-line-2 hover:decoration-ink'} ${className}`}>
+    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium !no-underline ${dark ? '!text-white' : '!text-ink'} ${className}`}>
       {children}<span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
     </Link>
   );
@@ -56,11 +56,11 @@ const scoreIn = (q: Quote) => q.meta.match(/CTC Score ([\d.]+)/)?.[1];
 export function Scorecard({ q }: { q: Quote }) {
   const co = placedAt(q), score = scoreIn(q);
   return (
-    <figure className="mt-20 grid grid-cols-[220px_1fr] overflow-hidden rounded-[24px] border border-line bg-white m:mt-14 m:grid-cols-1" data-reveal="">
+    <figure className="mt-20 grid grid-cols-[220px_1fr] overflow-hidden rounded-[24px] border border-line bg-s1 m:mt-14 m:grid-cols-1" data-reveal="">
       <div className="flex flex-col justify-between gap-6 bg-alt p-7 m:flex-row m:items-center m:p-5">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white font-head text-[20px] font-bold text-muted" aria-hidden="true">{initials(q.name)}</span>
-        {co ? <span><span className="block text-[12px] font-medium uppercase tracking-[.08em] text-muted">Placed at</span><span className="mt-2 flex h-8 items-center"><Logo c={co} alt={co.name} /></span></span>
-          : score ? <span><span className="block text-[12px] font-medium uppercase tracking-[.08em] text-muted">CTC Score</span><span className="font-mono text-[34px] font-medium leading-none text-act">{score}<span className="text-[16px] text-muted"> / 10</span></span></span> : null}
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-s1 font-head text-[20px] font-bold text-muted" aria-hidden="true">{initials(q.name)}</span>
+        {co ? <span><span className="block text-[13px] font-medium text-muted">Placed at</span><span className="mt-2 flex h-8 items-center"><Logo c={co} alt={co.name} /></span></span>
+          : score ? <span><span className="block text-[13px] font-medium text-muted">CTC Score</span><span className="font-mono text-[34px] font-medium leading-none text-act">{score}<span className="text-[16px] text-muted"> / 10</span></span></span> : null}
       </div>
       <div className="p-8 m:p-6">
         <blockquote className="m-0 font-head text-[22px] font-bold leading-[32px] tracking-[-.01em] text-ink m:text-[19px] m:leading-7">“{q.text}”</blockquote>

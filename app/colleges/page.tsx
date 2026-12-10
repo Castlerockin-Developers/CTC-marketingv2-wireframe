@@ -4,10 +4,10 @@ import Footer from '@/components/Footer';
 import { Steps } from '@/components/blocks';
 import { LeadForm, StickyCta, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
-import { card, FORM_CARD, FORM_NOTE, FSUB, heroGrid, split, tw } from '@/components/tw';
-import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, QM, QUOTE, QUOTE_CAP, QUOTE_WHO, DashWin, Head, Icon, PracticeWin, ProctorWin, Proof, Sec, Shot, VaultWin } from '@/components/ui';
+import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
+import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, DashWin, Head, Icon, PracticeWin, ProctorWin, Proof, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
-import { PARTNER_COLLEGES, REPLY_TIME, STATS, TPO_QUOTE } from '@/content/dummy';
+import { STATS } from '@/content/dummy';
 
 export const metadata = {
   title: { absolute: 'Placement Management & Assessment Platform for Colleges' },
@@ -43,8 +43,8 @@ export default function Colleges() {
             </div>
             <div id="demo" data-hide-sticky="">
               <LeadForm next="/colleges/demo/thank-you/" subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
-                note={<p className={FORM_NOTE}><Icon name="lock" />We reply within {REPLY_TIME}. No spam.</p>}
-                success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you within ${REPLY_TIME} to confirm a time.` }}>
+                note="No spam."
+                success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you to confirm a time.` }}>
                 <h2 className={tw.h3s}>Book a 20-minute demo</h2>
                 <p className={FSUB}>See the admin suite with your own use case.</p>
               </LeadForm>
@@ -53,8 +53,8 @@ export default function Colleges() {
         </section>
 
         <Sec className={tw.light} style={{ padding: '56px 0' }}>
-          <Proof label="Colleges running placements on Crack The Campus" logos={PARTNER_COLLEGES}
-            stats={[[STATS.colleges, 'partner colleges'], [STATS.drives, 'proctored drives run'], [STATS.studentsAssessed, 'students assessed'], [STATS.caseMetric, 'more first-round clears (case study)']]} />
+          <Proof label="Colleges running placements on Crack The Campus"
+            stats={[[STATS.drives, 'proctored drives run']]} />
         </Sec>
 
         <Sec>
@@ -94,7 +94,7 @@ export default function Colleges() {
           <div className="grid grid-cols-[4fr_8fr] gap-16 t:gap-10 m:grid-cols-1 m:gap-8">
             <div className="sticky top-28 self-start m:static"><h2 className={tw.h2}>Integrity and student data</h2><p className={`${tw.lead} mt-4`}>The questions your IT team and principal will ask.</p></div>
             <dl className="border-t border-line-2" data-reveal="kids">
-              {[['What is recorded', 'Webcam snapshots, screen focus events and tab switches during proctored tests only.', 'camera'], ['Where it’s stored', 'Encrypted servers in India (AWS Mumbai region).', 'server'], ['How long it’s kept', 'Proctoring media for 90 days; scores for the length of your licence.', 'hourglass'], ['Who can see it', 'Your TPO and HODs, plus Crack The Campus support on request.', 'eye']].map(([h, p]) => (
+              {[['What is recorded', 'Webcam snapshots, screen focus events and tab switches during proctored tests only.', 'camera'], ['Where it’s stored', 'Encrypted servers in India.', 'server'], ['How long it’s kept', 'Proctoring media for 90 days; scores for the length of your licence.', 'hourglass'], ['Who can see it', 'Your TPO and HODs, plus Crack The Campus support on request.', 'eye']].map(([h, p]) => (
                 <div key={h} className="grid grid-cols-[220px_1fr] gap-8 border-b border-line py-7 m:grid-cols-1 m:gap-2 m:py-5"><dt className="font-head text-[19px] font-bold leading-7 text-ink">{h}</dt><dd className="text-[17px] leading-7 text-body">{p}</dd></div>
               ))}
             </dl>
@@ -108,14 +108,6 @@ export default function Colleges() {
           ['Ongoing', 'Dedicated account manager and priority support.'],
         ]} />
 
-        <Sec className={tw.light} id="case-study">
-          <figure className={`${card({ lg: true })} ${QUOTE}`} style={{ maxWidth: 960, margin: '0 auto' }}>
-            <span className={QM}><Icon name="quote" /></span>
-            <blockquote className="m-0 text-tx font-head text-[28px] leading-[38px] font-bold tracking-[-.01em] m:text-[22px] m:leading-[30px]">“{TPO_QUOTE.text}”</blockquote>
-            <div className={tw.row} style={{ gap: 12 }}>{TPO_QUOTE.metrics.map((m) => <span className={`${tw.badge} ${tw.bGold}`} key={m}>{m}</span>)}</div>
-            <figcaption className={QUOTE_CAP}><span><b className={QUOTE_WHO}>{TPO_QUOTE.name}</b><span className="text-[14px] text-tx3">{TPO_QUOTE.meta}</span></span></figcaption>
-          </figure>
-        </Sec>
 
         <Sec>
           <div className={`${split()}`} data-reveal="split" style={{ alignItems: 'start' }}>
