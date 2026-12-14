@@ -1,8 +1,9 @@
 // Real facts and shared structure, taken from ctc-light-mockups.html / the content doc.
 
-// Web app (ctc-wapp). Required for production builds (checked in next.config.mjs).
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/$/, '') || '#';
-export const LOGIN_URL = APP_URL === '#' ? '#' : `${APP_URL}/login`;
+// Web app (ctc-wapp). Default to the live app so Log in / Start free never fall back to "#".
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.crackthecampus.com').replace(/\/$/, '');
+// The web app uses hash routing, so /login would open the app root instead of the login screen.
+export const LOGIN_URL = `${APP_URL}/#/login`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://crackthecampus.com').replace(/\/$/, '');
 export const DOWNLOAD_URL = '/download/';
 
