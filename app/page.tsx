@@ -160,7 +160,7 @@ export default function Home() {
           <JourneyBar items={[['Learn and practise', 'practise'], ['Prove it under test conditions', 'prove'], ['Get your CTC Score', 'ctc-score'], ['Get placed', 'get-placed']]} />
           <div className={tw.wrap}>
             <div className="mx-auto max-w-[700px] pt-[86px] text-center">
-              <h2 data-blur className={H2}>Placement prep in four steps</h2>
+              <h2 data-blur className={H2}>Campus placement prep in four steps</h2>
               <p className="mt-5 text-body">Learn, take proctored mock tests under real conditions, get one clear placement readiness score, then walk into your campus drive ready.</p>
             </div>
             <section id="practise" className="scroll-mt-36 pt-14">
