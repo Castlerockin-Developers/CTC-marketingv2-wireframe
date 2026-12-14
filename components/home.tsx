@@ -77,7 +77,7 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
   }, []);
 
   return (
-    <div ref={root} className="grid grid-cols-[5fr_7fr] items-center gap-14 t:grid-cols-1 t:gap-8"
+    <div ref={root} className="grid grid-cols-[5fr_7fr] items-center gap-14 t:gap-10 nav:grid-cols-1 nav:gap-8"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
       <div role="tablist" aria-label="Features" aria-orientation="vertical" className="flex flex-col">
         {tabs.map((t, i) => (
@@ -94,7 +94,7 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
         ))}
       </div>
       <div className="relative overflow-hidden rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5FF_0%,transparent_55%),radial-gradient(80%_110%_at_100%_100%,#BFE3FF_0%,transparent_60%),linear-gradient(135deg,#EEF0FF,#F4F8FF)]">
-        <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto t:aspect-[16/10] m:aspect-auto m:min-h-[320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto nav:aspect-[16/10] m:aspect-auto m:min-h-[320px]">
           {tabs.map((t, i) => (
             <div key={t.title} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`}
               className={`[grid-area:1/1] flex items-center justify-center p-10 has-[[data-shot]]:p-3 transition-[opacity,transform,filter] duration-700 ease-snap m:p-5 m:has-[[data-shot]]:p-2 ${i === cur ? 'opacity-100 scale-100 blur-0' : 'pointer-events-none opacity-0 scale-[.98] blur-[6px]'}`}

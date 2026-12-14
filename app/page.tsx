@@ -21,11 +21,12 @@ export const metadata = {
   alternates: { canonical: '/' },
 };
 
+// banner height follows screen height so small laptops keep room for the content below; focal point sits high so heads stay in frame when it is short
 function ChapterHead({ n, title, art }: { n: string; title: string; art: string }) {
   return (
-    <Art src={art} className="flex min-h-[460px] flex-col justify-end p-12 m:min-h-[360px] m:p-6">
+    <Art src={art} pos="50% 25%" className="flex min-h-[clamp(320px,45vh,460px)] flex-col justify-end p-12 t:p-10 m:min-h-[360px] m:p-6">
       <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,10,40,.6)]">Step {n}</p>
-      <h3 data-blur className="mt-2 max-w-[640px] font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.25)]">{title}</h3>
+      <h3 data-blur className="mt-2 max-w-[760px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.25)]">{title}</h3>
     </Art>
   );
 }
@@ -66,7 +67,6 @@ export default function Home() {
           <Art src="/images/art/hero.webp" pos="50% 70%" eager className="flex min-h-[min(88vh,860px)] items-start justify-center m:min-h-[680px]"
             shade="bg-[linear-gradient(180deg,rgba(10,24,70,.5)_0%,rgba(10,24,70,.34)_55%,rgba(10,24,70,0)_85%)]">
             <div className="max-w-[1120px] px-6 pt-[104px] text-center text-white m:pt-14">
-              <p className="text-[15px] font-medium text-white/85">For engineering students preparing for campus placements</p>
               {/* sized to break into two lines from tablet up; phones wrap more */}
               <h1 data-blur className="mt-5 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]"><span className="block">Prepare for placements.</span> <span className="block">Get hired with confidence.</span></h1>
               <p className="mx-auto mt-6 max-w-[780px] text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise practice, proctored mock tests and AI interviews, plus a CTC Score that tells you when you’re ready and placement support that helps you get placed.</p>
@@ -213,11 +213,10 @@ export default function Home() {
         {/* 6b ---------- AI interviews (copy doc §6): bento of product snippets ---------- */}
         <section className="py-sec">
           <div className={tw.wrap}>
-            <div className="grid grid-cols-[6fr_5fr] items-end gap-12 m:grid-cols-1 m:gap-5">
-              <div>
-                <p className={SOON}><Icon name="spark" />AI Interviewer</p>
-                <h2 data-blur className={`mt-5 text-balance ${H2}`}>Practise interviews with AI</h2>
-              </div>
+            {/* pill on its own row, then heading and copy top-aligned so both columns start on one line */}
+            <p className={SOON}><Icon name="spark" />AI Interviewer</p>
+            <div className="mt-5 grid grid-cols-[6fr_5fr] items-start gap-12 m:grid-cols-1 m:gap-5">
+              <h2 data-blur className={`text-balance ${H2}`}>Practise interviews with AI</h2>
               <div>
                 <p className="text-body">Clearing the aptitude test is only half the campus drive. The AI Interviewer runs a realistic mock interview for the role you’re applying for, asks follow-up questions based on your answers, and gives you a structured report on what to improve before the real panel.</p>
                 {/* copy doc: "[confirm free access]" before launch */}
@@ -255,11 +254,9 @@ export default function Home() {
         {/* 6c ---------- Learn from industry experts (copy doc §10): compact bento plus an expert strip ---------- */}
         <section className="bg-alt py-sec">
           <div className={tw.wrap}>
-            <div className="grid grid-cols-[6fr_5fr] items-end gap-12 m:grid-cols-1 m:gap-5">
-              <div>
-                <p className={`${SOON} !bg-s1`}><Icon name="users" />SME Network</p>
-                <h2 data-blur className={`mt-5 text-balance ${H2}`}>Mentoring from people on the job</h2>
-              </div>
+            <p className={`${SOON} !bg-s1`}><Icon name="users" />SME Network</p>
+            <div className="mt-5 grid grid-cols-[6fr_5fr] items-start gap-12 m:grid-cols-1 m:gap-5">
+              <h2 data-blur className={`text-balance ${H2}`}>Mentoring from people on the job</h2>
               <div>
                 <p className="text-body">Practice gets you through the test. Industry experts help you understand the job behind it. Our network of subject matter experts mentors freshers, designs real projects and shares how hiring actually works in their field.</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><Pill href="/mentorship/">Find a mentor</Pill><span className="flex items-center gap-1.5 text-[14px] text-muted [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act"><Icon name="shield" />Every expert is reviewed and verified before their profile goes live.</span></div>
