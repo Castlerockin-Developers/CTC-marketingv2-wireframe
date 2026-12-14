@@ -183,7 +183,7 @@ export const POSTS: Post[] = [
       <p>The fix is to rehearse. Take a few practice tests in a proctored environment before your real one, so the camera check, the locked screen and the timer feel normal. On Crack The Campus, <Link href="/mock-tests/">proctored mock tests</Link> run in our desktop app with AI monitoring, so you experience the same kind of setup you’ll see in many company tests. Your results also feed your <Link href="/ctc-score/">CTC Score</Link>, which shows whether your readiness is improving.</p>
 
       <h2 id="colleges">For colleges: proctoring your internal tests</h2>
-      <p>If you’re a placement officer or faculty member, proctoring internal assessments has two benefits. Your readiness data becomes trustworthy, and your students get used to the conditions before hiring season. Learn how colleges run <Link href="/colleges/proctored-exams/">proctored online exams</Link> on Crack The Campus.</p>
+      <p>If you’re a placement officer or faculty member, proctoring internal assessments has two benefits. Your readiness data becomes trustworthy, and your students get used to the conditions before hiring season. Learn how colleges run <Link href="/colleges/#proctored-exams">proctored online exams</Link> on Crack The Campus.</p>
       <p>The best way to stay calm in a proctored test is to have done one before.</p>
     </>),
   },

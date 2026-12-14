@@ -82,7 +82,7 @@ export const tw = {
 
   // cards
   card: 'bg-s1 border rounded-[24px] relative [&_h3]:mb-2 [&_p]:text-sm [&_p]:text-tx2',
-  cardBd: 'border-bd transition-colors duration-fast ease-site hover:bg-l50',
+  cardBd: 'border-bd',
   cardI: 'border-l200 transition-[border-color,background-color,transform,box-shadow] duration-fast ease-site flex flex-col hover:bg-l50 hover:border-line-2 hover:-translate-y-0.5 hover:shadow-2',
   stretch: "after:content-[''] after:absolute after:inset-0 after:rounded-[inherit]",
   ic: 'w-11 h-11 rounded-[14px] bg-alt text-ink inline-flex items-center justify-center mb-4 flex-none [&_svg]:w-[22px] [&_svg]:h-[22px]',

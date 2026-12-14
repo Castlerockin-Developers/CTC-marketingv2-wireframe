@@ -15,7 +15,7 @@ export default function OgImage() {
           <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: 2 }}>CRACK THE CAMPUS</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.08, maxWidth: 980 }}>Get placement-ready for Infosys, Wipro, Capgemini and more.</div>
+          <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.08, maxWidth: 980 }}>Prepare for placements. Get hired with confidence.</div>
           <div style={{ fontSize: 30, color: '#CFC9E8' }}>Company prep, proctored mock tests and a CTC Score from 0 to 10.</div>
         </div>
       </div>

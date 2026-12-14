@@ -47,7 +47,7 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
           <div className="grid grid-cols-[4fr_8fr] gap-16 pb-12 border-b !border-l200 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:grid-cols-[minmax(0,1fr)] m:gap-8 m:pb-2 m:border-b-0">
             <div>
               <Link className={`${tw.logo} mr-4 m:mr-auto`} href="/" aria-label="Crack The Campus home"><BrandLogo /></Link>
-              <p className="mt-4 mb-6 max-w-[340px] text-l900">Placement prep, proctored mock tests and the CTC Score for engineering students and colleges in India.</p>
+              <p className="mt-4 mb-6 max-w-[340px] text-l900">Placement prep, proctored mock tests and the CTC Score for engineering students and colleges.</p>
               <div className="[&_p]:mt-1.5 [&_p]:mb-3.5 [&_p]:text-[14px] [&_p]:leading-[22px]">
                 <p className="font-head font-bold text-l950 !text-[18px]">Get drive alerts and new guides</p>
                 <p>One email a week with new company prep pages, contest dates and placement tips. Unsubscribe any time.</p>

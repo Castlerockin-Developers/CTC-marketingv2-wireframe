@@ -173,7 +173,7 @@ export function Bar({ label, w, g }: { label: ReactNode; w: number; g?: boolean 
   return (
     <div className="mt-3">
       <div className="flex justify-between text-[13px] leading-[18px] mb-1.5 text-l900">{label}</div>
-      <div className="h-2 rounded-lg bg-l100 overflow-hidden"><i className={`block h-full rounded-lg ${g ? 'bg-[linear-gradient(90deg,#7B66F0,var(--act-h))]' : 'bg-[linear-gradient(90deg,var(--lav),var(--act))]'}`} data-bar="" style={{ width: `${w}%` }} /></div>
+      <div className="h-2 rounded-lg bg-l100 overflow-hidden"><i className={`block h-full rounded-lg ${g ? 'bg-act-h' : 'bg-act'}`} data-bar="" style={{ width: `${w}%` }} /></div>
     </div>
   );
 }

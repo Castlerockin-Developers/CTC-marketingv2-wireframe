@@ -20,3 +20,13 @@ for (const path of paths) {
     expect(errors).toEqual([]);
   });
 }
+
+// owner rule: home section headings never wrap past two lines
+test('home h2 headings fit in two lines', async ({ page }) => {
+  await page.goto('/');
+  const long = await page.locator('main h2').evaluateAll((els) => els.map((el) => {
+    const lh = parseFloat(getComputedStyle(el).lineHeight);
+    return { t: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) };
+  }).filter((h) => h.lines > 2));
+  expect(long).toEqual([]);
+});

@@ -83,7 +83,6 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
 
   return (
     <>
-      <a className="absolute left-4 -top-[60px] z-[100] bg-act !text-white py-2.5 px-4 rounded-[10px] font-semibold !no-underline focus:top-3" href="#main">Skip to content</a>
       <header className={`sticky top-0 z-40 border-b [transition:border-color_var(--t-med),box-shadow_var(--t-med),background-color_var(--t-med)] ${scrolled ? 'border-b-line' : 'border-transparent'} ${act === 'download' && !scrolled ? 'bg-alt' : 'bg-[rgba(247,245,254,.97)]'}`}>
         <div className={`${tw.wrap} flex items-center gap-2 h-[72px] m:h-16`}>
           <Link className={`${tw.logo} mr-4 nav:mr-auto`} href="/" aria-label="Crack The Campus home"><BrandLogo /></Link>

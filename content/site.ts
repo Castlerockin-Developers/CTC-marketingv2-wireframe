@@ -44,11 +44,11 @@ export const STUDENT_NAV: NavItem[] = [
   { title: 'AI Interviewer', desc: 'Practise technical and HR interviews, get a report', icon: 'chat', href: '/ai-interviewer/' },
 ];
 export const COLLEGE_NAV: NavItem[] = [
-  { title: 'Platform overview', desc: 'One admin suite for your whole placement cell', icon: 'grid', href: '/colleges/' },
-  { title: 'Placement training (CRT)', desc: 'Skill Center and Prep Desk tracks assigned to every batch', icon: 'layers', href: '/colleges/placement-training/' },
-  { title: 'Proctored exams', desc: 'Run your internal tests in a secure app', icon: 'shield', href: '/colleges/proctored-exams/' },
-  { title: 'Readiness analytics', desc: 'Know who is ready before hiring season', icon: 'chart', href: '/colleges/readiness-analytics/' },
-  { title: 'Case studies', desc: 'Results from colleges already on Crack The Campus', icon: 'file', href: '/colleges/case-studies/' },
+  { title: 'Platform overview', desc: 'Everything in one admin suite', icon: 'grid', href: '/colleges/' },
+  { title: 'Placement training (CRT)', desc: 'Tracks for every batch', icon: 'layers', href: '/colleges/#placement-training' },
+  { title: 'Proctored exams', desc: 'Secure internal tests', icon: 'shield', href: '/colleges/#proctored-exams' },
+  { title: 'Readiness analytics', desc: 'Who is ready, by batch', icon: 'chart', href: '/colleges/#readiness-analytics' },
+  { title: 'Case studies', desc: 'Stories from partner colleges', icon: 'file', href: '/colleges/case-studies/' },
 ];
 export const RESOURCE_NAV: NavItem[] = [
   { title: 'Placement guides', icon: 'book', href: '/guides/' },
@@ -59,7 +59,7 @@ export const RESOURCE_NAV: NavItem[] = [
 // Footer per Revamp doc §2.2. Careers/Press are "[if hiring]"/"[when available]" in the doc, so Careers stays as a mail link and Press is left out.
 export const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
   { title: 'Students', links: [['Prep Desk', '/prep/'], ['Skill Center', '/courses/'], ['Aptitude', '/aptitude/'], ['Coding', '/coding/'], ['Contests', '/contests/'], ['Download the app', DOWNLOAD_URL]] },
-  { title: 'Colleges', links: [['Platform overview', '/colleges/'], ['Proctored exams', '/colleges/proctored-exams/'], ['Placement training', '/colleges/placement-training/'], ['Readiness analytics', '/colleges/readiness-analytics/'], ['Case studies', '/colleges/case-studies/'], ['Book a demo', '/colleges/demo/']] },
+  { title: 'Colleges', links: [['Platform overview', '/colleges/'], ['Proctored exams', '/colleges/#proctored-exams'], ['Placement training', '/colleges/#placement-training'], ['Readiness analytics', '/colleges/#readiness-analytics'], ['Case studies', '/colleges/case-studies/'], ['Book a demo', '/colleges/demo/']] },
   { title: 'Company', links: [['About us', '/about/'], ['Contact', '/contact/'], ['Careers', 'mailto:info@crackthecampus.com?subject=Careers']] },
   { title: 'Resources', links: [['Placement guides', '/guides/'], ['Help docs', '/docs/'], ['FAQ', '/faq/'], ['CTC Score explained', '/ctc-score/']] },
 ];
@@ -83,12 +83,12 @@ export const NOT_AFFILIATED = 'Company names are used only to describe the tests
 export type Faq = [string, string];
 
 export const FAQ_HOME: Faq[] = [
-  ['Is Crack The Campus free?', 'Yes. The free plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more assessments, advanced courses and full contest access.'],
-  ['What is the CTC Score, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
-  ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mocks and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
-  ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, with more being added. You can request a company from the company prep page.'],
-  ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
-  ['When should I start preparing?', 'Ideally in your third year, and at least a few weeks before your first drive. Start with a company sample to see where you stand, then follow the topics your report suggests.'],
+  ['Is Crack The Campus free?', 'Yes. The free placement preparation plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more mock tests, advanced courses and full contest access.'],
+  ['What is the CTC Score in placement prep, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored mock test results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
+  ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mock tests and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
+  ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with company-specific mock tests, and more being added. You can request a company from the company prep page.'],
+  ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for placement training, proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
+  ['When should I start preparing for placements?', 'Ideally in your third year, and at least a few weeks before your first campus drive. Start with a free company mock test to see where you stand, then follow the topics your report suggests.'],
 ];
 
 export const PLAN_PRICES = {

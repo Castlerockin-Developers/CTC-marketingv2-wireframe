@@ -5,9 +5,8 @@ import { Steps } from '@/components/blocks';
 import { LeadForm, StickyCta, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
-import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, DashWin, Head, Icon, PracticeWin, ProctorWin, Proof, Sec, Shot, VaultWin } from '@/components/ui';
+import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
-import { STATS } from '@/content/dummy';
 
 export const metadata = {
   title: { absolute: 'Placement Management & Assessment Platform for Colleges' },
@@ -52,11 +51,6 @@ export default function Colleges() {
           </div>
         </section>
 
-        <Sec className={tw.light} style={{ padding: '56px 0' }}>
-          <Proof label="Colleges running placements on Crack The Campus"
-            stats={[[STATS.drives, 'proctored drives run']]} />
-        </Sec>
-
         <Sec>
           <Head h="Built for the people who own placement results" />
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
@@ -75,7 +69,7 @@ export default function Colleges() {
               ['Readiness analytics', 'Readiness by student, batch and department, with downloadable reports.', 'Readiness dashboard by department', 'chart'],
               ['Curriculum vault and AI tutor', 'Upload syllabus, notes, PDFs, videos and slide decks. Students get 24/7 AI help based on your content.', 'Curriculum vault upload screen', 'book'],
             ].map(([h, p, alt, ic], k) => (
-              <div className={`${split()} ${k % 2 ? tw.rev : ''} ${tw.imgLast}`} data-reveal="split" key={h}>
+              <div id={{ shield: 'proctored-exams', layers: 'placement-training', chart: 'readiness-analytics', book: 'curriculum-vault' }[ic]} className={`${split()} ${k % 2 ? tw.rev : ''} ${tw.imgLast} scroll-mt-28`} data-reveal="split" key={h}>
                 <Shot alt={alt}>{ic === 'shield' ? <ProctorWin /> : ic === 'layers' ? <PracticeWin label="Batch training, Capgemini track" tags={['Game-based', 'Pseudocode', 'English']} q="Batch 2026 CSE: week 6 of 10. Next drill, pseudocode tracing (30 min)." opts={['Assign to all sections', 'Assign to CSE-A only', 'Schedule for Monday']} sel={0} /> : ic === 'chart' ? <DashWin /> : <VaultWin />}</Shot>
                 <div><span className="mb-5 flex items-center gap-3 font-mono text-[13px] font-medium tracking-[.06em] text-act after:h-px after:w-8 after:bg-tint2 after:content-['']">{String(k + 1).padStart(2, '0')}</span><h3 className={tw.h3}>{h}</h3><p className={tw.lead} style={{ marginTop: 12 }}>{p}</p></div>
               </div>
