@@ -6,7 +6,7 @@ export const LOGIN_URL = APP_URL === '#' ? '#' : `${APP_URL}/login`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://crackthecampus.com').replace(/\/$/, '');
 export const DOWNLOAD_URL = '/download/';
 
-/** Desktop app installers (storage.crackthecampus.com, checked 26 Nov 2026). Sizes in MB. */
+/** Fallback desktop installers, used only if the published update feed cannot be read. Sizes in MB. */
 const STORE = 'https://storage.crackthecampus.com/';
 export const APP_VERSION = '1.4.17';
 // shortcut: the 1.4.17 .deb files on storage are empty (96 bytes), so Linux points at 1.4.16 until they are re-uploaded
