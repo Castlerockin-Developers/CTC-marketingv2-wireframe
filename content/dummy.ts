@@ -78,3 +78,16 @@ export const CONTESTS: Contest[] = [
       ['3', 'NEH****RI', '[College]', '7.2'],
     ] },
 ];
+
+// shortcut: the contest pages still read one static contest (Code Nova 3 and its predecessor) and ignore Sanity; move them to contestState() in lib/cms.tsx when more than one contest runs.
+const IST = { timeZone: 'Asia/Kolkata' };
+const day = (d: string) => new Date(d.length === 10 ? `${d}T12:00:00+05:30` : d).toLocaleDateString('en-GB', { ...IST, day: 'numeric', month: 'short', year: 'numeric' });
+const NEXT = CONTESTS.find((c) => c.slug === 'code-nova-3')!;
+const LAST = CONTESTS.find((c) => c.slug === 'code-nova-2')!;
+export const CONTEST = {
+  date: day(NEXT.startsAt), iso: NEXT.startsAt,
+  time: new Date(NEXT.startsAt).toLocaleTimeString('en-IN', { ...IST, hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase(),
+  duration: `${NEXT.minutes} minutes`, deadline: day(NEXT.deadline), results: day(NEXT.resultsOn),
+  format: NEXT.format, eligibility: NEXT.eligibility, languages: NEXT.languages, eliteRanks: NEXT.eliteRanks, growthRanks: NEXT.growthRanks,
+  lastName: LAST.name, lastResults: LAST.results,
+};
