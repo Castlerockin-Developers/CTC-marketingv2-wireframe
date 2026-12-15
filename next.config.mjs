@@ -10,12 +10,19 @@ if (process.env.VERCEL_ENV === 'production' && !process.env.NEXT_PUBLIC_APP_URL)
 //   throw new Error('NEXT_PUBLIC_WEB3FORMS_KEY is required for production builds (free key from web3forms.com, tied to the inbox that should receive leads).');
 // }
 
+// Static export for Vercel / `out/`. OpenNext sets NEXT_PRIVATE_STANDALONE and
+// needs a standalone server build; `output: 'export'` skips that directory and
+// the Cloudflare build then fails looking for pages-manifest.json.
+const staticExport = !process.env.NEXT_PRIVATE_STANDALONE;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  ...(staticExport ? { output: 'export' } : {}),
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
   outputFileTracingRoot: fileURLToPath(new URL('.', import.meta.url)), // parent CTC/ has its own lockfile
 };
 export default nextConfig;
+
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());

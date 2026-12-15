@@ -39,7 +39,7 @@ export { PageBanner };
 
 /** Detail-page hero: text and one product visual side by side, warm paper behind. */
 export function Hero({ crumb, eyebrow, h1, sub, cta, link, micro, visual, chips }: {
-  crumb: [string, string?][]; eyebrow?: string; h1: string; sub: ReactNode; cta?: Link2; link?: Link2; micro?: string; visual?: ReactNode; chips?: ReactNode;
+  crumb: [string, string?][]; eyebrow?: string; h1: string; sub: ReactNode; cta?: Link2; link?: Link2; micro?: ReactNode; visual?: ReactNode; chips?: ReactNode;
 }) {
   return (
     <section className="bg-alt pb-20 pt-10 m:pb-14 m:pt-6" data-hide-sticky>

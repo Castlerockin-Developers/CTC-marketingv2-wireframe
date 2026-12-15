@@ -3,6 +3,9 @@ import { CHECK_LI, CHECKS, Icon, Sec } from '@/components/ui';
 import { tw } from '@/components/tw';
 import { RELEASES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
+import { loadDesktopRelease } from '@/content/desktop-release';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: { absolute: 'CTC Desktop App Release Notes' },
@@ -19,9 +22,10 @@ function List({ h, items }: { h: string; items: string[] }) {
   );
 }
 
-export default function Releases() {
+export default async function Releases() {
+  const release = await loadDesktopRelease();
   return (
-    <Page sticky={null} band={{ h: 'Get the latest version', p: `Version ${RELEASES[0].v} is available for Windows, macOS and Linux.`, cta: ['Download the app', ROUTES.download] }}>
+    <Page sticky={null} band={{ h: 'Get the latest version', p: `Version ${release.version} is available for Windows, macOS and Linux.`, cta: ['Download the app', ROUTES.download] }}>
       <Hero crumb={[['Home', ROUTES.home], ['Download', ROUTES.download], ['Release notes']]} h1="Release notes"
         sub="What changed in each version of the desktop app, for students and for colleges." cta={['Download the latest', ROUTES.download]} />
       {RELEASES.map((r, k) => (
