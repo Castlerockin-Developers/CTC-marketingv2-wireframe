@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [R.home, R.students, R.prep, ...COMPANIES.map((c) => R.company(c.slug)), R.companyGame('capgemini'), R.companyPseudocode('capgemini'), R.gameAptitude,
     R.mockTests, R.ctcScore, R.aptitude, R.coding, R.resumeBuilder, R.aiInterviewer, R.courses, ...COURSE_LIST.map((c) => R.course(c.slug)),
     R.pricing, R.download, R.releases,
-    R.colleges, R.proctoredExams, R.placementTraining, R.readinessAnalytics, R.demo, R.caseStudies,
+    R.colleges, R.proctoredExams, R.placementTraining, R.readinessAnalytics, R.demo,
     R.about, R.contact, R.faq, R.docs, R.guides, R.guide(POST_SLUG), ...POSTS.map((p) => R.guide(p.slug)), R.privacy, R.terms, R.refund, ...PRODUCTS.map((p) => R.product(p.slug))];
   return paths.map((p) => ({ url: SITE_URL + p, lastModified: new Date('2026-11-26') }));
 }

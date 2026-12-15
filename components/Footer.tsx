@@ -65,7 +65,7 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
           </div>
           <div className="grid grid-cols-[5fr_4fr_3fr] gap-8 py-8 border-b border-l200 m:grid-cols-[minmax(0,1fr)] m:gap-5 [&_b]:text-l950 [&_b]:font-semibold [&_b]:block [&_b]:mb-1.5 [&_b]:text-[14px] [&_a]:!text-linkc">
             <div><b>Crack The Campus</b>{ADDRESS_LONG}</div>
-            <div>
+            <div className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <b>Email</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Student support: <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
             </div>
             {SOCIAL.length > 0 && (

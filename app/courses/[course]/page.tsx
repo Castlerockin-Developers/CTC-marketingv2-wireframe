@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Cards, Hero, Page } from '@/components/blocks';
-import { Chips, Head, Icon, PracticeWin, Sec } from '@/components/ui';
-import { card, tw } from '@/components/tw';
+import { CHECKS2, Chips, Head, PracticeWin, Sec } from '@/components/ui';
+import { tw } from '@/components/tw';
 import { SIGNUP_URL, SITE_URL } from '@/content/site';
 import { COURSE_LIST, COURSES } from '@/content/courses';
 import { ROUTES } from '@/content/routes';
@@ -33,16 +33,14 @@ export default async function CoursePage({ params }: P) {
       sticky={[h1, 'First modules free', 'Start free', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Courses', ROUTES.courses], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={c.sub}
         chips={<Chips items={['Beginner', 'Practice after every module', 'First modules free']} />}
-        cta={['Start this course free', SIGNUP_URL]} link={['Practise what you learn', '#practice']}
+        cta={['Start this course free', SIGNUP_URL]} link={['Practice what you learn', '#practice']}
         visual={<PracticeWin shot="skills" label={c.sample.label} tags={c.sample.tags} q={c.sample.q} opts={c.sample.opts} sel={0} />} />
 
       <Sec>
         <Head h="What you’ll be able to do" />
-        <div className={`${tw.cols} ${tw.c2}`} data-reveal="kids">
-          {c.able.map((t) => (
-            <div className={`${card()} flex items-start gap-4`} key={t}><span className={`${tw.ic} ${tw.icGold} !m-0`}><Icon name="check" /></span><p className="!text-[16px] !leading-[26px] !text-ink">{t}</p></div>
-          ))}
-        </div>
+        <ol className={`${tw.numlist} ${CHECKS2} !gap-y-6 max-w-[960px] [&>li]:border-t [&>li]:border-l200 [&>li]:pt-5 [&>li]:text-[18px] [&>li]:leading-7 [&>li]:text-tx`} data-reveal="kids">
+          {c.able.map((t) => <li key={t}>{t}</li>)}
+        </ol>
       </Sec>
 
       <Sec className={tw.light}>
@@ -52,7 +50,7 @@ export default async function CoursePage({ params }: P) {
         </div>
       </Sec>
 
-      <Cards id="practice" h="Practise what you learn" items={c.practice.map((p) => ({ ...p, icon: 'code' }))} />
+      <Cards id="practice" h="Practice what you learn" items={c.practice.map((p) => ({ ...p, icon: 'code' }))} />
 
       <Cards alt h="Related courses" cols={4} items={COURSE_LIST.filter((o) => o.slug !== c.slug).slice(0, 4).map((o) => ({ t: o.name, b: o.line, href: ROUTES.course(o.slug), link: `See ${o.name}` }))} />
     </Page>

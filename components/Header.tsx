@@ -7,9 +7,9 @@ import { Icon } from './ui';
 import { btn, SITE, tw } from './tw';
 import { BrandLogo } from './Logo';
 import { SIGNUP_URL, LOGIN_URL, COLLEGE_LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
+import { INFOSYS } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 
-type Sub = { title: string; cta: string; chip: string };
 
 const NAV_LINK = "inline-flex items-center gap-1 min-h-11 px-3 rounded-[10px] bg-transparent !text-l900 text-[14px] font-medium !no-underline cursor-pointer relative hover:!text-l950 hover:bg-l50 t:px-2 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:transition-transform [&_svg]:duration-fast [&[aria-current]]:!text-l950 [&[aria-current]]:after:content-[''] [&[aria-current]]:after:absolute [&[aria-current]]:after:left-3 [&[aria-current]]:after:right-3 [&[aria-current]]:after:bottom-1 [&[aria-current]]:after:h-[3px] [&[aria-current]]:after:rounded-sm [&[aria-current]]:after:bg-l400";
 // mega-menu panel; its rules reach every link and label inside, including the footer button
@@ -35,7 +35,7 @@ function active(path: string) {
   return '';
 }
 
-export default function Header({ sub, progress }: { sub?: Sub; progress?: boolean }) {
+export default function Header({ progress }: { progress?: boolean }) {
   const path = usePathname() || ROUTES.home;
   const act = active(path);
   const isCol = act === 'col';
@@ -69,6 +69,12 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
     return () => { document.removeEventListener('click', onDoc); document.removeEventListener('keydown', onKey); };
   }, []);
 
+  // shortcut: dismissal is read after mount, so a returning visitor sees the banner for one frame; move to a cookie read on the server if that flash matters.
+  const [promo, setPromo] = useState(true);
+  // localStorage throws when storage is blocked; then the banner just shows, and closing it lasts for this page view
+  useEffect(() => { try { if (localStorage.getItem('ctc-promo-hidden')) setPromo(false); } catch {} }, []);
+  const hidePromo = () => { try { localStorage.setItem('ctc-promo-hidden', '1'); } catch {} setPromo(false); };
+
   const close = () => setOpen(null);
   const navBtn = (label: string, key: string, items: NavItem[], cls = '', foot?: React.ReactNode) => (
     <div className="relative group">
@@ -84,6 +90,16 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
 
   return (
     <>
+      {promo && !isCol && !path.startsWith(ROUTES.company('infosys')) && (
+        <div className="relative flex min-h-11 items-center justify-center bg-act px-12">
+          <Link className="inline-flex min-h-11 items-center gap-2 text-center text-[14px] font-medium !text-white !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
+            <span>Try a free Infosys mock test<span className="m:hidden">: 10 questions, {INFOSYS.minutes} minutes, no sign-up</span></span><Icon name="arrow" />
+          </Link>
+          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-white opacity-80 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
+            <Icon name="x" />
+          </button>
+        </div>
+      )}
       <header className={`sticky top-0 z-40 border-b [transition:border-color_var(--t-med),box-shadow_var(--t-med),background-color_var(--t-med)] ${scrolled ? 'border-b-line' : 'border-transparent'} ${act === 'download' && !scrolled ? 'bg-alt' : 'bg-[rgba(247,245,254,.97)]'}`}>
         <div className={`${tw.wrap} flex items-center gap-2 h-[72px] m:h-16`}>
           <Link className={`${tw.logo} mr-4 nav:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>
@@ -103,9 +119,6 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
             <button className="w-11 h-11 rounded-[10px] border border-l200 bg-s1 text-l950 items-center justify-center cursor-pointer [&_svg]:w-[22px] [&_svg]:h-[22px] !hidden nav:!inline-flex" type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Icon name="menu" /></button>
           </div>
         </div>
-        {sub && (
-          <div className="border-t border-l200 bg-l50 m:hidden"><div className={`${tw.wrap} flex items-center gap-4 h-14`}><b className="text-l950 font-head text-[16px]">{sub.title}</b><span className={tw.chip}>{sub.chip}</span><span style={{ marginLeft: 'auto' }} /><a className={btn('p', { sm: true })} data-btn="p" href={SIGNUP_URL}>{sub.cta}</a></div></div>
-        )}
         {progress && <div className="absolute left-0 -bottom-px h-[3px] w-0 bg-[linear-gradient(90deg,var(--lav),var(--act))] transition-[width] duration-[80ms] ease-linear" style={{ width: `${prog * 100}%` }} aria-hidden="true" />}
       </header>
       {menu && <MobileMenu isCol={isCol} onClose={() => setMenu(false)} />}
@@ -152,7 +165,7 @@ function MobileMenu({ isCol, onClose }: { isCol: boolean; onClose: () => void })
             <button className={tw.iconBtn} type="button" aria-label="Close menu" onClick={onClose}><Icon name="x" /></button>
           </div>
           <div className="flex-1 overflow-auto p-5 overscroll-contain">
-            <Link className={btn('p', { blk: true })} data-btn="p" href={isCol ? ROUTES.demo : SIGNUP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practising free'}</Link>
+            <Link className={btn('p', { blk: true })} data-btn="p" href={isCol ? ROUTES.demo : SIGNUP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practicing free'}</Link>
             <div style={{ height: 12 }} />
             {acc('For students', STUDENT_NAV)}
             {acc('For colleges', COLLEGE_NAV, <li><Link href={ROUTES.demo} onClick={onClose}><b>Book a demo</b></Link></li>)}

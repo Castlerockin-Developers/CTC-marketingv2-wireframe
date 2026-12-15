@@ -16,6 +16,15 @@ for (const path of paths) {
     const hd = await page.locator('header > div').first().boundingBox();
     expect(hd!.height).toBeLessThanOrEqual(72);
     expect(await page.evaluate(() => [...document.querySelectorAll('header > div:first-child > *')].every((el) => { const r = el.getBoundingClientRect(); return r.width === 0 || r.right <= window.innerWidth; }))).toBe(true);
+    // phones: every tap target is at least 44px tall (stretched card links and inputs inside a <label> tap through their larger parent).
+    // Links inside a sentence are exempt (WCAG 2.5.8 inline exception): padding them would overlap the lines above and below.
+    if (info.project.name.startsWith('mobile')) {
+      const small = await page.evaluate(() => [...document.querySelectorAll('a[href],button,input,select,textarea')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.height < 43.5 && /* min-h-11 can lay out at 43.99px */ !el.closest('[aria-hidden=true],[role=img],.layer,label') && getComputedStyle(el, '::after').position !== 'absolute' && !(getComputedStyle(el).display === 'inline' && el.closest('p,li'));
+      }).map((el) => `${Math.round(el.getBoundingClientRect().height)}px ${el.tagName} "${(el.textContent || '').trim().slice(0, 40)}"`));
+      expect(small).toEqual([]);
+    }
     await page.screenshot({ path: `test-results/shots/${info.project.name}${path.replace(/\//g, '_')}.png`, fullPage: true, caret: 'initial' }); // default caret hiding injects a style that can land before hydration
     expect(errors).toEqual([]);
   });

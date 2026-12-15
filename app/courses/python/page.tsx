@@ -2,7 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Faq, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
-import { ARROW, Btn, Card, Chips, Crumb, Head, PracticeWin, Icon, JsonLd, PH, Sec, Shot } from '@/components/ui';
+import { ARROW, Btn, Card, CHECKS2, Chips, Crumb, Head, PracticeWin, Icon, JsonLd, PH, Sec, Shot } from '@/components/ui';
 import { btn, card, heroGrid, split, tw } from '@/components/tw';
 import { SIGNUP_URL, SITE_URL } from '@/content/site';
 import { COURSE } from '@/content/dummy';
@@ -23,7 +23,7 @@ const CARD_LINK = `${ARROW} ${tw.stretch} mt-auto pt-3`;
 export default function Course() {
   return (
     <>
-      <Header sub={{ title: 'Python for placements', cta: 'Start this course free', chip: `Beginner, ${COURSE.modules} modules` }} />
+      <Header />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Course', name: 'Python for placements', description: metadata.description, url: `${SITE_URL}/courses/python/`,
         provider: { '@type': 'Organization', name: 'Crack The Campus', sameAs: SITE_URL }, educationalLevel: 'Beginner',
         hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT40M' },
@@ -54,11 +54,9 @@ export default function Course() {
 
         <Sec className={tw.light}>
           <Head h="What you’ll be able to do" />
-          <div className={`${tw.cols} ${tw.c2}`} data-reveal="kids">
-            {['Write clean Python using variables, loops, functions, lists and dictionaries', 'Solve string and array problems common in coding rounds', 'Read and fix errors quickly under time pressure', 'Use Python confidently in timed CTC mocks'].map((t) => (
-              <div className={card()} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }} key={t}><span className={`${tw.ic} ${tw.icGold}`} style={{ margin: 0 }}><Icon name="check" /></span><p style={{ fontSize: 16, lineHeight: '26px', color: 'var(--tx)' }}>{t}</p></div>
-            ))}
-          </div>
+          <ol className={`${tw.numlist} ${CHECKS2} !gap-y-6 max-w-[960px] [&>li]:border-t [&>li]:border-l200 [&>li]:pt-5 [&>li]:text-[18px] [&>li]:leading-7 [&>li]:text-tx`} data-reveal="kids">
+            {['Write clean Python using variables, loops, functions, lists and dictionaries', 'Solve string and array problems common in coding rounds', 'Read and fix errors quickly under time pressure', 'Use Python confidently in timed CTC mocks'].map((t) => <li key={t}>{t}</li>)}
+          </ol>
         </Sec>
 
         <Sec style={{ paddingTop: 64, paddingBottom: 0 }}>
@@ -95,7 +93,7 @@ export default function Course() {
         </Sec>
 
         <Sec>
-          <Head h="Practise what you learn" />
+          <Head h="Practice what you learn" />
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
             <Card icon="code" title="Python practice set" href={SIGNUP_URL} link="Open practice">60 problems, auto-graded</Card>
             <Card icon="monitor" title="Coding mock test" href={SIGNUP_URL} link="See mock test">Proctored, 60 minutes, in the desktop app</Card>

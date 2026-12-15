@@ -37,7 +37,7 @@ export default function Pricing() {
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted" data-reveal="">
             <span>Pay with UPI, cards or net banking. Colleges can pay by bank transfer.</span>
             <span>Change plans any time, from your next billing cycle.</span>
-            <Link href={ROUTES.refund}>Refund &amp; cancellation policy</Link>
+            <Link className="inline-flex min-h-11 items-center" href={ROUTES.refund}>Refund &amp; cancellation policy</Link>
           </p>
         </Sec>
 

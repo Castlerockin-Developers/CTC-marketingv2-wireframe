@@ -10,7 +10,7 @@ export const generateStaticParams = () => [{ company: 'capgemini' }];
 
 export const metadata = {
   title: { absolute: 'Capgemini Pseudo Code Questions with Answers | CTC' },
-  description: 'Practise Capgemini pseudocode questions: loops, conditionals and output tracing, with explanations and a timed quiz.',
+  description: 'Practice Capgemini pseudocode questions: loops, conditionals and output tracing, with explanations and a timed quiz.',
   alternates: { canonical: ROUTES.companyPseudocode('capgemini') },
 };
 
@@ -26,7 +26,7 @@ export default function Pseudocode() {
     <Page disclaim={NOT_AFFILIATED}
       faq={{ h: 'Pseudocode FAQs', items: [
         ['What language is Capgemini pseudocode written in?', 'It’s language-neutral pseudocode that looks a bit like C or Python. You don’t need to know any one language.'],
-        ['How do I solve pseudocode questions quickly?', 'Trace with a variable table, check loop limits carefully and practise daily under a timer.'],
+        ['How do I solve pseudocode questions quickly?', 'Trace with a variable table, check loop limits carefully and practice daily under a timer.'],
         ['Are pseudocode questions hard for non-CS students?', 'They take practice, but they test logic rather than syntax, so non-CS students can do well.'],
         ['Is recursion included?', 'Our question bank includes recursion questions alongside loops and conditions.'],
       ] }}

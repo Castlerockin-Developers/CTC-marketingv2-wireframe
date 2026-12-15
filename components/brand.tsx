@@ -1,34 +1,24 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Icon } from './ui';
 import { Logo } from './home';
-import { tw } from './tw';
+import { btn, tw } from './tw';
 import { COMPANIES } from '@/content/site';
 import type { Quote } from '@/content/dummy';
 
-// Shared building blocks of the v4 look (first built for the homepage): one filled pill per screen with an
-// arrow chip, underlined text links for everything secondary, painted art cards, result cards.
+// Shared building blocks of the v4 look (first built for the homepage): one filled button per screen,
+// text links for everything secondary, painted art cards, result cards.
 type PillKind = 'act' | 'white';
-const PILL: Record<PillKind, [string, string]> = {
-  act: ['bg-act !text-white hover:bg-act-h', 'bg-s1 text-act'],
-  white: ['bg-s1 !text-ink hover:bg-alt', 'bg-act text-white'],
-};
 
-/** The one filled button on a screen: label plus a round arrow chip that nudges on hover. */
+/** The one filled button on a screen. Same look as every other primary button (btn('p')); `white` is for photos. */
 export function Pill({ href, kind = 'act', children, className = '' }: { href: string; kind?: PillKind; children: ReactNode; className?: string }) {
-  const [base, chip] = PILL[kind];
-  return (
-    <Link href={href} className={`group inline-flex h-12 items-center gap-3 rounded-full pl-6 pr-1.5 text-[16px] font-medium !no-underline transition-colors duration-300 ${base} ${className}`}>
-      {children}
-      <span className={`flex h-9 w-9 items-center justify-center rounded-full ${chip} [&_svg]:h-4 [&_svg]:w-4 [&_svg]:transition-transform [&_svg]:duration-300 group-hover:[&_svg]:translate-x-0.5`}><Icon name="arrow" /></span>
-    </Link>
-  );
+  // white = the secondary style without its border; overriding btn('p') would fight its !text-white
+  return <Link href={href} data-btn="p" className={`${kind === 'white' ? `${btn('s')} !border-transparent` : btn('p')} ${className}`}>{children}</Link>;
 }
 
 /** Secondary action: a text link with a sliding arrow (light or on-dark). */
 export function TextLink({ href, children, dark, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium !no-underline ${dark ? '!text-white' : '!text-ink'} ${className}`}>
+    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium !no-underline ${dark ? 'rounded-xl bg-[rgba(10,24,70,.6)] px-5 !text-white backdrop-blur-md' : '!text-ink'} ${className}`}>
       {children}<span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
     </Link>
   );

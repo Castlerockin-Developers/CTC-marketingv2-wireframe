@@ -3,7 +3,7 @@ import { Cards, Page, PageBanner, Steps, Table } from '@/components/blocks';
 import { Countdown } from '@/components/interactive';
 import { Crumb, Head, Sec } from '@/components/ui';
 import { card, tw } from '@/components/tw';
-import { CONTEST } from '@/content/dummy';
+import { getContest } from '@/lib/cms';
 import { ROUTES } from '@/content/routes';
 
 // Content doc §3.8 Contests hub. Only Code Nova 3 has a confirmed date, so it is the one bookable contest.
@@ -13,7 +13,8 @@ export const metadata = {
   alternates: { canonical: ROUTES.contests },
 };
 
-export default function Contests() {
+export default async function Contests() {
+  const CONTEST = await getContest();
   return (
     <Page
       faq={{ h: 'Contest questions', items: [

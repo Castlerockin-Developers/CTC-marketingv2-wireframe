@@ -23,7 +23,7 @@ export default function Aptitude() {
     <Page
       faq={{ h: 'Aptitude FAQs', items: [
         ['Which aptitude topics are most important for placements?', 'Percentages, ratios, time and work, time-speed-distance, number systems and data interpretation in quant; series, arrangements and puzzles in reasoning; and grammar and reading in verbal.'],
-        ['How can I improve my aptitude speed?', 'Practise daily in short timed sets, learn shortcuts for common question types and skip questions that take more than a minute on the first pass.'],
+        ['How can I improve my aptitude speed?', 'Practice daily in short timed sets, learn shortcuts for common question types and skip questions that take more than a minute on the first pass.'],
         ['How long does aptitude preparation take?', 'Four to six weeks of daily practice is enough for most students to clear mass-recruiter aptitude rounds.'],
         ['Are aptitude questions the same for every company?', 'The topics overlap a lot; difficulty, timing and section mix vary. That’s why we offer company-pattern mocks.'],
         ['Is aptitude practice free?', 'Notes and topic quizzes are free. Full mocks use your plan’s assessments.'],
@@ -31,8 +31,8 @@ export default function Aptitude() {
       ] }}
       band={{ h: 'Find your weak topics in one sitting', p: 'Take a full aptitude mock, then fix one topic a day.', cta: ['Take a free aptitude mock', SIGNUP_URL], link: ['Aptitude & Reasoning course', ROUTES.course('aptitude-reasoning')] }}
       sticky={['Aptitude practice', 'Topic quizzes free', 'Start', SIGNUP_URL]}>
-      <Hero crumb={[['Home', ROUTES.home], ['Aptitude']]} h1="Aptitude practice for placements"
-        sub="Almost every campus drive starts with an aptitude round. Practise the topics companies test most, learn the shortcuts, then prove your speed in timed mocks."
+      <Hero crumb={[['Home', ROUTES.home], ['Aptitude']]} h1="Campus placement aptitude test practice"
+        sub="Almost every campus drive starts with an aptitude round. Practice the topics companies test most, learn the shortcuts, then prove your speed in timed mocks."
         cta={['Take a free aptitude mock', SIGNUP_URL]} link={['Browse topics', '#topics']}
         visual={<PracticeWin label="Web app, aptitude" tags={['Quant', 'Time and work']} q="A can finish a job in 12 days and B in 18 days. Together, how many days?" opts={['7.2 days', '7.5 days', '8 days']} sel={0} />} />
 
@@ -42,7 +42,7 @@ export default function Aptitude() {
       </Prose>
 
       <Sec className={tw.light} id="topics">
-        <Head h="Practise by topic" p="Every topic has short notes with shortcuts and a timed 10-question quiz." />
+        <Head h="Practice by topic" p="Every topic has short notes with shortcuts and a timed 10-question quiz." />
         <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
           {TOPICS.map(([g, ts]) => (
             <article key={g} className={`${card({ lg: true })} flex flex-col`}>
@@ -53,7 +53,7 @@ export default function Aptitude() {
               <ul className="mb-8 list-none">
                 {ts.map((t) => <li key={t}><a href={SIGNUP_URL} className="group flex items-center justify-between border-b border-line py-2.5 text-[15px] !text-body !no-underline hover:!text-act">{t}<span className="text-line-2 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-act"><Icon name="arrow" /></span></a></li>)}
               </ul>
-              <Btn kind="s" href={SIGNUP_URL} className="mt-auto self-start">Practise {g.toLowerCase()}</Btn>
+              <Btn kind="s" href={SIGNUP_URL} className="mt-auto self-start">Practice {g.toLowerCase()}</Btn>
             </article>
           ))}
         </div>

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ARROW, CHECKS, CHECKS2, Icon, NOTE } from './ui';
+import { ARROW, CHECKS, Icon, NOTE } from './ui';
 import { btn, tw } from './tw';
 import { SIGNUP_URL, COLLEGE_INCLUDES, PLAN_PRICES } from '@/content/site';
 import { ROUTES } from '@/content/routes';
@@ -56,7 +56,7 @@ export function PricingPlans() {
           <span className={`${tw.badge} ${tw.bV}`} style={{ alignSelf: 'flex-start' }}>Colleges</span>
           <h3 className={PLAN_H3} style={{ marginTop: 12 }}>Institutional licence, custom quote</h3>
           <p className={PD}>Priced per student per year, based on cohort size, integrations and support. Invoicing and custom terms available.</p>
-          {checks(COLLEGE_INCLUDES, CHECKS2)}
+          <div className="grid grid-cols-2 gap-8 mt-2 m:grid-cols-1 m:gap-5">{COLLEGE_INCLUDES.map(([h, items]) => <div key={h}><p className="mb-3 text-[14px] font-semibold text-tx">{h}</p>{checks(items)}</div>)}</div>
           <div className={tw.ctaRow} style={{ marginTop: 28 }}><Link className={`${btn('p')} my-6`} data-btn="p" href={ROUTES.demo}>Get a quote</Link><Link className={ARROW} href={ROUTES.colleges}>Explore the college platform<Icon name="arrow" /></Link></div>
         </div>
       )}

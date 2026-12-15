@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import { sanityList } from './sanity';
 import { SIGNUP_URL, FAQS, GUIDES, type Faq, type Guide } from '@/content/site';
-import { CONTESTS, RELEASES, type Contest, type Release } from '@/content/dummy';
+import { CONTESTS, NOVA, RELEASES, type Contest, type Release } from '@/content/dummy';
 import { POSTS, type Post } from '@/content/guides';
 
 // Content from Sanity (guides, contests, release notes, FAQs), mapped into the shapes the pages already use.
@@ -42,10 +42,26 @@ export const getContests = cache(async (): Promise<Contest[]> => {
   if (!docs) return [...CONTESTS].sort((a, b) => b.startsAt.localeCompare(a.startsAt));
   return docs.map((d) => ({
     ...d, deadline: d.deadline ?? d.startsAt.slice(0, 10), resultsOn: d.resultsOn ?? d.startsAt.slice(0, 10),
+    // fields an editor left empty fall back to the standard contest rules instead of rendering "undefined"
+    format: d.format ?? NOVA.format, eligibility: d.eligibility ?? NOVA.eligibility, languages: d.languages ?? NOVA.languages,
+    eliteRanks: d.eliteRanks ?? NOVA.eliteRanks, growthRanks: d.growthRanks ?? NOVA.growthRanks,
     banner: d.banner && `${d.banner}?w=1200&auto=format`,
     results: d.results.map((r) => [String(r.rank ?? ''), r.participant ?? '', r.college ?? '', String(r.points ?? '')]),
     faq: d.faq.map((f): Faq => [f.question, f.answer]),
   }));
+});
+
+/** Code Nova 3 in the display shape the contest pages use, plus the latest past contest that has results. */
+export const getContest = cache(async (slug = 'code-nova-3') => {
+  const all = await getContests();
+  const c = all.find((x) => x.slug === slug);
+  // fail the build: falling back to another contest would publish its date and rules under this contest's name and .ics UID
+  if (!c) throw new Error(`Sanity has no contest with slug "${slug}"; restore it or update the contest pages.`);
+  const last = all.find((x) => x !== c && x.results.length);
+  return {
+    ...c, iso: c.startsAt, date: fmtDate(c.startsAt), time: fmtTime(c.startsAt), duration: `${c.minutes} minutes`,
+    deadline: fmtDate(c.deadline), results: fmtDate(c.resultsOn), lastName: last?.name ?? '', lastResults: last?.results ?? [],
+  };
 });
 
 /** Contests split by the build time: the static site updates its "upcoming" state on each rebuild. */
@@ -100,7 +116,7 @@ export function fromGuideDoc(d: GuideDoc): { card: Guide; post?: Post } {
       cover: d.cover ? { src: `${d.cover}?w=1600&auto=format`, alt: d.alt } : undefined,
       toc: [...toc, ['faq', 'Frequently asked questions']],
       faq: d.faq.map((f): Faq => [f.question, f.answer]),
-      cta: { h: c.heading || 'Start practising free', p: c.text || 'Free to start, no credit card.', btn: [c.buttonLabel || 'Start practising free', safeHref(c.buttonUrl || SIGNUP_URL)] },
+      cta: { h: c.heading || 'Start practicing free', p: c.text || 'Free to start, no credit card.', btn: [c.buttonLabel || 'Start practicing free', safeHref(c.buttonUrl || SIGNUP_URL)] },
       body: <PortableText value={body as never} components={pt} />,
     },
   };

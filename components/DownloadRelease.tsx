@@ -4,7 +4,7 @@ import { card, tw } from '@/components/tw';
 import type { DesktopRelease, DownloadFile } from '@/content/desktop-release';
 import { ROUTES } from '@/content/routes';
 
-const FILE_LINK = 'block py-2 text-[15px] font-medium';
+const FILE_LINK = 'block py-2.5 text-[15px] font-medium';
 
 function Platform({ name, icon, body, primary, more }: { name: string; icon: string; body: string; primary: DownloadFile; more?: DownloadFile[] }) {
   return (
@@ -17,7 +17,7 @@ function Platform({ name, icon, body, primary, more }: { name: string; icon: str
       </a>
       {more?.length ? (
         <details className="group mt-2 text-center text-[13px] text-muted">
-          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">{primary.label} · {primary.mb} MB · <span className="inline-flex items-center gap-0.5 font-medium text-act [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:transition-transform group-open:[&_svg]:rotate-180">More<Icon name="down" /></span></summary>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden">{primary.label} · {primary.mb} MB · <span className="inline-flex items-center gap-0.5 font-medium text-act [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:transition-transform group-open:[&_svg]:rotate-180">More<Icon name="down" /></span></summary>
           <div className="mt-3 border-t border-line pt-2 text-left">{more.map((m) => <a key={m.href} className={FILE_LINK} href={m.href} download>{m.label} · {m.mb} MB</a>)}</div>
         </details>
       ) : <div className="mt-2 text-center text-[13px] text-muted">{primary.label} · {primary.mb} MB</div>}

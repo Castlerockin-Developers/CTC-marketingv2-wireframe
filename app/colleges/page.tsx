@@ -5,7 +5,7 @@ import { Steps } from '@/components/blocks';
 import { LeadForm, StickyCta, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
-import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
+import { ArrowLink, Band, Btn, Card, Checks, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
@@ -112,7 +112,7 @@ export default function Colleges() {
               <p className={tw.lead}>Scoped to cohort size, integrations, proctoring policy, training and support tier. Invoicing and custom terms available.</p>
               <div style={{ marginTop: 28 }}><Btn kind="s" href="#demo">Get a quote</Btn></div>
             </div>
-            <div className={card({ lg: true })}><h3 className={tw.h4} style={{ marginBottom: 16 }}>Every licence includes</h3><Checks className={CHECKS2} items={COLLEGE_INCLUDES} /></div>
+            <div className={card({ lg: true })}><h3 className={tw.h4} style={{ marginBottom: 16 }}>Every licence includes</h3>{COLLEGE_INCLUDES.map(([h, items]) => <div key={h} className="mt-5 first-of-type:mt-0"><p className="mb-3 text-[14px] font-semibold text-ink">{h}</p><Checks items={items} /></div>)}</div>
           </div>
         </Sec>
 

@@ -121,18 +121,23 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
       ScrollTrigger.create({
         trigger: sec, start: 'top 60%', end: 'bottom 60%',
         onUpdate: (s) => { fill.style.transform = `scaleX(${s.progress})`; },
-        onToggle: (s) => link.toggleAttribute('data-on', s.isActive),
+        onToggle: (s) => {
+          link.toggleAttribute('data-on', s.isActive);
+          // Mobile: the tab row scrolls sideways, so keep the active tab in view.
+          const row = link.closest('ol');
+          if (s.isActive && row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' });
+        },
       });
     });
   }, { scope: root });
   return (
     <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-white/[.97] m:top-16">
-      <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none gap-8 px-mar m:gap-4">
+      <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none gap-8 px-mar nav:gap-6 nav:overflow-x-auto nav:[scrollbar-width:none] nav:[&::-webkit-scrollbar]:hidden m:gap-5">
         {items.map(([t, id], i) => (
-          <li key={id} className="flex-1">
-            <a href={`#${id}`} className="group block pt-3.5 text-[14px] font-medium leading-5 text-muted !no-underline transition-colors hover:text-ink data-[on]:text-ink m:text-[13px]">
-              <span className="mr-2 font-mono text-[12px] text-act m:hidden">0{i + 1}</span>{t}
-              <span className="relative mt-3 block h-[2px] bg-transparent"><span data-fill className="absolute inset-0 origin-left scale-x-0 bg-act" /></span>
+          <li key={id} className="flex-1 m:flex-none">
+            <a href={`#${id}`} className="group flex h-full flex-col gap-3 pt-3.5 text-[14px] font-medium leading-5 text-muted !no-underline whitespace-nowrap transition-colors hover:text-ink data-[on]:text-ink m:text-[13px]">
+              <span><span className="mr-2 font-mono text-[12px] text-act nav:hidden">0{i + 1}</span>{t}</span>
+              <span className="relative mt-auto block h-[2px] bg-transparent"><span data-fill className="absolute inset-0 origin-left scale-x-0 bg-act" /></span>
             </a>
           </li>
         ))}

@@ -23,7 +23,7 @@ export default function PlacementTraining() {
         ['How do we see progress?', 'Weekly batch and department reports in the admin dashboard.'],
       ] }}
       band={collegeBand('Run CRT for every batch, and see who’s keeping up')}>
-      <Hero crumb={collegeCrumb('Placement training')} eyebrow="For colleges" h1="Placement training for engineering colleges"
+      <Hero crumb={collegeCrumb('Placement training')} eyebrow="For colleges" h1="Placement training (CRT) for engineering colleges"
         sub="Campus recruitment training (CRT) for every batch, without scheduling outside trainers for every topic. Students follow aptitude, coding and company tracks; you track progress by batch."
         cta={['Book a demo', DEMO]} link={['See a sample training plan', '#plan']}
         visual={<DashWin title="Batch 2026 · 8-week plan" label="Training plan" unit="complete" rows={[['Aptitude & reasoning', 78], ['Verbal', 64], ['Coding foundations', 55], ['Company tracks', 32]]} />} />

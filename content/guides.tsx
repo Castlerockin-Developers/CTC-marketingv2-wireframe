@@ -18,12 +18,12 @@ export const POSTS: Post[] = [
     faq: [
       ['Has Capgemini removed logical reasoning MCQs?', 'In recent cycles, game-based aptitude has replaced the traditional logical reasoning MCQ section. Confirm for your drive, as formats can change.'],
       ['Can you really prepare for a game-based test?', 'Yes. You can learn the rules, controls and pacing, which removes surprises and improves your speed and accuracy.'],
-      ['How long should I practise each day?', '15–20 minutes a day for two to three weeks is enough for most students.'],
+      ['How long should I practice each day?', '15–20 minutes a day for two to three weeks is enough for most students.'],
       ['Do I need to be good at video games?', 'No. These games are simple; they reward focus and logic rather than gaming skill.'],
-      ['Where can I practise for free?', 'You can play Capgemini-style challenges on our game-based aptitude practice page.'],
+      ['Where can I practice for free?', 'You can play Capgemini-style challenges on our game-based aptitude practice page.'],
     ],
     body: (<>
-      <p>If you’ve only ever practised multiple-choice aptitude, Capgemini’s online test can come as a surprise. In recent hiring cycles, Capgemini has replaced its traditional logical reasoning MCQs with a game-based aptitude section: a set of short, interactive tasks instead of questions with four options.</p>
+      <p>If you’ve only ever practiced multiple-choice aptitude, Capgemini’s online test can come as a surprise. In recent hiring cycles, Capgemini has replaced its traditional logical reasoning MCQs with a game-based aptitude section: a set of short, interactive tasks instead of questions with four options.</p>
       <p>The good news is that this round is very learnable. You can’t memorise answers, but you can learn how each game works, get used to the controls and pacing, and walk in without the shock that costs many students marks. This guide explains what to expect and gives you a simple three-week plan.</p>
 
       <h2 id="what">What is a game-based aptitude test?</h2>
@@ -40,7 +40,7 @@ export const POSTS: Post[] = [
       <h2 id="fit">Where it fits in the Capgemini online test</h2>
       <p>Based on recent cycles, Capgemini’s online assessment has combined several sections:</p>
       <ul>
-        <li><strong>Pseudocode:</strong> tracing short pieces of code to predict output. <Link href={ROUTES.companyPseudocode('capgemini')}>Practise pseudocode</Link>.</li>
+        <li><strong>Pseudocode:</strong> tracing short pieces of code to predict output. <Link href={ROUTES.companyPseudocode('capgemini')}>Practice pseudocode</Link>.</li>
         <li><strong>Quantitative aptitude:</strong> arithmetic, number systems and data interpretation.</li>
         <li><strong>English communication:</strong> grammar, vocabulary and comprehension.</li>
         <li><strong>Game-based aptitude:</strong> the interactive section this guide covers.</li>
@@ -56,7 +56,7 @@ export const POSTS: Post[] = [
         <li><strong>Memory tasks,</strong> where you see a pattern briefly and then reproduce it.</li>
         <li><strong>Quick-decision tasks,</strong> where you compare shapes, colours or numbers under a tight timer.</li>
       </ul>
-      <p>On Crack The Campus you can practise Capgemini-style Cognitive Challenges, Motion Challenges and Grid Challenge sets that follow these families.</p>
+      <p>On Crack The Campus you can practice Capgemini-style Cognitive Challenges, Motion Challenges and Grid Challenge sets that follow these families.</p>
 
       <h2 id="score">How is the game round scored?</h2>
       <p>Capgemini does not publish a detailed scoring formula, so be wary of anyone who claims to know it exactly. In general, game-based tests reward:</p>
@@ -84,7 +84,7 @@ export const POSTS: Post[] = [
       <h2 id="tips">Test-day tips</h2>
       <ul>
         <li>Use a laptop with a mouse if allowed; it’s usually easier than a trackpad for drag-and-drop games.</li>
-        <li>Read each game’s instructions fully, even if you’ve practised it. Small rule changes happen.</li>
+        <li>Read each game’s instructions fully, even if you’ve practiced it. Small rule changes happen.</li>
         <li>If you make a mistake, reset mentally. One bad level rarely decides the whole section.</li>
         <li>Don’t try to “game” the behavioural profile. Answer honestly and consistently.</li>
         <li>Close other apps and check your internet connection before you start.</li>
@@ -97,7 +97,7 @@ export const POSTS: Post[] = [
     seoTitle: 'What Is a Proctored Exam? How to Prepare (2026)',
     title: 'What is a proctored exam? A student’s guide to online proctored tests',
     desc: 'What online proctored exams are, what they monitor, the rules that trip students up and a checklist to prepare for proctored placement tests.',
-    toc: [['types', 'Types of proctoring'], ['ai', 'How does AI proctoring work?'], ['rules', 'Common rules'], ['trouble', 'What gets students into trouble'], ['checklist', 'Your proctored test checklist'], ['practise', 'Why practise under proctored conditions'], ['colleges', 'For colleges'], ['faq', 'Frequently asked questions']],
+    toc: [['types', 'Types of proctoring'], ['ai', 'How does AI proctoring work?'], ['rules', 'Common rules'], ['trouble', 'What gets students into trouble'], ['checklist', 'Your proctored test checklist'], ['practice', 'Why practice under proctored conditions'], ['colleges', 'For colleges'], ['faq', 'Frequently asked questions']],
     cta: { h: 'Take a proctored mock test', p: 'Experience the camera check, locked screen and timer before your real drive.', btn: ['Start a free mock test', ROUTES.mockTests] },
     faq: [
       ['What does “proctored” mean?', 'It means supervised. A proctored exam is one where someone or something monitors the test to ensure fair conditions.'],
@@ -105,7 +105,7 @@ export const POSTS: Post[] = [
       ['Is it okay to look away from the screen?', 'Brief glances are normal, but frequent or long looks away can be flagged. Keep rough work close to the screen if it’s allowed.'],
       ['What happens if my internet disconnects?', 'It depends on the platform. Many save your progress and let you rejoin within a time limit. Always note the time and report it.'],
       ['Can I use rough paper in an online proctored test?', 'Only if the instructions allow it. Some tests provide an on-screen scratchpad instead.'],
-      ['How can I practise for a proctored test?', 'Take full mock tests in a proctored environment, such as the Crack The Campus desktop app, and follow the checklist above.'],
+      ['How can I practice for a proctored test?', 'Take full mock tests in a proctored environment, such as the Crack The Campus desktop app, and follow the checklist above.'],
     ],
     body: (<>
       <p>A proctored exam is a test taken under supervision, so the people running it can trust that the result is really yours. In a classroom, the proctor is the invigilator walking between the rows. Online, the proctor is software, sometimes with a human reviewer behind it, watching through your camera, microphone and screen.</p>
@@ -179,7 +179,7 @@ export const POSTS: Post[] = [
         <li>If something goes wrong, such as a power cut or a disconnection, follow the platform’s instructions and note the time so you can report it.</li>
       </ul>
 
-      <h2 id="practise">Why you should practise under proctored conditions</h2>
+      <h2 id="practice">Why you should practice under proctored conditions</h2>
       <p>Here’s the part most students skip. Knowing the material is only half of a proctored test. The other half is performing while a timer runs, the screen is locked and you’re aware of being watched. Students who meet these conditions for the first time on the day of a drive often lose time to nerves, setup problems or simple unfamiliarity.</p>
       <p>The fix is to rehearse. Take a few practice tests in a proctored environment before your real one, so the camera check, the locked screen and the timer feel normal. On Crack The Campus, <Link href={ROUTES.mockTests}>proctored mock tests</Link> run in our desktop app with AI monitoring, so you experience the same kind of setup you’ll see in many company tests. Your results also feed your <Link href={ROUTES.ctcScore}>CTC Score</Link>, which shows whether your readiness is improving.</p>
 

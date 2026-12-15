@@ -36,7 +36,7 @@ export default function CtcScore() {
 
       <Cards alt h="What goes into your score" items={[
         { t: 'Skills', icon: 'book', b: 'Courses and company prep you’ve completed, mapped from your web app profile.' },
-        { t: 'Practice', icon: 'clock', b: 'How many mock tests and drills you take, and how consistently you practise.' },
+        { t: 'Practice', icon: 'clock', b: 'How many mock tests and drills you take, and how consistently you practice.' },
         { t: 'Proctored performance', icon: 'shield', b: 'Your results in proctored tests in the desktop app. These carry the most trust because they’re monitored.' },
       ]} />
 
@@ -59,7 +59,7 @@ export default function CtcScore() {
       </Sec>
 
       <Steps alt h="How to raise your CTC Score" items={[
-        ['Practise daily', 'A little every day beats once a week.'],
+        ['Practice daily', 'A little every day beats once a week.'],
         ['Finish one track', 'Complete one course or company prep track end to end.'],
         ['Mock weekly', 'Take at least one proctored mock a week in the desktop app.'],
         ['Review mistakes', 'Go through every wrong answer before your next attempt.'],

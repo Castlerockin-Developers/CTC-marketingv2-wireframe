@@ -49,14 +49,14 @@ export default function FaqPage() {
           <h1 className={tw.h1}>Frequently asked questions</h1>
           <p className={`${tw.lead} mt-5 max-w-[640px]`}>Quick answers about plans, tests, the app and your CTC Score. Can’t find yours? Email <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>.</p>
           <nav aria-label="FAQ topics" className="mt-8 flex flex-wrap gap-2">
-            {GROUPS.map(([id, t]) => <a key={id} href={`#${id}`} className={`${tw.chip} !no-underline hover:border-ink`}>{t}</a>)}
+            {GROUPS.map(([id, t]) => <a key={id} href={`#${id}`} className={`${tw.chip} !min-h-11 !no-underline hover:border-ink`}>{t}</a>)}
           </nav>
         </div>
       </section>
       {GROUPS.map(([id, title, items, more], k) => (
         <Sec key={id} id={id} className={k % 2 ? tw.light : ''}>
           <div className={tw.faqWrap}>
-            <div><h2 className={tw.h2}>{title}</h2><Link className="mt-3 inline-block font-medium" href={more[1]}>{more[0]} →</Link></div>
+            <div><h2 className={tw.h2}>{title}</h2><Link className="mt-1 inline-flex min-h-11 items-center font-medium" href={more[1]}>{more[0]} →</Link></div>
             <Faq items={items} />
           </div>
         </Sec>

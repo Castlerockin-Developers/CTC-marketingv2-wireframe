@@ -25,4 +25,5 @@ const nextConfig = {
 };
 export default nextConfig;
 
-import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
+// Cloudflare bindings in `next dev`, opt-in with CF_DEV=1: no code reads them yet, and workerd crashes on some Windows machines.
+if (process.env.NODE_ENV === 'development' && process.env.CF_DEV === '1') import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());

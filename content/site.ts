@@ -22,10 +22,10 @@ export const DOWNLOADS = {
   linuxX64: { label: 'Linux x64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_amd64.deb`, mb: 133 },
   linuxArm: { label: 'Linux ARM64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_arm64.deb`, mb: 128 },
 };
-/** Social profiles render in the footer only when a URL is set here. */
+/** Social profiles in the footer. LinkedIn and Instagram default to our profiles; YouTube shows only when its env var is set. */
 export const SOCIAL: { label: string; icon: string; href: string }[] = [
-  { label: 'LinkedIn', icon: 'linkedin', href: process.env.NEXT_PUBLIC_LINKEDIN_URL || '' },
-  { label: 'Instagram', icon: 'instagram', href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '' },
+  { label: 'LinkedIn', icon: 'linkedin', href: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://in.linkedin.com/company/crackthecampus' },
+  { label: 'Instagram', icon: 'instagram', href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/crackthecampus_/' },
   { label: 'YouTube', icon: 'youtube', href: process.env.NEXT_PUBLIC_YOUTUBE_URL || '' },
 ].filter((x) => x.href);
 
@@ -44,14 +44,13 @@ export const STUDENT_NAV: NavItem[] = [
   { title: 'Mock tests', desc: 'Timed and proctored, free to start', icon: 'clock', href: ROUTES.mockTests },
   { title: 'Resume builder', desc: 'An ATS-friendly fresher resume in minutes', icon: 'file', href: ROUTES.resumeBuilder },
   { title: 'CTC Score', desc: 'Your placement readiness score from 0 to 10', icon: 'chart', href: ROUTES.ctcScore },
-  { title: 'AI Interviewer', desc: 'Practise technical and HR interviews, get a report', icon: 'chat', href: ROUTES.aiInterviewer },
+  { title: 'AI Interviewer', desc: 'Practice technical and HR interviews, get a report', icon: 'chat', href: ROUTES.aiInterviewer },
 ];
 export const COLLEGE_NAV: NavItem[] = [
   { title: 'Platform overview', desc: 'Everything in one admin suite', icon: 'grid', href: ROUTES.colleges },
   { title: 'Placement training (CRT)', desc: 'Tracks for every batch', icon: 'layers', href: `${ROUTES.colleges}#placement-training` },
   { title: 'Proctored exams', desc: 'Secure internal tests', icon: 'shield', href: `${ROUTES.colleges}#proctored-exams` },
   { title: 'Readiness analytics', desc: 'Who is ready, by batch', icon: 'chart', href: `${ROUTES.colleges}#readiness-analytics` },
-  { title: 'Case studies', desc: 'Stories from partner colleges', icon: 'file', href: ROUTES.caseStudies },
 ];
 export const RESOURCE_NAV: NavItem[] = [
   { title: 'Placement guides', icon: 'book', href: ROUTES.guides },
@@ -62,7 +61,7 @@ export const RESOURCE_NAV: NavItem[] = [
 // Footer per Revamp doc §2.2. Careers/Press are "[if hiring]ROUTES.home[when available]" in the doc, so Careers stays as a mail link and Press is left out.
 export const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
   { title: 'Students', links: [['Prep Desk', ROUTES.prep], ['Skill Center', ROUTES.courses], ['Aptitude', ROUTES.aptitude], ['Coding', ROUTES.coding], ['Contests', ROUTES.contests], ['Download the app', ROUTES.download]] },
-  { title: 'Colleges', links: [['Platform overview', ROUTES.colleges], ['Proctored exams', `${ROUTES.colleges}#proctored-exams`], ['Placement training', `${ROUTES.colleges}#placement-training`], ['Readiness analytics', `${ROUTES.colleges}#readiness-analytics`], ['Case studies', ROUTES.caseStudies], ['Book a demo', ROUTES.demo]] },
+  { title: 'Colleges', links: [['Platform overview', ROUTES.colleges], ['Proctored exams', `${ROUTES.colleges}#proctored-exams`], ['Placement training', `${ROUTES.colleges}#placement-training`], ['Readiness analytics', `${ROUTES.colleges}#readiness-analytics`], ['Book a demo', ROUTES.demo]] },
   { title: 'Company', links: [['About us', ROUTES.about], ['Contact', ROUTES.contact], ['Careers', `mailto:${EMAIL}?subject=Careers`]] },
   { title: 'Resources', links: [['Placement guides', ROUTES.guides], ['Help docs', ROUTES.docs], ['FAQ', ROUTES.faq], ['CTC Score explained', ROUTES.ctcScore]] },
 ];
@@ -81,7 +80,7 @@ export const COMPANIES: { slug: string; name: string; logoH: number; seoTitle: s
 ];
 
 /** The content doc's wording for any page that names recruiters. */
-export const NOT_AFFILIATED = 'Company names are used only to describe the tests we help you practise for. Crack The Campus is not affiliated with these companies.';
+export const NOT_AFFILIATED = 'Company names are used only to describe the tests we help you practice for. Crack The Campus is not affiliated with these companies.';
 
 export type Faq = [string, string];
 
@@ -91,7 +90,7 @@ export const FAQS: Record<(typeof FAQ_GROUPS)[number], Faq[]> = {
   home: [
     ['Is Crack The Campus free?', 'Yes. The free placement preparation plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more mock tests, advanced courses and full contest access.'],
     ['What is the CTC Score in placement prep, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored mock test results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
-    ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mock tests and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
+    ['Do I need the desktop app?', 'You can learn and practice in any browser. Proctored mock tests and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
     ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with company-specific mock tests, and more being added. You can request a company from the company prep page.'],
     ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for placement training, proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
     ['When should I start preparing for placements?', 'Ideally in your third year, and at least a few weeks before your first campus drive. Start with a free company mock test to see where you stand, then follow the topics your report suggests.'],
@@ -126,7 +125,11 @@ export const PLAN_PRICES = {
   pp: { p6: '₹7,499', w6: '₹9,999', m6: 'about ₹1,250 a month', p12: '₹9,999', w12: '₹19,998', m12: 'about ₹833 a month' },
 };
 
-export const COLLEGE_INCLUDES = ['Unlimited assessments', 'Unlimited AI learning', 'Full admin access', 'Detailed analytics', 'Contest access', 'Access to job opportunities', 'Internship offers', 'Priority support', 'Dedicated account manager', 'Custom branding'];
+/** Licence inclusions, grouped by who gets them (issue #21). */
+export const COLLEGE_INCLUDES: [string, string[]][] = [
+  ['For your placement team', ['Full admin access', 'Detailed analytics', 'Custom branding', 'Priority support', 'Dedicated account manager']],
+  ['For your students', ['Unlimited assessments', 'Unlimited AI learning', 'Contest access', 'Access to job opportunities', 'Internship offers']],
+];
 
 export type Guide = { slug: string; title: string; summary: string; cat: string; read: string; alt: string; planned?: boolean; cover?: string };
 export const GUIDES: Guide[] = [

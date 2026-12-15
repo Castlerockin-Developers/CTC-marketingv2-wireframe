@@ -19,7 +19,7 @@ export default function Terms() {
         <li>Do not copy, scrape, share or resell questions, solutions or course content.</li>
       </ul>
       <h2 id="outcomes">No job guarantee</h2>
-      <p>Crack The Campus helps you prepare and apply. Placement support, the CTC Score and contest results do not guarantee an interview, offer or package. Company names are used only to describe the tests we help you practise for; we are not affiliated with those companies.</p>
+      <p>Crack The Campus helps you prepare and apply. Placement support, the CTC Score and contest results do not guarantee an interview, offer or package. Company names are used only to describe the tests we help you practice for; we are not affiliated with those companies.</p>
       <h2 id="content">Our content</h2>
       <p>Courses, questions, the CTC Score method and the software belong to Crack The Campus. Your answers and code remain yours, and you allow us to use them to run and improve the service.</p>
       <h2 id="changes">Changes and ending your account</h2>

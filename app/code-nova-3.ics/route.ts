@@ -1,13 +1,14 @@
-import { CONTEST } from '@/content/dummy';
+import { getContest } from '@/lib/cms';
 import { SITE_URL } from '@/content/site';
 
 export const dynamic = 'force-static';
 
 const utc = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
-export function GET() {
+export async function GET() {
+  const CONTEST = await getContest();
   const start = new Date(CONTEST.iso);
-  const end = new Date(start.getTime() + parseInt(CONTEST.duration, 10) * 60_000);
+  const end = new Date(start.getTime() + CONTEST.minutes * 60_000);
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Crack The Campus//Contests//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:code-nova-3@crackthecampus.com`, `DTSTAMP:${utc(new Date('2026-11-24T00:00:00Z'))}`,

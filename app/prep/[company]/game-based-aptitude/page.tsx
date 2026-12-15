@@ -19,7 +19,7 @@ export default function CapgeminiGames() {
     <Page disclaim={NOT_AFFILIATED}
       faq={{ h: 'Game-based aptitude FAQs', items: [
         ['What games are in the Capgemini game-based aptitude test?', 'The exact set can change between drives. Our practice covers the cognitive, motion and grid-style challenges commonly reported.'],
-        ['How long should I practise each day?', '15–20 minutes a day for two to three weeks is enough for most students to get comfortable.'],
+        ['How long should I practice each day?', '15–20 minutes a day for two to three weeks is enough for most students to get comfortable.'],
         ['Is the game round hard?', 'It feels hard because it’s new. Once you’ve played each game a few times, most students find it manageable.'],
         ['Can I play the proctored version on my phone?', 'No. The proctored version needs the desktop app on a laptop or PC.'],
       ] }}
@@ -35,17 +35,17 @@ export default function CapgeminiGames() {
         <p>Because the format is unfamiliar, practice makes a big difference to both speed and confidence.</p>
       </Prose>
 
-      <Cards alt h="Challenges you can practise" items={[
+      <Cards alt h="Challenges you can practice" items={[
         { t: 'Cognitive Challenges', icon: 'spark', b: 'Memory, attention and quick thinking.', href: SIGNUP_URL, link: 'Play now' },
         { t: 'Motion Challenges', icon: 'layers', b: 'Planning moves and spatial reasoning.', href: SIGNUP_URL, link: 'Play now' },
         { t: 'Grid Challenge', icon: 'grid', b: 'Logical deduction on a grid.', href: SIGNUP_URL, link: 'Play now' },
       ]} p={<>Facing game rounds at other recruiters too? See <Link href={ROUTES.gameAptitude}>game-based aptitude tests</Link>.</>} />
 
-      <Split h="Why practise the games" bullets={[
+      <Split h="Why practice the games" bullets={[
         'Learn each game’s rules before test day',
         'Build speed with timed levels',
         'See your accuracy and level reached after every attempt',
-        'Practise the proctored version so the real round feels familiar',
+        'Practice the proctored version so the real round feels familiar',
       ]} link={['See plans', ROUTES.pricing]} p="Practice plays are free. Proctored full rounds use CTC assessments from your plan, and their results feed your CTC Score."
         visual={<DashWin title="Grid Challenge, last 7 days" label="Level history" unit="level" rows={[['Mon', 40], ['Wed', 55], ['Fri', 68], ['Sun', 82]]} />} />
 
@@ -56,7 +56,7 @@ export default function CapgeminiGames() {
         ['Weekly full round', 'Play the full set in the desktop app’s proctored mode.'],
       ]} />
 
-      <Prose h="Can you practise for a game-based test?">
+      <Prose h="Can you practice for a game-based test?">
         <p>Yes. The skills themselves grow slowly, but knowing the rules, controls and pacing removes the surprise and saves precious seconds.</p>
       </Prose>
     </Page>

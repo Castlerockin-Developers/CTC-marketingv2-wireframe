@@ -121,8 +121,8 @@ export const card = (o: { i?: boolean; lg?: boolean } = {}) =>
 
 export type BtnKind = 'p' | 's' | 'g';
 const BTN = {
-  base: 'inline-flex items-center justify-center gap-2 rounded-full font-body font-medium text-[16px] leading-6 border-[1.5px] !no-underline cursor-pointer max-w-full text-center [transition:background-color_160ms_var(--ease-out),border-color_160ms_var(--ease-out),color_160ms,transform_160ms_var(--ease-out),box-shadow_160ms] active:scale-[.97] [&_svg]:w-[18px] [&_svg]:h-[18px] focus-visible:outline-offset-[3px] focus-visible:rounded-full disabled:!bg-tint disabled:!text-muted disabled:!border-transparent disabled:!shadow-none disabled:cursor-not-allowed disabled:!transform-none',
-  p: 'bg-lav border-transparent !text-ink hover:bg-lav-h active:bg-line-ui active:!text-white',
+  base: 'inline-flex items-center justify-center gap-2 rounded-xl font-body font-medium text-[16px] leading-6 border-[1.5px] !no-underline cursor-pointer max-w-full text-center [transition:background-color_160ms_var(--ease-out),border-color_160ms_var(--ease-out),color_160ms,transform_160ms_var(--ease-out),box-shadow_160ms] active:scale-[.97] [&_svg]:w-[18px] [&_svg]:h-[18px] focus-visible:outline-offset-[3px] focus-visible:rounded-xl disabled:!bg-tint disabled:!text-muted disabled:!border-transparent disabled:!shadow-none disabled:cursor-not-allowed disabled:!transform-none',
+  p: 'bg-act border-transparent !text-white hover:bg-act-h active:bg-act-h',
   s: 'bg-s1 border-line-2 !text-ink hover:border-ink hover:bg-alt active:bg-tint active:border-ink',
   g: 'bg-transparent border-transparent !text-linkc hover:!underline active:opacity-70',
   size: { p: 'min-h-12 px-6 m:min-h-[52px]', s: 'min-h-12 px-6 m:min-h-[52px]', g: 'min-h-11 px-2.5 m:min-h-[52px]' },

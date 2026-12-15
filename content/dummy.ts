@@ -8,11 +8,9 @@
 
 // Only figures stated on crackthecampus.com are kept here; everything else was removed until real data exists.
 // shortcut: only `drives` is a real figure; the other two are DUMMY placeholders for the [X]+ stats in the homepage copy. Replace before launch.
-export const STATS = { drives: '1,300+', students: '10,000+', contest: '2,000+' };
+export const STATS = { drives: '10,000+', students: '20,000+', contest: '75,000+' };
 
 export type Quote = { text: string; name: string; meta: string };
-
-
 
 
 
@@ -59,14 +57,14 @@ export type Contest = {
   format: string; eligibility: string; languages: string; eliteRanks: string; growthRanks: string;
   banner?: string; bannerAlt: string; results: string[][]; faq: [string, string][];
 };
-const NOVA = { minutes: 90, format: '3 coding problems, easy to hard', eligibility: 'Any student enrolled in a UG or PG programme in India', languages: 'Python, Java, C, C++, JavaScript', eliteRanks: 'Ranks 1–10', growthRanks: 'Ranks 11–50' };
+export const NOVA = { minutes: 90, format: '3 coding problems, easy to hard', eligibility: 'Any student enrolled in a UG or PG programme in India', languages: 'Python, Java, C, C++, JavaScript', eliteRanks: 'Ranks 1–10', growthRanks: 'Ranks 11–50' };
 export const CONTESTS: Contest[] = [
   { ...NOVA, slug: 'code-nova-3', name: 'Code Nova 3', startsAt: '2026-12-14T19:00:00+05:30', deadline: '2026-12-12', resultsOn: '2026-12-17',
     banner: '/images/contest/code-nova-3.jpg', bannerAlt: 'Code Nova 3: a developer typing on a keyboard in front of two monitors showing code and a contest dashboard', results: [],
     faq: [
       ['Is Code Nova 3 free?', 'Yes, registration is free.'],
       ['What if my internet drops during the contest?', 'The app saves your progress. You can rejoin within 10 minutes and continue where you left off.'],
-      ['Can I practise before the contest?', 'Yes. Try the coding practice sets and past contest problems.'],
+      ['Can I practice before the contest?', 'Yes. Try the coding practice sets and past contest problems.'],
       ['When will results be announced?', 'On 17 Dec 2026, on this page and by email.'],
       ['How will I receive my prize?', 'We email winners for a shipping address and college ID; prizes ship within 30 days.'],
     ] },
@@ -78,16 +76,3 @@ export const CONTESTS: Contest[] = [
       ['3', 'NEH****RI', '[College]', '7.2'],
     ] },
 ];
-
-// shortcut: the contest pages still read one static contest (Code Nova 3 and its predecessor) and ignore Sanity; move them to contestState() in lib/cms.tsx when more than one contest runs.
-const IST = { timeZone: 'Asia/Kolkata' };
-const day = (d: string) => new Date(d.length === 10 ? `${d}T12:00:00+05:30` : d).toLocaleDateString('en-GB', { ...IST, day: 'numeric', month: 'short', year: 'numeric' });
-const NEXT = CONTESTS.find((c) => c.slug === 'code-nova-3')!;
-const LAST = CONTESTS.find((c) => c.slug === 'code-nova-2')!;
-export const CONTEST = {
-  date: day(NEXT.startsAt), iso: NEXT.startsAt,
-  time: new Date(NEXT.startsAt).toLocaleTimeString('en-IN', { ...IST, hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase(),
-  duration: `${NEXT.minutes} minutes`, deadline: day(NEXT.deadline), results: day(NEXT.resultsOn),
-  format: NEXT.format, eligibility: NEXT.eligibility, languages: NEXT.languages, eliteRanks: NEXT.eliteRanks, growthRanks: NEXT.growthRanks,
-  lastName: LAST.name, lastResults: LAST.results,
-};

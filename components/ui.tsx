@@ -11,7 +11,7 @@ import {
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 import type { Quote as Q } from '@/content/dummy';
 import { ScaleToFit } from './ScaleToFit';
-import { SITE_URL } from '@/content/site';
+import { COMPANIES, SITE_URL } from '@/content/site';
 import { btn, card, tw, type BtnKind } from './tw';
 import { ROUTES } from '@/content/routes';
 
@@ -29,15 +29,9 @@ export function Icon({ name, className }: { name: string; className?: string }) 
   return <C className={className} size={24} weight="bold" aria-hidden="true" />; // size 24 = old lucide default; CSS [&_svg]:w-* still overrides
 }
 
-/** Primary buttons carry the round arrow chip of the v4 look; small and full-width ones stay plain. */
+/** Link styled as a button. All buttons are plain (no arrow chip); tests/issues.spec.ts checks this (#27). */
 export function Btn({ href = '#', kind = 'p', sm, blk, className = '', children }: { href?: string; kind?: BtnKind; sm?: boolean; blk?: boolean; className?: string; children: ReactNode }) {
-  const chip = kind === 'p' && !sm && !blk;
-  return (
-    <Link className={`group ${btn(kind, { sm, blk, size: chip ? 'min-h-12 gap-3 pl-6 pr-1.5' : undefined })} ${className}`} data-btn={kind} href={href}>
-      {children}
-      {chip && <span className="flex h-9 w-9 items-center justify-center rounded-full bg-s1 text-act [&_svg]:h-4 [&_svg]:w-4 [&_svg]:transition-transform [&_svg]:duration-300 group-hover:[&_svg]:translate-x-0.5" aria-hidden="true"><Icon name="arrow" /></span>}
-    </Link>
-  );
+  return <Link className={`${btn(kind, { sm, blk })} ${className}`} data-btn={kind} href={href}>{children}</Link>;
 }
 
 export const ARROW = 'font-semibold !no-underline inline-flex items-center gap-1.5 min-h-11 hover:!underline [&_svg]:w-[18px] [&_svg]:h-[18px] [&_svg]:transition-transform [&_svg]:duration-fast [&_svg]:ease-site hover:[&_svg]:translate-x-[3px]';
@@ -108,7 +102,7 @@ export function Crumb({ items }: { items: [string, string?][] }) {
   return (
     <nav className="text-[14px] text-tx3 mb-6 m:mb-4" aria-label="Breadcrumb">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([t, href], k) => ({ '@type': 'ListItem', position: k + 1, name: t, ...(href ? { item: `${SITE_URL}${href}` } : {}) })) }} />
-      <ol className="list-none flex gap-2 flex-wrap items-center [&>li+li]:before:content-['/'] [&>li+li]:before:mr-2 [&>li+li]:before:text-l300">{items.map(([t, href], k) => (k < items.length - 1 ? <li key={t}><Link className="!text-tx2 !no-underline hover:!underline" href={href || ROUTES.home}>{t}</Link></li> : <li key={t} aria-current="page">{t}</li>))}</ol>
+      <ol className="list-none flex gap-2 flex-wrap items-center [&>li+li]:before:content-['/'] [&>li+li]:before:mr-2 [&>li+li]:before:text-l300">{items.map(([t, href], k) => (k < items.length - 1 ? <li key={t}><Link className="inline-flex min-h-11 items-center !text-tx2 !no-underline hover:!underline" href={href || ROUTES.home}>{t}</Link></li> : <li key={t} aria-current="page">{t}</li>))}</ol>
     </nav>
   );
 }
@@ -147,9 +141,9 @@ export function Proof({ label, stats }: { label: string; stats: [string, string]
   );
 }
 
-const BAND_LINKS = '[&_a:not([data-btn])]:!text-white [&_a:not([data-btn]):hover]:underline [&_a:not([data-btn])]:underline-offset-4 [&_a:not([data-btn])]:min-h-11 [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:items-center';
+const BAND_LINKS = '[&_a:not([data-btn])]:!text-white [&_a:not([data-btn]):hover]:underline [&_a:not([data-btn])]:underline-offset-4 [&_a:not([data-btn])]:min-h-11 [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:items-center [&_a:not([data-btn])]:rounded-xl [&_a:not([data-btn])]:bg-[rgba(10,24,70,.6)] [&_a:not([data-btn])]:px-4 [&_a:not([data-btn])]:backdrop-blur-md';
 // on the painting the filled button turns white with a violet chip
-const BAND_BTNS = '[&_[data-btn=p]]:bg-s1 [&_[data-btn=p]]:!text-ink [&_[data-btn=p]:hover]:bg-alt [&_[data-btn=p]_span]:bg-act [&_[data-btn=p]_span]:text-white [&_[data-btn=s]]:bg-[rgba(10,24,70,.32)] [&_[data-btn=s]]:border-white/40 [&_[data-btn=s]]:!text-white [&_[data-btn=s]]:backdrop-blur-md [&_[data-btn=s]:hover]:bg-[rgba(10,24,70,.5)] [&_[data-btn=s]:hover]:border-white/70 [&_[data-btn=s]:active]:bg-[rgba(10,24,70,.6)]';
+const BAND_BTNS = '[&_[data-btn=p]]:bg-s1 [&_[data-btn=p]]:!text-ink [&_[data-btn=p]:hover]:bg-alt [&_[data-btn=s]]:bg-[rgba(10,24,70,.6)] [&_[data-btn=s]]:border-white/40 [&_[data-btn=s]]:!text-white [&_[data-btn=s]]:backdrop-blur-md [&_[data-btn=s]:hover]:bg-[rgba(10,24,70,.72)] [&_[data-btn=s]:hover]:border-white/70 [&_[data-btn=s]:active]:bg-[rgba(10,24,70,.8)]';
 
 /** Closing call to action: the painted dusk scene (same look as the homepage's last section). */
 export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: string; cta: ReactNode; cta2?: ReactNode; micro?: string; hide?: boolean }) {
@@ -163,7 +157,7 @@ export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: s
           <h2 className="font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>
           {p && <p className="mx-auto mt-5 max-w-[580px] text-[18px] leading-7 text-white/85">{p}</p>}
           <div className={`${tw.ctaRow} mt-9 justify-center gap-x-6 m:flex-col ${BAND_LINKS} ${BAND_BTNS}`}>{cta}{cta2}</div>
-          {micro && <p className="mt-4 inline-block rounded-full bg-[rgba(10,24,70,.32)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">{micro}</p>}
+          {micro && <p className="mt-4 inline-block rounded-full bg-[rgba(10,24,70,.6)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">{micro}</p>}
         </div>
       </div>
     </section>
@@ -237,22 +231,19 @@ export function DashWin({ title = 'Batch 2026, readiness by department', rows = 
 /** AI Interviewer transcript: question, answer, a follow-up built from the answer. Example content. */
 // Prep Desk screen rebuilt in HTML with the app's own layout and company order; each square tile holds the company's real mark
 // (public/images/logos/marks). Laid out at the app's width and scaled to fit, so narrow panels keep the real layout.
-const PREP_DESK: [slug: string, name: string, status: '' | 'Free' | 'Unlocked'][] = [
-  ['amazon', 'Amazon', 'Unlocked'], ['capgemini', 'Capgemini', 'Unlocked'], ['wipro', 'Wipro', 'Unlocked'],
-  ['infosys', 'Infosys', 'Free'], ['tcs', 'TCS', ''], ['freshworks', 'Freshworks', ''],
-  ['zoho', 'Zoho', ''], ['hcl', 'HCL', ''], ['ltimindtree', 'LTIMindtree', ''],
-];
+// Built from COMPANIES so the mock-up never lists different companies than the site (issue #13); every company page has a free sample (#14).
+const PREP_DESK = COMPANIES.map((c) => [c.slug, c.name, 'Free sample'] as const);
 export function PrepDeskWin() {
   const n = PREP_DESK.length;
-  const chip = 'rounded px-1.5 py-0.5 text-[10px] font-semibold leading-none';
+  const chip = 'rounded px-1.5 py-0.5 text-[12px] font-semibold leading-none';
   return (
     <div className="block w-full overflow-hidden rounded-xl border border-line/60 bg-s1" data-win="" data-shot="" role="img" aria-label="Prep Desk listing company-wise preparation tracks">
       <ScaleToFit width={1000}>
         <div className="flex h-[658px] flex-col bg-[#FCFBFF] px-6 py-5">
           <p className="font-head text-[26px] font-bold tracking-[-.01em] text-ink">Prep Desk</p>
           <div className="mt-2 inline-flex self-start gap-1 rounded-xl border border-line bg-l50 p-1 text-[13px] font-semibold">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-act px-3.5 py-2 text-white [&_svg]:h-3.5 [&_svg]:w-3.5"><Icon name="grid" />All companies <span className="ml-1 text-[11px] opacity-80">{n}</span></span>
-            <span className="inline-flex items-center gap-2 px-3.5 py-2 text-ink [&_svg]:h-3.5 [&_svg]:w-3.5"><Icon name="file" />My preparation <span className="ml-1 text-[11px] text-muted">3</span></span>
+            <span className="inline-flex items-center gap-2 rounded-lg bg-act px-3.5 py-2 text-white [&_svg]:h-3.5 [&_svg]:w-3.5"><Icon name="grid" />All companies <span className="ml-1 text-[12px] opacity-80">{n}</span></span>
+            <span className="inline-flex items-center gap-2 px-3.5 py-2 text-ink [&_svg]:h-3.5 [&_svg]:w-3.5"><Icon name="file" />My preparation <span className="ml-1 text-[12px] text-muted">3</span></span>
           </div>
           <div className="mt-4 flex items-center justify-between">
             <p className="text-[16px] font-semibold text-ink">Companies <span className="font-normal text-muted">{n}</span></p>
@@ -268,7 +259,7 @@ export function PrepDeskWin() {
                   <span className={`${chip} bg-alt text-act`}>IT</span>
                   {st && <span className={`${chip} bg-ok-bg text-ok`}>{st}</span>}
                 </div>
-                <span className="mt-2.5 self-start rounded-lg border border-line-ui/60 px-3 py-1.5 text-[12px] font-semibold text-act">{st ? 'View rounds' : 'Unlock with claim'}</span>
+                <span className="mt-2.5 self-start rounded-lg border border-line-ui/60 px-3 py-1.5 text-[12px] font-semibold text-act">View rounds</span>
               </li>
             ))}
           </ul>
@@ -286,7 +277,7 @@ export function InterviewWin() {
       <div className="flex flex-col gap-3 p-4">
         <div className={`${bub} self-start bg-alt text-ink`}>Walk me through how you’d find duplicate rows in a table.</div>
         <div className={`${bub} self-end bg-act text-white`}>I’d GROUP BY the columns that define a duplicate and keep groups with COUNT(*) &gt; 1.</div>
-        <div className={`${bub} self-start bg-alt text-ink`}><span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-act [&_svg]:h-3 [&_svg]:w-3"><Icon name="spark" />Follow-up</span>Good. And how would you delete them but keep one copy?</div>
+        <div className={`${bub} self-start bg-alt text-ink`}><span className="mb-1 flex items-center gap-1 text-[12px] font-medium text-act [&_svg]:h-3 [&_svg]:w-3"><Icon name="spark" />Follow-up</span>Good. And how would you delete them but keep one copy?</div>
         <div className="flex items-center gap-2 self-end text-[12px] text-muted"><span className="flex h-4 items-end gap-[3px]">{[8, 14, 6, 16, 10, 12, 5].map((h, i) => <i key={i} className="block w-[3px] rounded-full bg-lav" style={{ height: h }} />)}</span>Listening…</div>
       </div>
     </div>

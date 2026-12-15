@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!c) return {};
   return {
     title: { absolute: c.seoTitle },
-    description: `Practise ${c.name}’s campus hiring rounds: a free 10-question sample now, full proctored mocks in the desktop app.`,
+    description: `Practice ${c.name}’s campus hiring rounds: a free 10-question sample now, full proctored mocks in the desktop app.`,
     alternates: { canonical: ROUTES.company(c.slug) },
   };
 }
@@ -52,8 +52,8 @@ export default async function CompanyPrep({ params }: P) {
             <div data-hide-sticky>
               <Crumb items={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], [name]]} />
               <span className={tw.eyebrow}>Company prep, updated {INFOSYS.updated}</span>
-              <h1 className={`${tw.h1} ${tw.heroH1}`}>{name} placement preparation</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Practise the rounds {name} uses in campus hiring: a free 10-question sample now, full proctored mocks in the desktop app.</p>
+              <h1 className={`${tw.h1} ${tw.heroH1}`}>{name} mock test and placement preparation</h1>
+              <p className={`${tw.lead} ${tw.heroLead}`}>Practice the rounds {name} uses in campus hiring: a free 10-question sample now, full proctored mocks in the desktop app.</p>
               <Chips items={[`${INFOSYS.practiceSets} practice sets`, `${INFOSYS.mocks} full mocks`, ...(isInfosys ? ['SE, SP and DSE tracks'] : [])]} />
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href="#sample">Take the free {name} sample test</Btn><a className={btn('g')} data-btn="g" href="#syllabus">See the syllabus</a></div>
               <Micro className={tw.heroMicro}>No sign-up needed to start the sample</Micro>
@@ -111,7 +111,7 @@ export default async function CompanyPrep({ params }: P) {
             <div>
               <Head h={`How to prepare for the ${name} exam`} />
               <ol className={tw.numlist}>
-                {['Take the free sample to find your weakest section.', 'Spend two weeks on that section with daily timed drills.', isInfosys ? 'Practise coding at your track’s level: basic for SE, advanced for SP and DSE.' : 'Practise coding at the level the role asks for.', 'Take a full proctored mock every week until test day.'].map((s) => <li key={s}><span>{s}</span></li>)}
+                {['Take the free sample to find your weakest section.', 'Spend two weeks on that section with daily timed drills.', isInfosys ? 'Practice coding at your track’s level: basic for SE, advanced for SP and DSE.' : 'Practice coding at the level the role asks for.', 'Take a full proctored mock every week until test day.'].map((s) => <li key={s}><span>{s}</span></li>)}
               </ol>
             </div>
             <aside className={tw.callout} style={{ marginTop: 8 }}>
@@ -150,7 +150,7 @@ export default async function CompanyPrep({ params }: P) {
         ]} />
         <Band h={`Start with 10 free ${name} questions.`} cta={<Btn href="#sample">Take the free sample test</Btn>} cta2={<Link href={SIGNUP_URL}>Start {name} prep free</Link>} />
       </Main>
-      <Footer disclaim={`Crack The Campus is not affiliated with ${name}. We name companies only to describe the tests we help students practise for.`} />
+      <Footer disclaim={`Crack The Campus is not affiliated with ${name}. We name companies only to describe the tests we help students practice for.`} />
       <StickyCta title={`Free ${name} sample`} sub="10 questions" cta="Start test" href="#sample" />
     </>
   );

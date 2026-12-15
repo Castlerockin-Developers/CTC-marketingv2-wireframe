@@ -54,7 +54,7 @@ export const COURSES: Course[] = [
     sample: { label: 'C course, pointers', tags: ['C', 'Pointers'], q: 'int a = 5; int *p = &a; *p = 9; What is a now?', opts: ['9', '5', 'Address of a'] },
     practice: [
       { t: 'Coding practice', b: 'Foundation problems in C.', href: ROUTES.coding, link: 'Open practice' },
-      { t: 'Pseudocode practice', b: 'Output tracing for Capgemini and similar tests.', href: ROUTES.companyPseudocode('capgemini'), link: 'Practise pseudocode' },
+      { t: 'Pseudocode practice', b: 'Output tracing for Capgemini and similar tests.', href: ROUTES.companyPseudocode('capgemini'), link: 'Practice pseudocode' },
       { t: 'Coding mock test', b: 'Proctored and timed, in the desktop app.', href: ROUTES.mockTests, link: 'See mock tests' },
     ],
     faq: [
@@ -96,7 +96,7 @@ export const COURSES: Course[] = [
     practice: [
       { t: 'Coding practice', b: 'Problems you can solve in JavaScript.', href: ROUTES.coding, link: 'Open practice' },
       { t: 'AI resume builder', b: 'Add your project to an ATS-friendly resume.', href: ROUTES.resumeBuilder, link: 'Build my resume' },
-      { t: 'Aptitude practice', b: 'Pair it with the aptitude round.', href: ROUTES.aptitude, link: 'Practise aptitude' },
+      { t: 'Aptitude practice', b: 'Pair it with the aptitude round.', href: ROUTES.aptitude, link: 'Practice aptitude' },
     ],
     faq: [
       ['Is JavaScript good for placements?', 'For web roles, yes.'],
@@ -111,11 +111,11 @@ export const COURSES: Course[] = [
     desc: 'A structured aptitude and reasoning course covering every placement topic, with shortcuts and timed practice.',
     sub: 'Learn every topic in placement aptitude rounds in a planned order, from percentages and ratios to trains, time and work, and puzzles, with shortcuts and timed practice.',
     able: ['Solve quant questions using reliable shortcuts', 'Crack arrangement and puzzle questions systematically', 'Manage time across a full aptitude section', 'Raise accuracy in company-pattern mocks'],
-    who: 'Anyone who wants a guided path in a fixed order with module tests. To practise any topic on demand instead, use aptitude practice.',
+    who: 'Anyone who wants a guided path in a fixed order with module tests. To practice any topic on demand instead, use aptitude practice.',
     objection: ['“I can watch free videos.”', 'You can. The course adds practice after every lesson and timed tests that show whether it stuck.'],
     sample: { label: 'Aptitude course, time, speed and distance', tags: ['Quant', 'Trains'], q: 'A 240 m train passes a pole in 16 s. What is its speed?', opts: ['54 km/h', '15 km/h', '60 km/h'] },
     practice: [
-      { t: 'Aptitude topics', b: 'Practise any topic on demand.', href: ROUTES.aptitude, link: 'Practise aptitude' },
+      { t: 'Aptitude topics', b: 'Practice any topic on demand.', href: ROUTES.aptitude, link: 'Practice aptitude' },
       { t: 'Company prep', b: 'Mocks in each company’s pattern.', href: ROUTES.prep, link: 'Browse companies' },
       { t: 'Mock tests', b: 'Timed and proctored.', href: ROUTES.mockTests, link: 'See mock tests' },
     ],

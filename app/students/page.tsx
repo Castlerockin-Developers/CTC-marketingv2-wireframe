@@ -5,7 +5,7 @@ import { ROUTES } from '@/content/routes';
 // Content doc §3.2 For Students
 export const metadata = {
   title: { absolute: 'Placement Preparation for Engineering Students | CTC' },
-  description: 'Practise for campus placements by company, topic and round. Free sample tests, proctored mocks and your CTC Score.',
+  description: 'Practice for campus placements by company, topic and round. Free sample tests, proctored mocks and your CTC Score.',
   alternates: { canonical: ROUTES.students },
 };
 
@@ -17,18 +17,18 @@ export default function Students() {
         ['What do companies test in campus placements?', 'Most mass recruiters start with an online test covering quantitative aptitude, logical reasoning, verbal ability and often coding or pseudocode, followed by technical and HR interviews. Exact rounds vary by company and year.'],
         ['Is Crack The Campus only for computer science students?', 'No. Aptitude, reasoning, verbal and most company tests are the same across branches. Coding practice helps any student applying for IT roles.'],
         ['How long does it take to get placement-ready?', 'It depends on your starting point. Regular practice with one proctored mock a week is a good plan for most students.'],
-        ['Can I practise on my phone?', 'Yes, practice and courses work in a mobile browser. Proctored mocks and contests need the desktop app on a laptop or PC.'],
+        ['Can I practice on my phone?', 'Yes, practice and courses work in a mobile browser. Proctored mocks and contests need the desktop app on a laptop or PC.'],
       ] }}
-      band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practise company tests, take a proctored mock and see your CTC Score.', cta: ['Start practising free', SIGNUP_URL], link: ['Talk to us', ROUTES.contact], micro: 'Free forever plan · No credit card' }}>
+      band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practice company tests, take a proctored mock and see your CTC Score.', cta: ['Start practicing free', SIGNUP_URL], link: ['Talk to us', ROUTES.contact], micro: 'Free forever plan · No credit card' }}>
       <PageBanner art="/images/art/students.webp" pos="50% 35%" eyebrow="For students" h1="Placement preparation for engineering students"
         sub="Whether your first drive is next month or next year, prepare in the order recruiters test you: aptitude, coding, company patterns, then interviews."
-        cta={['Start practising free', SIGNUP_URL]} link={['Find your company', '#companies']} />
+        cta={['Start practicing free', SIGNUP_URL]} link={['Find your company', '#companies']} />
 
       <Cards h="Start from where you are" cols={4} items={[
         { t: '2nd or 3rd year', b: 'Build your base: aptitude topics, one programming language and a first resume.', href: ROUTES.aptitude, link: 'Start with aptitude' },
         { t: 'Final year, drives coming', b: 'Switch to company prep and timed mocks for the recruiters visiting your campus.', href: ROUTES.prep, link: 'Browse companies' },
         { t: 'Drive in under 30 days', b: 'Focus on your target company’s pattern and take two full proctored mocks a week.', href: ROUTES.mockTests, link: 'Take a mock test' },
-        { t: 'Off-campus or fresher', b: 'Keep practising, keep your CTC Score current.', href: ROUTES.ctcScore, link: 'See your CTC Score' },
+        { t: 'Off-campus or fresher', b: 'Keep practicing, keep your CTC Score current.', href: ROUTES.ctcScore, link: 'See your CTC Score' },
       ]} />
 
       <Cards id="companies" alt h="Everything you need for placements" cols={4} items={[
@@ -46,7 +46,7 @@ export default function Students() {
         ['One company mock', 'A company-pattern mock for the recruiter you’re targeting.'],
         ['One review session', 'Go through your mistakes and the explanations.'],
         ['Check your score', 'Look at your CTC Score and pick next week’s focus.'],
-      ]} cta={['Start practising free', SIGNUP_URL]} />
+      ]} cta={['Start practicing free', SIGNUP_URL]} />
 
     </Page>
   );

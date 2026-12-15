@@ -19,18 +19,18 @@ export const metadata = { title: { absolute: 'How to Prepare for Campus Placemen
 
 const TOC: [string, string][] = [
   ['how', 'How campus placement works'], ['when', 'When should you start preparing?'], ['s1', 'Step 1: Build your aptitude base'],
-  ['s2', 'Step 2: Get comfortable with coding'], ['s3', 'Step 3: Prepare for the companies visiting your campus'], ['s4', 'Step 4: Practise in real test conditions'],
+  ['s2', 'Step 2: Get comfortable with coding'], ['s3', 'Step 3: Prepare for the companies visiting your campus'], ['s4', 'Step 4: Practice in real test conditions'],
   ['s5', 'Step 5: Build a resume that gets you shortlisted'], ['s6', 'Step 6: Prepare for technical and HR interviews'], ['d30', 'How to prepare in 30 days'],
   ['mist', 'Common mistakes to avoid'], ['start', 'Start today, not next semester'], ['faq', 'Campus placement questions'],
 ];
 
 const FAQ: [string, string][] = [
           ['When should I start preparing for campus placements?', 'Ideally in your pre-final year (3rd year for B.E./B.Tech). Start aptitude and one programming language 6 to 9 months before the first drive, then add company-pattern mocks in the last 8 to 10 weeks.'],
-          ['How many hours a day should I practise?', 'One focused hour on weekdays and two on weekends is enough for most students. Consistency beats long weekend sessions: a 30-minute timed aptitude set every day moves your score more than one 5-hour sitting.'],
+          ['How many hours a day should I practice?', 'One focused hour on weekdays and two on weekends is enough for most students. Consistency beats long weekend sessions: a 30-minute timed aptitude set every day moves your score more than one 5-hour sitting.'],
           ['Which programming language is best for placements?', 'Use the language you already know best. Python, Java and C++ are all accepted by mass recruiters. What matters is solving placement-style problems quickly and explaining your code.'],
           ['Is aptitude more important than coding for service companies?', 'For mass recruiters like Infosys, Wipro and Capgemini, the aptitude and reasoning rounds filter out most candidates, so treat them as equally important. Product companies weigh coding more heavily.'],
           ['Do I need a perfect CGPA?', 'No. Most companies set a cut-off (often 6.0 to 7.0 with no active backlogs). Once you clear it, your test performance, projects and interview matter far more than the exact number.'],
-          ['How do I practise for proctored online tests?', 'Take at least two full-length mocks with your camera on, a fixed timer and no switching tabs. The Crack The Campus desktop app runs mocks under the same conditions, so the real test feels familiar.'],
+          ['How do I practice for proctored online tests?', 'Take at least two full-length mocks with your camera on, a fixed timer and no switching tabs. The Crack The Campus desktop app runs mocks under the same conditions, so the real test feels familiar.'],
 ];
 
 const AUTHOR_PHOTO = 'w-[200px] h-[200px] rounded-2xl object-cover bg-tint flex items-center justify-center text-act [&_svg]:w-12 [&_svg]:h-12 m:w-[120px] m:h-[120px]';
@@ -70,7 +70,7 @@ export default async function Post() {
           <article className={tw.prose} id="article">
             <details className="hidden m:block m:border m:border-l200 m:rounded-xl m:bg-s1 m:mb-8"><summary className="m:min-h-[52px] m:flex m:items-center m:justify-between m:px-4 m:font-semibold m:text-tx m:cursor-pointer m:list-none m:[&::-webkit-details-marker]:hidden">On this page <Icon name="down" /></summary><ol className="m:list-none m:!pt-0 m:!px-2 m:!pb-2">{TOC.map(([id, t]) => <li key={id}><a className="m:flex m:items-center m:min-h-11 m:px-2 m:!text-tx2 m:!no-underline m:text-[15px]" href={`#${id}`}>{t}</a></li>)}</ol></details>
             <p>Campus placements can feel like one giant, scary event. In reality, they’re a sequence of fairly predictable steps: an online test, one or two interviews and an offer. Once you know the sequence, you can prepare for each step on purpose instead of panicking about all of them at once.</p>
-            <p>This guide walks you through the whole process: what happens in a typical drive, what to practise for each round, and a simple plan whether you have a year or a month.</p>
+            <p>This guide walks you through the whole process: what happens in a typical drive, what to practice for each round, and a simple plan whether you have a year or a month.</p>
 
             <h2 id="how">How campus placement works</h2>
             <p>Most engineering colleges follow a similar pattern each season:</p>
@@ -101,30 +101,30 @@ export default async function Post() {
               <li><strong>Logical reasoning:</strong> series, coding-decoding, blood relations, directions, seating arrangements and puzzles.</li>
               <li><strong>Verbal ability:</strong> grammar, sentence correction, vocabulary and reading comprehension.</li>
             </ul>
-            <p>The maths is school level. What makes it hard is the clock. So practise in short, timed sets: ten questions in fifteen minutes beats an untimed hour of textbook problems. Learn shortcuts for the question types that repeat, and get used to skipping a question that’s eating your time.</p>
+            <p>The maths is school level. What makes it hard is the clock. So practice in short, timed sets: ten questions in fifteen minutes beats an untimed hour of textbook problems. Learn shortcuts for the question types that repeat, and get used to skipping a question that’s eating your time.</p>
 
             <h2 id="s2">Step 2: Get comfortable with coding</h2>
             <p>Even service companies increasingly include coding or pseudocode questions, and product companies may test only coding. You don’t need to be a competitive programmer for most fresher roles, but you do need to write correct, working code under time pressure.</p>
             <ul>
               <li><strong>Pick one language</strong> and stay with it. Python is quick to write; Java and C++ are common too. Check which languages your target companies allow.</li>
               <li><strong>Master the foundations:</strong> loops, conditions, arrays, strings, functions and basic recursion. Most mass-recruiter coding questions sit here.</li>
-              <li><strong>Practise output tracing</strong> if your target companies use pseudocode questions. Capgemini is the best-known example.</li>
+              <li><strong>Practice output tracing</strong> if your target companies use pseudocode questions. Capgemini is the best-known example.</li>
               <li><strong>Time yourself</strong> from week two onwards.</li>
             </ul>
             <p>New to programming? Start with the <Link href={ROUTES.course('python')}>Python for placements</Link> course.</p>
 
             <h2 id="s3">Step 3: Prepare for the companies visiting your campus</h2>
-            <p>This is where many students go wrong. They practise general aptitude and then meet a test with a different section mix, a strict sectional timer or an unfamiliar format like game-based aptitude.</p>
+            <p>This is where many students go wrong. They practice general aptitude and then meet a test with a different section mix, a strict sectional timer or an unfamiliar format like game-based aptitude.</p>
             <p>Ask your placement cell which companies visited last year and in what order. Then, for each company:</p>
             <ol>
               <li>Read its current test pattern: sections, timing and whether there’s negative marking.</li>
               <li>Take a short sample test to see where you stand.</li>
-              <li>Practise its weakest sections for you.</li>
+              <li>Practice its weakest sections for you.</li>
               <li>Take at least two full mocks in the company’s pattern before the drive.</li>
             </ol>
             <p>Our <Link href={ROUTES.company('infosys')}>company prep pages</Link> cover Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample.</p>
 
-            <h2 id="s4">Step 4: Practise in real test conditions</h2>
+            <h2 id="s4">Step 4: Practice in real test conditions</h2>
             <p>Knowing the answers is not the same as performing on test day. Most online placement tests are proctored: your camera is on, other windows are locked and a timer is always running. Students who have never experienced that often lose marks to nerves rather than to knowledge.</p>
             <p>The fix is simple: take some of your practice tests under the same conditions. Proctored mock tests in the Crack The Campus desktop app recreate a monitored test environment, and your results feed into your <Link href={`${ROUTES.home}#ctc-score`}>CTC Score</Link>, so you can see whether you’re getting more ready week by week.</p>
 
@@ -139,19 +139,19 @@ export default async function Post() {
 
             <h2 id="s6">Step 6: Prepare for technical and HR interviews</h2>
             <p><strong>Technical interviews</strong> usually start with your resume. Be ready to explain every project in detail: why you built it, what you’d change and what went wrong. Revise programming basics in your language, object-oriented concepts and the core subjects for your branch.</p>
-            <p><strong>HR interviews</strong> check communication and attitude. Prepare short, honest answers to common questions like “tell me about yourself”, “why this company” and “a challenge you faced”, and practise saying them aloud. Know your examples rather than memorising scripts.</p>
+            <p><strong>HR interviews</strong> check communication and attitude. Prepare short, honest answers to common questions like “tell me about yourself”, “why this company” and “a challenge you faced”, and practice saying them aloud. Know your examples rather than memorising scripts.</p>
 
             <h2 id="d30">How to prepare for placements in 30 days</h2>
             <p>If drives are close, here is a focused plan:</p>
             <div className={tw.tablebox}><table className={tw.dtable}><caption className={tw.sr}>30-day placement plan</caption><tbody>
-              {[['Days 1–3', 'Take one full mock in your first target company’s pattern. List your three weakest topics.'], ['Days 4–14', 'Daily: 40 minutes on one weak aptitude topic, 30 minutes of coding or pseudocode, 10 minutes of verbal.'], ['Days 15–21', 'Company-specific section practice for your top two recruiters. One full timed mock every three days.'], ['Days 22–27', 'Two proctored mocks a week. Fix your resume. Practise interview answers aloud.'], ['Days 28–30', 'Light revision, rest and a final system check if your test is online.']].map(([d, t]) => (
+              {[['Days 1–3', 'Take one full mock in your first target company’s pattern. List your three weakest topics.'], ['Days 4–14', 'Daily: 40 minutes on one weak aptitude topic, 30 minutes of coding or pseudocode, 10 minutes of verbal.'], ['Days 15–21', 'Company-specific section practice for your top two recruiters. One full timed mock every three days.'], ['Days 22–27', 'Two proctored mocks a week. Fix your resume. Practice interview answers aloud.'], ['Days 28–30', 'Light revision, rest and a final system check if your test is online.']].map(([d, t]) => (
                 <tr key={d}><th scope="row" className={tw.mono} style={{ color: 'var(--act-h)' }}>{d}</th><td>{t}</td></tr>
               ))}
             </tbody></table></div>
 
             <h2 id="mist">Common mistakes to avoid</h2>
             <ul>
-              <li>Practising only untimed questions.</li>
+              <li>Practicing only untimed questions.</li>
               <li>Collecting dozens of PDFs and finishing none.</li>
               <li>Ignoring verbal ability because it feels easy.</li>
               <li>Taking your first proctored test on the day of the real drive.</li>

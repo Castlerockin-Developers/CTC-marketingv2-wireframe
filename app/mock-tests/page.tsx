@@ -27,10 +27,10 @@ export default function MockTests() {
         ['What do I need for proctored mode?', 'A laptop or PC with Windows, macOS or Linux, a webcam, a microphone and a stable internet connection.'],
         ['How close are your mocks to real company tests?', 'Company mocks follow each company’s reported pattern: sections, question types and timing. Exact questions in real tests are confidential and change every year.'],
       ] }}
-      band={{ h: 'Take your first proctored mock this week', p: 'Practise in your browser, then sit a full mock in the desktop app and see your CTC Score.', cta: ['Start a free mock test', SIGNUP_URL], link: ['Download the desktop app', ROUTES.download], micro: '5 CTC assessments free · No credit card' }}
+      band={{ h: 'Take your first proctored mock this week', p: 'Practice in your browser, then sit a full mock in the desktop app and see your CTC Score.', cta: ['Start a free mock test', SIGNUP_URL], link: ['Download the desktop app', ROUTES.download], micro: '5 CTC assessments free · No credit card' }}
       sticky={['5 CTC assessments free', 'No credit card', 'Start a mock', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Mock tests']]} h1="Free placement mock tests"
-        sub="Practise under a timer in your browser, then take proctored mocks in the desktop app to see how you’d really perform."
+        sub="Practice under a timer in your browser, then take proctored mocks in the desktop app to see how you’d really perform."
         cta={['Start a free mock test', SIGNUP_URL]} link={['How proctored mode works', '#proctored']} micro="5 CTC assessments free · No credit card"
         visual={<ProctorWin />} />
 

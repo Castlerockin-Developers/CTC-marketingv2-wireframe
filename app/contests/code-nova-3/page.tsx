@@ -6,20 +6,24 @@ import { Steps } from '@/components/blocks';
 import { Band, Btn, Crumb, Frame, Head, Icon, JsonLd, Micro, Sec } from '@/components/ui';
 import { btn, heroGrid, split, tw } from '@/components/tw';
 import { SIGNUP_URL, SITE_URL } from '@/content/site';
-import { CONTEST } from '@/content/dummy';
+import { getContest } from '@/lib/cms';
 import { ROUTES } from '@/content/routes';
 
-export const metadata = {
-  title: { absolute: 'Code Nova 3: Free Coding Contest for Students | CTC' },
-  description: `Code Nova 3 on ${CONTEST.date}, ${CONTEST.time} IST. Compete with students from other colleges and win prizes. Free to enter.`,
-  alternates: { canonical: ROUTES.codeNova3 },
-};
+export async function generateMetadata() {
+  const CONTEST = await getContest();
+  return {
+    title: { absolute: 'Code Nova 3: Free Coding Contest for Students | CTC' },
+    description: `Code Nova 3 on ${CONTEST.date}, ${CONTEST.time} IST. Compete with students from other colleges and win prizes. Free to enter.`,
+    alternates: { canonical: ROUTES.codeNova3 },
+  };
+}
 
 const ICS = '/code-nova-3.ics';
 const LB = 'w-full border-collapse text-[15px] [&_th]:text-[13px] [&_th]:font-semibold [&_th]:tracking-normal [&_th]:normal-case [&_th]:text-tx3 [&_th]:text-left [&_th]:py-3 [&_th]:px-4 [&_th]:border-b [&_th]:border-l300 [&_td]:p-4 [&_td]:border-b [&_td]:border-l200 [&_td]:text-tx2 [&_td]:tabular-nums [&_td:first-child]:font-mono [&_td:first-child]:text-l700 [&_td:first-child]:text-[16px] m:[&_th]:py-3 m:[&_th]:px-2.5 m:[&_td]:py-3 m:[&_td]:px-2.5';
 const cal = <a className={`${btn('g')}`} data-btn="g" href={ICS} download><Icon name="cal" />Add to calendar</a>;
 
-export default function Contest() {
+export default async function Contest() {
+  const CONTEST = await getContest();
   return (
     <>
       <Header />
@@ -103,7 +107,7 @@ export default function Contest() {
         <FaqSec h="Code Nova 3 FAQs" intro={false} items={[
           ['Is Code Nova 3 free?', 'Yes, registration is free.'],
           ['What if my internet drops during the contest?', 'The app saves your progress. You can rejoin within 10 minutes and continue where you left off.'],
-          ['Can I practise before the contest?', 'Yes. Try the coding practice sets and past contest problems.'],
+          ['Can I practice before the contest?', 'Yes. Try the coding practice sets and past contest problems.'],
           ['When will results be announced?', `On ${CONTEST.results}, on this page and by email.`],
           ['How will I receive my prize?', 'We email winners for a shipping address and college ID; prizes ship within 30 days.'],
         ]} />
