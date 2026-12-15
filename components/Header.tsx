@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from './ui';
 import { btn, SITE, tw } from './tw';
 import { BrandLogo } from './Logo';
-import { SIGNUP_URL, LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
+import { SIGNUP_URL, LOGIN_URL, COLLEGE_LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
 type Sub = { title: string; cta: string; chip: string };
@@ -97,7 +97,8 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
             <Link className={NAV_LINK} href={ROUTES.download} aria-current={act === 'download' ? 'page' : undefined}>Download</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <a className="!text-l900 !no-underline font-medium text-[14px] min-h-11 inline-flex items-center px-3 rounded-[10px] hover:!text-l950 hover:bg-l50 nav:hidden" href={LOGIN_URL}>Log in</a>
+            <a className="!text-l900 !no-underline font-medium text-[14px] min-h-11 inline-flex items-center px-3 rounded-[10px] hover:!text-l950 hover:bg-l50 nav:hidden" href={COLLEGE_LOGIN_URL}>College login</a>
+            <a className="!text-l900 !no-underline font-medium text-[14px] min-h-11 inline-flex items-center px-3 rounded-[10px] hover:!text-l950 hover:bg-l50 nav:hidden" href={LOGIN_URL}>Student login</a>
             <Link className={`${btn('p', { sm: true })} nav:!hidden`} data-btn="p" href={ctaHref}>{cta}</Link>
             <button className="w-11 h-11 rounded-[10px] border border-l200 bg-s1 text-l950 items-center justify-center cursor-pointer [&_svg]:w-[22px] [&_svg]:h-[22px] !hidden nav:!inline-flex" type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Icon name="menu" /></button>
           </div>
@@ -158,7 +159,8 @@ function MobileMenu({ isCol, onClose }: { isCol: boolean; onClose: () => void })
             <Link className={`${MROW} border-b border-l200`} href={ROUTES.pricing} onClick={onClose}>Pricing<Icon name="arrow" /></Link>
             {acc('Resources', RESOURCE_NAV)}
             <Link className={`${MROW} border-b border-l200`} href={ROUTES.download} onClick={onClose}>Download<Icon name="arrow" /></Link>
-            <a className={`${MROW} border-b border-l200`} href={LOGIN_URL}>Log in<Icon name="arrow" /></a>
+            <a className={`${MROW} border-b border-l200`} href={LOGIN_URL}>Student login<Icon name="arrow" /></a>
+            <a className={`${MROW} border-b border-l200`} href={COLLEGE_LOGIN_URL}>College login<Icon name="arrow" /></a>
           </div>
           <div className="pt-4 px-5 pb-6 border-t border-l200 text-[14px] text-l700">Need help? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
         </div>

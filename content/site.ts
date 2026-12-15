@@ -4,6 +4,8 @@ import { ROUTES } from '@/content/routes';
 // Web app (ctc-wapp). Required for production builds (checked in next.config.mjs).
 const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.crackthecampus.com').replace(/\/$/, '');
 export const LOGIN_URL = `${APP}/`;
+// Where college admins sign in. Override with NEXT_PUBLIC_COLLEGE_LOGIN_URL.
+export const COLLEGE_LOGIN_URL = process.env.NEXT_PUBLIC_COLLEGE_LOGIN_URL || 'https://admin.crackthecampus.com/login';
 export const SIGNUP_URL = `${APP}/#/signup`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://crackthecampus.com').replace(/\/$/, '');
 
