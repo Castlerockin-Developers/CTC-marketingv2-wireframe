@@ -1,10 +1,11 @@
+import { ROUTES } from '@/content/routes';
 // Real facts and shared structure, taken from ctc-light-mockups.html / the content doc.
 
 // Web app (ctc-wapp). Required for production builds (checked in next.config.mjs).
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/$/, '') || '#';
-export const LOGIN_URL = APP_URL === '#' ? '#' : `${APP_URL}/login`;
+const APP = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.crackthecampus.com').replace(/\/$/, '');
+export const LOGIN_URL = `${APP}/`;
+export const SIGNUP_URL = `${APP}/#/signup`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://crackthecampus.com').replace(/\/$/, '');
-export const DOWNLOAD_URL = '/download/';
 
 /** Desktop app installers (storage.crackthecampus.com, checked 26 Nov 2026). Sizes in MB. */
 const STORE = 'https://storage.crackthecampus.com/';
@@ -36,32 +37,32 @@ export const MAPS_URL = 'https://maps.app.goo.gl/y6P9HgeWedwsfCiz9';
 export type NavItem = { title: string; desc?: string; icon: string; href: string };
 
 export const STUDENT_NAV: NavItem[] = [
-  { title: 'Prep Desk', desc: 'Company-wise tracks and mocks for Infosys, Wipro, Capgemini and more', icon: 'building', href: '/prep/' },
-  { title: 'Skill Center', desc: 'Courses in coding and aptitude, beginner to placement-ready', icon: 'book', href: '/courses/' },
-  { title: 'Mock tests', desc: 'Timed and proctored, free to start', icon: 'clock', href: '/mock-tests/' },
-  { title: 'Resume builder', desc: 'An ATS-friendly fresher resume in minutes', icon: 'file', href: '/resume-builder/' },
-  { title: 'CTC Score', desc: 'Your placement readiness score from 0 to 10', icon: 'chart', href: '/ctc-score/' },
-  { title: 'AI Interviewer', desc: 'Practise technical and HR interviews, get a report', icon: 'chat', href: '/ai-interviewer/' },
+  { title: 'Prep Desk', desc: 'Company-wise tracks and mocks for Infosys, Wipro, Capgemini and more', icon: 'building', href: ROUTES.prep },
+  { title: 'Skill Center', desc: 'Courses in coding and aptitude, beginner to placement-ready', icon: 'book', href: ROUTES.courses },
+  { title: 'Mock tests', desc: 'Timed and proctored, free to start', icon: 'clock', href: ROUTES.mockTests },
+  { title: 'Resume builder', desc: 'An ATS-friendly fresher resume in minutes', icon: 'file', href: ROUTES.resumeBuilder },
+  { title: 'CTC Score', desc: 'Your placement readiness score from 0 to 10', icon: 'chart', href: ROUTES.ctcScore },
+  { title: 'AI Interviewer', desc: 'Practise technical and HR interviews, get a report', icon: 'chat', href: ROUTES.aiInterviewer },
 ];
 export const COLLEGE_NAV: NavItem[] = [
-  { title: 'Platform overview', desc: 'Everything in one admin suite', icon: 'grid', href: '/colleges/' },
-  { title: 'Placement training (CRT)', desc: 'Tracks for every batch', icon: 'layers', href: '/colleges/#placement-training' },
-  { title: 'Proctored exams', desc: 'Secure internal tests', icon: 'shield', href: '/colleges/#proctored-exams' },
-  { title: 'Readiness analytics', desc: 'Who is ready, by batch', icon: 'chart', href: '/colleges/#readiness-analytics' },
-  { title: 'Case studies', desc: 'Stories from partner colleges', icon: 'file', href: '/colleges/case-studies/' },
+  { title: 'Platform overview', desc: 'Everything in one admin suite', icon: 'grid', href: ROUTES.colleges },
+  { title: 'Placement training (CRT)', desc: 'Tracks for every batch', icon: 'layers', href: `${ROUTES.colleges}#placement-training` },
+  { title: 'Proctored exams', desc: 'Secure internal tests', icon: 'shield', href: `${ROUTES.colleges}#proctored-exams` },
+  { title: 'Readiness analytics', desc: 'Who is ready, by batch', icon: 'chart', href: `${ROUTES.colleges}#readiness-analytics` },
+  { title: 'Case studies', desc: 'Stories from partner colleges', icon: 'file', href: ROUTES.caseStudies },
 ];
 export const RESOURCE_NAV: NavItem[] = [
-  { title: 'Placement guides', icon: 'book', href: '/guides/' },
-  { title: 'Help docs', icon: 'info', href: '/docs/' },
-  { title: 'FAQ', icon: 'chat', href: '/faq/' },
+  { title: 'Placement guides', icon: 'book', href: ROUTES.guides },
+  { title: 'Help docs', icon: 'info', href: ROUTES.docs },
+  { title: 'FAQ', icon: 'chat', href: ROUTES.faq },
 ];
 
-// Footer per Revamp doc §2.2. Careers/Press are "[if hiring]"/"[when available]" in the doc, so Careers stays as a mail link and Press is left out.
+// Footer per Revamp doc §2.2. Careers/Press are "[if hiring]ROUTES.home[when available]" in the doc, so Careers stays as a mail link and Press is left out.
 export const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
-  { title: 'Students', links: [['Prep Desk', '/prep/'], ['Skill Center', '/courses/'], ['Aptitude', '/aptitude/'], ['Coding', '/coding/'], ['Contests', '/contests/'], ['Download the app', DOWNLOAD_URL]] },
-  { title: 'Colleges', links: [['Platform overview', '/colleges/'], ['Proctored exams', '/colleges/#proctored-exams'], ['Placement training', '/colleges/#placement-training'], ['Readiness analytics', '/colleges/#readiness-analytics'], ['Case studies', '/colleges/case-studies/'], ['Book a demo', '/colleges/demo/']] },
-  { title: 'Company', links: [['About us', '/about/'], ['Contact', '/contact/'], ['Careers', 'mailto:info@crackthecampus.com?subject=Careers']] },
-  { title: 'Resources', links: [['Placement guides', '/guides/'], ['Help docs', '/docs/'], ['FAQ', '/faq/'], ['CTC Score explained', '/ctc-score/']] },
+  { title: 'Students', links: [['Prep Desk', ROUTES.prep], ['Skill Center', ROUTES.courses], ['Aptitude', ROUTES.aptitude], ['Coding', ROUTES.coding], ['Contests', ROUTES.contests], ['Download the app', ROUTES.download]] },
+  { title: 'Colleges', links: [['Platform overview', ROUTES.colleges], ['Proctored exams', `${ROUTES.colleges}#proctored-exams`], ['Placement training', `${ROUTES.colleges}#placement-training`], ['Readiness analytics', `${ROUTES.colleges}#readiness-analytics`], ['Case studies', ROUTES.caseStudies], ['Book a demo', ROUTES.demo]] },
+  { title: 'Company', links: [['About us', ROUTES.about], ['Contact', ROUTES.contact], ['Careers', `mailto:${EMAIL}?subject=Careers`]] },
+  { title: 'Resources', links: [['Placement guides', ROUTES.guides], ['Help docs', ROUTES.docs], ['FAQ', ROUTES.faq], ['CTC Score explained', ROUTES.ctcScore]] },
 ];
 
 /** logoH: rendered logo height in px, tuned per mark so wide wordmarks and square marks look the same size.
@@ -82,14 +83,41 @@ export const NOT_AFFILIATED = 'Company names are used only to describe the tests
 
 export type Faq = [string, string];
 
-export const FAQ_HOME: Faq[] = [
-  ['Is Crack The Campus free?', 'Yes. The free placement preparation plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more mock tests, advanced courses and full contest access.'],
-  ['What is the CTC Score in placement prep, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored mock test results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
-  ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mock tests and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
-  ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with company-specific mock tests, and more being added. You can request a company from the company prep page.'],
-  ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for placement training, proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
-  ['When should I start preparing for placements?', 'Ideally in your third year, and at least a few weeks before your first campus drive. Start with a free company mock test to see where you stand, then follow the topics your report suggests.'],
-];
+/** FAQ lists by group (home page + /faq/ sections). Sanity's "FAQ group" documents replace these by key (lib/cms.tsx). */
+export const FAQ_GROUPS = ['home', 'getting-started', 'tests', 'ctc-score', 'billing', 'colleges'] as const;
+export const FAQS: Record<(typeof FAQ_GROUPS)[number], Faq[]> = {
+  home: [
+    ['Is Crack The Campus free?', 'Yes. The free placement preparation plan has no time limit and needs no credit card. It includes practice assessments, a few CTC assessments and limited contests. Pro plans add more mock tests, advanced courses and full contest access.'],
+    ['What is the CTC Score in placement prep, and who can see it?', 'It’s a placement readiness score from 0 to 10, based on your skills, practice and proctored mock test results. It isn’t your salary “CTC”. Only you can see it unless you share your profile link with a recruiter.'],
+    ['Do I need the desktop app?', 'You can learn and practise in any browser. Proctored mock tests and contests need the free desktop app for Windows, macOS or Linux, because they run in a secure, monitored window.'],
+    ['Which companies can I prepare for?', 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with company-specific mock tests, and more being added. You can request a company from the company prep page.'],
+    ['Can my college use Crack The Campus?', 'Yes. Colleges get an admin suite for placement training, proctored internal exams and readiness analytics. Book a 20-minute demo on the colleges page.'],
+    ['When should I start preparing for placements?', 'Ideally in your third year, and at least a few weeks before your first campus drive. Start with a free company mock test to see where you stand, then follow the topics your report suggests.'],
+  ],
+  'getting-started': [
+    ['What is Crack The Campus?', 'An Indian placement preparation platform for engineering students, with company-wise practice, proctored mock tests, courses, contests, an AI resume builder and a readiness score called the CTC Score.'],
+    ['Do I need to pay to start?', 'No. Create a free account with your name and email; no card needed.'],
+    ['Which branches can use it?', 'All engineering branches and MCA. Aptitude and company tests apply to everyone.'],
+  ],
+  tests: [
+    ['What’s the difference between practice and proctored tests?', 'Practice tests run in your browser with explanations. Proctored tests run in the desktop app under monitoring and count towards your CTC Score.'],
+    ['Which devices are supported?', 'Practice works in any modern browser. Proctored tests need Windows, macOS or Linux with a webcam and microphone.'],
+    ['Do you share real questions from company tests?', 'No. We build practice questions on each company’s reported pattern; real test questions are confidential.'],
+  ],
+  'ctc-score': [
+    ['What does my score measure?', 'Readiness for placement tests, from 0 to 10, based on skills, practice and proctored performance.'],
+    ['Is it related to salary CTC?', 'No. CTC Score measures how ready you are for a proctored hiring test. It says nothing about salary or placement outcomes.'],
+  ],
+  billing: [
+    ['How much do plans cost?', 'Free is ₹0. Pro is ₹3,499 for 6 months or ₹5,499 for 12 months. Pro + Placement is ₹7,499 for 6 months or ₹9,999 for 12 months. Taxes as applicable.'],
+    ['How do I pay?', 'UPI, cards or net banking.'],
+    ['Can I get a refund?', 'See our Refund & cancellation policy.'],
+  ],
+  colleges: [
+    ['Can our college run its own exams on Crack The Campus?', 'Yes. Upload your internal tests and run them in the proctored desktop app.'],
+    ['How is college pricing calculated?', 'Per student per year, based on cohort size, integrations and support. Book a demo for a quote.'],
+  ],
+};
 
 export const PLAN_PRICES = {
   pro: { p6: '₹3,499', w6: '₹4,665', m6: 'about ₹583 a month', p12: '₹5,499', w12: '₹10,998', m12: 'about ₹458 a month' },
@@ -98,7 +126,7 @@ export const PLAN_PRICES = {
 
 export const COLLEGE_INCLUDES = ['Unlimited assessments', 'Unlimited AI learning', 'Full admin access', 'Detailed analytics', 'Contest access', 'Access to job opportunities', 'Internship offers', 'Priority support', 'Dedicated account manager', 'Custom branding'];
 
-export type Guide = { slug: string; title: string; summary: string; cat: string; read: string; alt: string; planned?: boolean };
+export type Guide = { slug: string; title: string; summary: string; cat: string; read: string; alt: string; planned?: boolean; cover?: string };
 export const GUIDES: Guide[] = [
   { slug: 'capgemini-game-based-aptitude-test', title: 'Capgemini game-based aptitude test: what it is and how to prepare', summary: 'What the Capgemini game-based aptitude test is, what each game measures, how scoring usually works and a 3-week practice plan.', cat: 'Company guides', read: '7 min read', alt: 'Laptop on a study desk showing company prep tiles for Infosys, Wipro and Capgemini beside DSA and system design books' },
   { slug: 'what-is-a-proctored-exam', title: 'What is a proctored exam? A student’s guide to online proctored tests', summary: 'What online proctored exams are, what they monitor, the rules that trip students up and a checklist to prepare.', cat: 'Assessments', read: '7 min read', alt: 'Laptop on a garden table running an online coding assessment' },

@@ -1,13 +1,14 @@
 import { Cards, Hero, Page, Prose, Steps } from '@/components/blocks';
 import { Head, ScoreCard, Sec } from '@/components/ui';
 import { tw } from '@/components/tw';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.5 CTC Score. Score bands are the doc's proposal ("confirm with the product team").
 export const metadata = {
   title: { absolute: 'CTC Score: Your Placement Readiness Score (0–10)' },
   description: 'The CTC Score shows how placement-ready you are, from 0 to 10, based on skills, practice and proctored tests. Not salary CTC.',
-  alternates: { canonical: '/ctc-score/' },
+  alternates: { canonical: ROUTES.ctcScore },
 };
 
 const BANDS: [band: string, range: string, means: string, next: string, shade: string][] = [
@@ -27,11 +28,11 @@ export default function CtcScore() {
         ['Can I get a CTC Score on the free plan?', 'Yes. The free plan includes 5 CTC assessments, enough to get your first score.'],
         ['Why does proctored performance matter more?', 'Monitored results show what you can do without outside help, so they’re the most reliable signal of readiness.'],
       ] }}
-      band={{ h: 'See where you stand today', p: 'Take a proctored mock in the desktop app and get your first CTC Score.', cta: ['Get my CTC Score', APP_URL], link: ['Take a proctored mock', '/mock-tests/'] }}
-      sticky={['Your CTC Score', 'Free on every plan', 'Get my score', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['CTC Score']]} h1="What is the CTC Score?"
+      band={{ h: 'See where you stand today', p: 'Take a proctored mock in the desktop app and get your first CTC Score.', cta: ['Get my CTC Score', SIGNUP_URL], link: ['Take a proctored mock', ROUTES.mockTests] }}
+      sticky={['Your CTC Score', 'Free on every plan', 'Get my score', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['CTC Score']]} h1="What is the CTC Score?"
         sub="The CTC Score is your placement readiness score on Crack The Campus, from 0 to 10. It is not the “cost to company” salary figure. It measures how ready you are to clear a hiring test."
-        cta={['Get my CTC Score', APP_URL]} visual={<ScoreCard big />} />
+        cta={['Get my CTC Score', SIGNUP_URL]} visual={<ScoreCard big />} />
 
       <Cards alt h="What goes into your score" items={[
         { t: 'Skills', icon: 'book', b: 'Courses and company prep you’ve completed, mapped from your web app profile.' },

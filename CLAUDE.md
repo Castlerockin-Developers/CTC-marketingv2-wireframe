@@ -14,4 +14,4 @@ After any change: `npm run typecheck`, `npm run lint`, and `npm test` pass (or t
 ## Rules
 - Tailwind classes and tokens in `app/globals.css` / `tailwind.config.ts`; no new UI deps without asking.
 - No horizontal overflow at 375px; every page has one `h1`.
-- Add new pages to `tests/smoke.spec.ts` paths.
+- Add new pages to `content/routes.ts` (links use `ROUTES.x`, lint blocks literal `href="/…"`) and to `tests/smoke.spec.ts` paths.

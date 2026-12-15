@@ -8,8 +8,9 @@ import { Faq, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { Band, Btn, Card, Checks, Chips, Crumb, Head, Micro, Note, Sec, PracticeWin, PrepDeskWin, Shot } from '@/components/ui';
 import { btn, card, heroGrid, split, tw } from '@/components/tw';
-import { APP_URL, COMPANIES } from '@/content/site';
+import { SIGNUP_URL, COMPANIES } from '@/content/site';
 import { INFOSYS } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPANIES.map((c) => ({ company: c.slug }));
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return {
     title: { absolute: c.seoTitle },
     description: `Practise ${c.name}’s campus hiring rounds: a free 10-question sample now, full proctored mocks in the desktop app.`,
-    alternates: { canonical: `/prep/${c.slug}/` },
+    alternates: { canonical: ROUTES.company(c.slug) },
   };
 }
 
@@ -49,7 +50,7 @@ export default async function CompanyPrep({ params }: P) {
         <section className={`${tw.hero} ${tw.heroCompact}`}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${heroGrid('75')} ${tw.enter}`}>
             <div data-hide-sticky>
-              <Crumb items={[['Home', '/'], ['Company prep', '/prep/'], [name]]} />
+              <Crumb items={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], [name]]} />
               <span className={tw.eyebrow}>Company prep, updated {INFOSYS.updated}</span>
               <h1 className={`${tw.h1} ${tw.heroH1}`}>{name} placement preparation</h1>
               <p className={`${tw.lead} ${tw.heroLead}`}>Practise the rounds {name} uses in campus hiring: a free 10-question sample now, full proctored mocks in the desktop app.</p>
@@ -99,7 +100,7 @@ export default async function CompanyPrep({ params }: P) {
             <div>
               <h2 className={tw.h2} style={{ marginBottom: 24 }}>What you get in full {name} prep</h2>
               <Checks items={['Topic-wise practice for every section', `${INFOSYS.mocks} full-length proctored mocks in the desktop app`, ...(isInfosys ? ['Separate coding sets for SP and DSE'] : ['Previous hiring patterns and difficulty levels']), 'Section-wise analytics and your CTC Score']} />
-              <div style={{ marginTop: 32 }}><Btn kind="s" href={APP_URL}>Start {name} prep free</Btn></div>
+              <div style={{ marginTop: 32 }}><Btn kind="s" href={SIGNUP_URL}>Start {name} prep free</Btn></div>
               <Note>The sample is free for everyone. Section drills and mocks use your plan’s CTC assessments (5 on Free, 23 or 25 a month on Pro plans).</Note>
             </div>
           </div>
@@ -135,7 +136,7 @@ export default async function CompanyPrep({ params }: P) {
         <Sec>
           <Head h="Prepare for other companies" />
           <div className={`${tw.cols} ${tw.c4} ${tw.hscroll}`} data-reveal="kids">
-            {others.map((o) => <Card key={o.slug} icon="building" title={o.name} href={`/prep/${o.slug}/`} link={`Start ${o.name} prep`}>Hiring pattern, free sample, full mocks</Card>)}
+            {others.map((o) => <Card key={o.slug} icon="building" title={o.name} href={ROUTES.company(o.slug)} link={`Start ${o.name} prep`}>Hiring pattern, free sample, full mocks</Card>)}
           </div>
         </Sec>
 
@@ -147,7 +148,7 @@ export default async function CompanyPrep({ params }: P) {
           [`Is there negative marking in the ${name} test?`, `Not in the current season, as of ${INFOSYS.updated}.`],
           [`Do I need the desktop app for ${name} mocks?`, 'Practice works in the browser. Full proctored mocks run in the desktop app.'],
         ]} />
-        <Band h={`Start with 10 free ${name} questions.`} cta={<Btn href="#sample">Take the free sample test</Btn>} cta2={<Link href={APP_URL}>Start {name} prep free</Link>} />
+        <Band h={`Start with 10 free ${name} questions.`} cta={<Btn href="#sample">Take the free sample test</Btn>} cta2={<Link href={SIGNUP_URL}>Start {name} prep free</Link>} />
       </Main>
       <Footer disclaim={`Crack The Campus is not affiliated with ${name}. We name companies only to describe the tests we help students practise for.`} />
       <StickyCta title={`Free ${name} sample`} sub="10 questions" cta="Start test" href="#sample" />

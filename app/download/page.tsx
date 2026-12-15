@@ -4,12 +4,13 @@ import { Head, Icon, ProctorWin, Sec } from '@/components/ui';
 import { InstallVideos } from '@/components/InstallVideos';
 import { card, tw } from '@/components/tw';
 import { APP_VERSION, DOWNLOADS, LINUX_VERSION, SITE_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.7 Download. Installer links live in content/site.ts (DOWNLOADS).
 export const metadata = {
   title: { absolute: 'Download the CTC Desktop App (Windows, macOS, Linux)' },
   description: 'Install the Crack The Campus desktop app for proctored mock tests and contests on Windows, macOS and Linux.',
-  alternates: { canonical: '/download/' },
+  alternates: { canonical: ROUTES.download },
 };
 
 const D = DOWNLOADS;
@@ -45,9 +46,9 @@ export default function Download() {
         ['Which Mac download should I choose?', 'The Universal version works on all Macs. Choose Apple Silicon or Intel only if you want a smaller download.'],
         ['Which Linux file should I choose?', 'Most laptops use x64. The .deb packages install on Ubuntu, Debian and their derivatives.'],
       ] }}
-      band={{ h: 'Ready for your first proctored mock?', p: 'Install the app, run the system check and sit a full mock under real conditions.', cta: ['Start a mock test', '/mock-tests/'] }}
+      band={{ h: 'Ready for your first proctored mock?', p: 'Install the app, run the system check and sit a full mock under real conditions.', cta: ['Start a mock test', ROUTES.mockTests] }}
       sticky={['Desktop app', `Version ${APP_VERSION} · free`, 'Download', '#platforms']}>
-      <Hero crumb={[['Home', '/'], ['Download']]} h1="Download the Crack The Campus app"
+      <Hero crumb={[['Home', ROUTES.home], ['Download']]} h1="Download the Crack The Campus app"
         sub="The desktop app runs proctored mock tests, ranked assessments and contests in a secure, focused window."
         cta={['Choose your platform', '#platforms']} micro={`Version ${APP_VERSION} · Windows, macOS and Linux · Free`} visual={<ProctorWin />} />
 
@@ -58,7 +59,7 @@ export default function Download() {
           <Platform name="macOS" icon="monitor" body="Universal disk image for Apple Silicon and Intel Macs." primary={D.macUniversal} more={[D.macArm, D.macIntel]} />
           <Platform name="Linux" icon="server" body={`.deb packages for x64 and ARM64 (version ${LINUX_VERSION}).`} primary={D.linuxX64} more={[D.linuxArm]} />
         </div>
-        <p className="mt-8 text-[15px]">What’s new in version {APP_VERSION}? <Link href="/download/releases/">Read the release notes</Link></p>
+        <p className="mt-8 text-[15px]">What’s new in version {APP_VERSION}? <Link href={ROUTES.releases}>Read the release notes</Link></p>
       </Sec>
 
       <Steps alt h="How to install" p="Watch the 2-minute walkthrough for your system, or follow the steps."

@@ -5,6 +5,7 @@ import { Faq } from '@/components/interactive';
 import { Main } from '@/components/sections';
 import { ArrowLink, Avatar, Icon, ScoreCard } from '@/components/ui';
 import { BrandLogo } from '@/components/Logo';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = { title: 'Style guide', robots: { index: false } };
 
@@ -96,13 +97,13 @@ export default function StyleGuide() {
           </table></div>
           <div className="cols c2" style={{ marginTop: 24 }}>
             <div className="card"><h3 className="h4">Spec</h3><p>48 px tall (52 on mobile, 44 small), 24 px side padding, 12 px radius, Inter 16/600. Focus: 2 px #5B44E3 ring, 3 px offset.</p></div>
-            <div className="card"><h3 className="h4">Links</h3><p>Inline links are <Link href="/">always underlined</Link> so colour isn’t the only cue. Tertiary action: <ArrowLink href="/pricing/">Compare all plans</ArrowLink></p></div>
+            <div className="card"><h3 className="h4">Links</h3><p>Inline links are <Link href={ROUTES.home}>always underlined</Link> so colour isn’t the only cue. Tertiary action: <ArrowLink href={ROUTES.pricing}>Compare all plans</ArrowLink></p></div>
           </div>
         </SgSec>
 
         <SgSec eb="Components" h="Cards, accordion, testimonial, badges and alerts">
           <div className="cols c3">
-            <article className="card card-i"><span className="ic"><Icon name="building" /></span><h3 className="h3s">Interactive card</h3><p>Hover lifts 2 px and the border turns lavender. The whole card is one link.</p><Link className="arrow-link stretch" href="/prep/infosys/">Browse companies<Icon name="arrow" /></Link></article>
+            <article className="card card-i"><span className="ic"><Icon name="building" /></span><h3 className="h3s">Interactive card</h3><p>Hover lifts 2 px and the border turns lavender. The whole card is one link.</p><Link className="arrow-link stretch" href={ROUTES.company('infosys')}>Browse companies<Icon name="arrow" /></Link></article>
             <div className="card"><span className="ic gold"><Icon name="trophy" /></span><h3 className="h3s">Static card</h3><p>Border lavender-200; used for facts, features and values.</p></div>
             <ScoreCard />
           </div>

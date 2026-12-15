@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ARROW, CHECKS, CHECKS2, Icon, NOTE } from './ui';
 import { btn, tw } from './tw';
-import { APP_URL, COLLEGE_INCLUDES, PLAN_PRICES } from '@/content/site';
+import { SIGNUP_URL, COLLEGE_INCLUDES, PLAN_PRICES } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 type Len = '6' | '12';
 const checks = (items: string[], c = '') => <ul className={`${CHECKS} text-[15px] leading-[22px] ${c}`}>{items.map((t) => <li className="flex gap-3 items-start [&_svg]:w-5 [&_svg]:h-5 [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-act" key={t}><Icon name="checkc" /><span>{t}</span></li>)}</ul>;
@@ -44,9 +45,9 @@ export function PricingPlans() {
       {aud === 'stu' ? (
         <>
           <div className="grid grid-cols-[repeat(3,1fr)] gap-6 items-stretch mt-12 m:grid-cols-[minmax(0,1fr)] m:gap-7 m:mt-8" style={{ textAlign: 'left' }}>
-            {plan({ name: 'Free', desc: 'No credit card required. Start now, upgrade when you’re ready.', price: '₹0', per: 'forever', cta: <a className={planBtn('s')} data-btn="s" href={APP_URL}>Start free</a>, feats: ['1 AI-powered resume', '5 CTC assessments', 'Practice assessments', 'Limited AI help', 'Limited contests'] })}
-            {plan({ name: 'Pro', desc: 'Assessments, courses and contests for a focused prep window.', ...P('pro'), cta: <a className={planBtn('s')} data-btn="s" href={APP_URL}>Get Pro</a>, feats: ['13 resume exports', '23 CTC assessments a month', 'Advanced courses', 'Full contest access', 'Internship opportunities', 'Extended AI limits', 'Detailed analytics'] })}
-            {plan({ rec: true, name: 'Pro + Placement', desc: 'Everything in Pro, plus placement support for the hiring season.', ...P('pp'), cta: <span data-hide-sticky=""><a className={planBtn('p')} data-btn="p" href={APP_URL}>Get Pro + Placement</a></span>, feats: ['18 resume exports', '25 CTC assessments a month', 'Twice the AI limits of Pro', 'Everything in Pro', 'Placement support for the hiring season'] })}
+            {plan({ name: 'Free', desc: 'No credit card required. Start now, upgrade when you’re ready.', price: '₹0', per: 'forever', cta: <a className={planBtn('s')} data-btn="s" href={SIGNUP_URL}>Start free</a>, feats: ['1 AI-powered resume', '5 CTC assessments', 'Practice assessments', 'Limited AI help', 'Limited contests'] })}
+            {plan({ name: 'Pro', desc: 'Assessments, courses and contests for a focused prep window.', ...P('pro'), cta: <a className={planBtn('s')} data-btn="s" href={SIGNUP_URL}>Get Pro</a>, feats: ['13 resume exports', '23 CTC assessments a month', 'Advanced courses', 'Full contest access', 'Internship opportunities', 'Extended AI limits', 'Detailed analytics'] })}
+            {plan({ rec: true, name: 'Pro + Placement', desc: 'Everything in Pro, plus placement support for the hiring season.', ...P('pp'), cta: <span data-hide-sticky=""><a className={planBtn('p')} data-btn="p" href={SIGNUP_URL}>Get Pro + Placement</a></span>, feats: ['18 resume exports', '25 CTC assessments a month', 'Twice the AI limits of Pro', 'Everything in Pro', 'Placement support for the hiring season'] })}
           </div>
           <p className={NOTE} style={{ textAlign: 'center' }}><Icon name="info" />Struck-through prices are the earlier list prices. Confirm they were really charged before launch, or remove them.</p>
         </>
@@ -56,7 +57,7 @@ export function PricingPlans() {
           <h3 className={PLAN_H3} style={{ marginTop: 12 }}>Institutional licence, custom quote</h3>
           <p className={PD}>Priced per student per year, based on cohort size, integrations and support. Invoicing and custom terms available.</p>
           {checks(COLLEGE_INCLUDES, CHECKS2)}
-          <div className={tw.ctaRow} style={{ marginTop: 28 }}><Link className={`${btn('p')} my-6`} data-btn="p" href="/colleges/demo/">Get a quote</Link><Link className={ARROW} href="/colleges/">Explore the college platform<Icon name="arrow" /></Link></div>
+          <div className={tw.ctaRow} style={{ marginTop: 28 }}><Link className={`${btn('p')} my-6`} data-btn="p" href={ROUTES.demo}>Get a quote</Link><Link className={ARROW} href={ROUTES.colleges}>Explore the college platform<Icon name="arrow" /></Link></div>
         </div>
       )}
     </>
@@ -70,9 +71,9 @@ const GROUPS: [group: string, rows: [string, string, string, string][]][] = [
   ['Career', [['AI resume', '1 resume', '13 exports', '18 exports'], ['Internship opportunities', '—', '✓', '✓'], ['Placement support', '—', '—', '✓']]],
 ];
 const PLANS_H: [name: string, price: string, cta: string, href: string][] = [
-  ['Free', '₹0 forever', 'Start free', APP_URL],
-  ['Pro', `From ${PLAN_PRICES.pro.p6}`, 'Get Pro', APP_URL],
-  ['Pro + Placement', `From ${PLAN_PRICES.pp.p6}`, 'Get Pro + Placement', APP_URL],
+  ['Free', '₹0 forever', 'Start free', SIGNUP_URL],
+  ['Pro', `From ${PLAN_PRICES.pro.p6}`, 'Get Pro', SIGNUP_URL],
+  ['Pro + Placement', `From ${PLAN_PRICES.pp.p6}`, 'Get Pro + Placement', SIGNUP_URL],
 ];
 
 // on mobile one plan column shows at a time (picked with the tabs above the table); the header row sticks under the site header

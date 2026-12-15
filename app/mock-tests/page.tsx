@@ -1,13 +1,14 @@
 import { Cards, Hero, Page, Steps } from '@/components/blocks';
 import { Head, Icon, Sec, ProctorWin } from '@/components/ui';
 import { card, tw } from '@/components/tw';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.4 Mock tests. The catalogue lists the tests named in the doc; counts and durations come from the app.
 export const metadata = {
   title: { absolute: 'Free Placement Mock Tests (Proctored) | Crack The Campus' },
   description: 'Take free aptitude, coding and company mock tests. Proctored mode in our desktop app gives you a verified CTC Score.',
-  alternates: { canonical: '/mock-tests/' },
+  alternates: { canonical: ROUTES.mockTests },
 };
 
 const TESTS: [name: string, topic: string, proctored: boolean][] = [
@@ -26,11 +27,11 @@ export default function MockTests() {
         ['What do I need for proctored mode?', 'A laptop or PC with Windows, macOS or Linux, a webcam, a microphone and a stable internet connection.'],
         ['How close are your mocks to real company tests?', 'Company mocks follow each company’s reported pattern: sections, question types and timing. Exact questions in real tests are confidential and change every year.'],
       ] }}
-      band={{ h: 'Take your first proctored mock this week', p: 'Practise in your browser, then sit a full mock in the desktop app and see your CTC Score.', cta: ['Start a free mock test', APP_URL], link: ['Download the desktop app', '/download/'], micro: '5 CTC assessments free · No credit card' }}
-      sticky={['5 CTC assessments free', 'No credit card', 'Start a mock', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['Mock tests']]} h1="Free placement mock tests"
+      band={{ h: 'Take your first proctored mock this week', p: 'Practise in your browser, then sit a full mock in the desktop app and see your CTC Score.', cta: ['Start a free mock test', SIGNUP_URL], link: ['Download the desktop app', ROUTES.download], micro: '5 CTC assessments free · No credit card' }}
+      sticky={['5 CTC assessments free', 'No credit card', 'Start a mock', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['Mock tests']]} h1="Free placement mock tests"
         sub="Practise under a timer in your browser, then take proctored mocks in the desktop app to see how you’d really perform."
-        cta={['Start a free mock test', APP_URL]} link={['How proctored mode works', '#proctored']} micro="5 CTC assessments free · No credit card"
+        cta={['Start a free mock test', SIGNUP_URL]} link={['How proctored mode works', '#proctored']} micro="5 CTC assessments free · No credit card"
         visual={<ProctorWin />} />
 
       <Sec>
@@ -45,7 +46,7 @@ export default function MockTests() {
               <h3 className={`${tw.h3s} mt-6`}>{n}</h3>
               <p className="mt-2 !text-[15px] !text-muted">{topic}</p>
               <p className={`mb-8 mt-1 !text-[14px] ${proc ? 'font-medium !text-act' : '!text-muted'}`}>{proc ? 'Counts towards your CTC Score' : 'Not scored'}</p>
-              <a className={`${tw.stretch} mt-auto inline-flex items-center gap-1.5 border-t border-line pt-4 text-[15px] font-medium !text-ink !no-underline`} href={APP_URL}>Start test<Icon name="arrow" /></a>
+              <a className={`${tw.stretch} mt-auto inline-flex items-center gap-1.5 border-t border-line pt-4 text-[15px] font-medium !text-ink !no-underline`} href={SIGNUP_URL}>Start test<Icon name="arrow" /></a>
             </article>
           ))}
         </div>
@@ -53,7 +54,7 @@ export default function MockTests() {
 
       <Cards alt h="Practice mode and proctored mode" cols={2} items={[
         { t: 'Practice mode (browser)', icon: 'book', b: 'Timed questions with instant explanations. Pause, retry and learn as you go. Good for building speed on one topic.' },
-        { t: 'Proctored mode (desktop app)', icon: 'shield', b: 'Full-length tests with AI monitoring and a locked screen, like many company online tests. Results count towards your CTC Score.', href: '/download/', link: 'Download the desktop app' },
+        { t: 'Proctored mode (desktop app)', icon: 'shield', b: 'Full-length tests with AI monitoring and a locked screen, like many company online tests. Results count towards your CTC Score.', href: ROUTES.download, link: 'Download the desktop app' },
       ]} />
 
       <Steps id="proctored" h="How proctored mode works" items={[

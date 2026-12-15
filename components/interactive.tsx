@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './ui';
 import { btn, FORM_NOTE, INP, tw } from './tw';
 import type { Faq as FaqT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 /* ---------- FAQ / module accordion ---------- */
 const FAQ_BTN = 'group w-full flex gap-4 justify-between items-center text-left bg-transparent py-5 px-1 min-h-16 cursor-pointer !text-tx font-body font-semibold text-h4 hover:!text-l700 m:py-4 m:px-0 m:min-h-14';
@@ -166,7 +167,7 @@ export function LeadForm({ fields, submit, subject, next, className = '', grid =
         <Honeypot />
         <div style={{ marginTop: 24 }}><button className={btnClass} data-btn="p" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : submit}</button></div>
         {state === 'error' && <p className="mt-3 flex items-start gap-1.5 text-[14px] font-medium text-err [&_svg]:mt-0.5 [&_svg]:h-4 [&_svg]:w-4" role="alert"><Icon name="alert" />Something went wrong on our side. Please try again in a minute, or email us.</p>}
-        {note && <p className={FORM_NOTE}><Icon name="lock" />{note}{privacy && <> See our <Link href="/privacy/">Privacy policy</Link>.</>}</p>}
+        {note && <p className={FORM_NOTE}><Icon name="lock" />{note}{privacy && <> See our <Link href={ROUTES.privacy}>Privacy policy</Link>.</>}</p>}
       </form>
       <div className={`text-center py-6 px-2 ${done ? 'block animate-pop' : 'hidden'}`} role="status" tabIndex={-1} ref={okRef}>
         {done && (<>

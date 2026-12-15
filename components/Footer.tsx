@@ -6,6 +6,7 @@ import { btn, INP, tw } from './tw';
 import { FooterCol, Honeypot, sendForm } from './interactive';
 import { BrandLogo } from './Logo';
 import { ADDRESS_LONG, EMAIL, FOOTER_COLS, SOCIAL, SUPPORT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 function Newsletter() {
   const [v, setV] = useState('');
@@ -46,7 +47,7 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
           </div>
           <div className="grid grid-cols-[4fr_8fr] gap-16 pb-12 border-b !border-l200 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:grid-cols-[minmax(0,1fr)] m:gap-8 m:pb-2 m:border-b-0">
             <div>
-              <Link className={`${tw.logo} mr-4 m:mr-auto`} href="/" aria-label="Crack The Campus home"><BrandLogo /></Link>
+              <Link className={`${tw.logo} mr-4 m:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>
               <p className="mt-4 mb-6 max-w-[340px] text-l900">Placement prep, proctored mock tests and the CTC Score for engineering students and colleges.</p>
               <div className="[&_p]:mt-1.5 [&_p]:mb-3.5 [&_p]:text-[14px] [&_p]:leading-[22px]">
                 <p className="font-head font-bold text-l950 !text-[18px]">Get drive alerts and new guides</p>
@@ -76,7 +77,7 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
           </div>
           <div className="flex justify-between gap-4 flex-wrap pt-6 text-[13px] leading-5 m:flex-col-reverse">
             <span>© 2026 Castlerockin Private Limited (Crack The Campus). All rights reserved.{disclaim && <span className="mt-1 block max-w-[560px]">{disclaim}</span>}</span>
-            <nav className="flex gap-x-5 gap-y-1 flex-wrap [&_a]:!text-l700 [&_a]:!no-underline [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center [&_a:hover]:!text-l950 [&_a:hover]:!underline" aria-label="Legal"><Link href="/privacy/">Privacy policy</Link><Link href="/terms/">Terms of service</Link><Link href="/refund-policy/">Refund &amp; cancellation policy</Link></nav>
+            <nav className="flex gap-x-5 gap-y-1 flex-wrap [&_a]:!text-l700 [&_a]:!no-underline [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center [&_a:hover]:!text-l950 [&_a:hover]:!underline" aria-label="Legal"><Link href={ROUTES.privacy}>Privacy policy</Link><Link href={ROUTES.terms}>Terms of service</Link><Link href={ROUTES.refund}>Refund &amp; cancellation policy</Link></nav>
           </div>
         </div>
       </footer>

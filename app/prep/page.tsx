@@ -1,25 +1,26 @@
 import { Page, PageBanner, Prose, Steps } from '@/components/blocks';
 import { Crumb, Head, Sec } from '@/components/ui';
 import { CompanyGrid } from './CompanyGrid';
-import { APP_URL, NOT_AFFILIATED } from '@/content/site';
+import { SIGNUP_URL, NOT_AFFILIATED } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.3 Company prep hub. The doc asks for company names as text here, not logos.
 // The featured card is random per visit and follows hover (CompanyGrid); its round tags show only while featured.
 // Only Capgemini's rounds come from the content doc; the other tags are placeholders to verify against it.
 const COS: [name: string, body: string, href: string, link: string, tags?: string[]][] = [
-  ['Capgemini', 'Pseudocode, aptitude, English and the game-based aptitude round. Play the games before test day.', '/prep/capgemini/', 'Start Capgemini prep', ['Pseudocode', 'Aptitude', 'English', 'Game-based aptitude']],
-  ['Infosys', 'Pattern by round, free sample and full mocks.', '/prep/infosys/', 'Start Infosys prep', ['Reasoning', 'Maths', 'Verbal', 'Pseudocode']],
-  ['Wipro', 'Elite NTH pattern, eligibility and mocks.', '/prep/wipro/', 'Start Wipro prep', ['Aptitude', 'Essay writing', 'Coding']],
-  ['HCL', 'Test pattern and practice for HCL fresher hiring.', '/prep/hcl/', 'Start HCL prep', ['Quantitative', 'Logical', 'Verbal']],
-  ['LTIMindtree', 'Aptitude test practice and mocks.', '/prep/ltimindtree/', 'Start LTIMindtree prep', ['Aptitude', 'Logical', 'Verbal', 'Coding']],
-  ['Oracle', 'Aptitude and technical practice for freshers.', '/prep/oracle/', 'Start Oracle prep', ['Aptitude', 'Technical MCQ', 'Coding']],
-  ['Microsoft', 'Online assessment practice for freshers.', '/prep/microsoft/', 'Start Microsoft prep', ['Online assessment', 'Coding', 'Problem solving']],
-  ['More companies', 'We’re adding new companies every season. Tell us which one you need.', '/contact/', 'Request a company'],
+  ['Capgemini', 'Pseudocode, aptitude, English and the game-based aptitude round. Play the games before test day.', ROUTES.company('capgemini'), 'Start Capgemini prep', ['Pseudocode', 'Aptitude', 'English', 'Game-based aptitude']],
+  ['Infosys', 'Pattern by round, free sample and full mocks.', ROUTES.company('infosys'), 'Start Infosys prep', ['Reasoning', 'Maths', 'Verbal', 'Pseudocode']],
+  ['Wipro', 'Elite NTH pattern, eligibility and mocks.', ROUTES.company('wipro'), 'Start Wipro prep', ['Aptitude', 'Essay writing', 'Coding']],
+  ['HCL', 'Test pattern and practice for HCL fresher hiring.', ROUTES.company('hcl'), 'Start HCL prep', ['Quantitative', 'Logical', 'Verbal']],
+  ['LTIMindtree', 'Aptitude test practice and mocks.', ROUTES.company('ltimindtree'), 'Start LTIMindtree prep', ['Aptitude', 'Logical', 'Verbal', 'Coding']],
+  ['Oracle', 'Aptitude and technical practice for freshers.', ROUTES.company('oracle'), 'Start Oracle prep', ['Aptitude', 'Technical MCQ', 'Coding']],
+  ['Microsoft', 'Online assessment practice for freshers.', ROUTES.company('microsoft'), 'Start Microsoft prep', ['Online assessment', 'Coding', 'Problem solving']],
+  ['More companies', 'We’re adding new companies every season. Tell us which one you need.', ROUTES.contact, 'Request a company'],
 ];
 export const metadata = {
   title: { absolute: 'Company-Specific Mock Tests for Placements | CTC' },
   description: 'Prepare for Infosys, Wipro, Capgemini, HCL, LTIMindtree and more. Hiring patterns, free samples and full proctored mocks.',
-  alternates: { canonical: '/prep/' },
+  alternates: { canonical: ROUTES.prep },
 };
 
 export default function PrepHub() {
@@ -32,10 +33,10 @@ export default function PrepHub() {
         ['Which company should I start with?', 'Start with the first recruiter visiting your campus, or with Capgemini or Infosys, whose patterns cover most of what other mass recruiters test.'],
         ['Is company prep free?', 'Each company page has a free 10-question sample. Full mocks and section practice are included in the free plan up to its limits and fully in Pro plans.'],
       ] }}
-      band={{ h: 'Your next placement test is closer than you think', p: 'Pick your company, try 10 free questions and see where you stand.', cta: ['Take a free sample test', '/mock-tests/'], link: ['Start practising free', APP_URL] }}>
+      band={{ h: 'Your next placement test is closer than you think', p: 'Pick your company, try 10 free questions and see where you stand.', cta: ['Take a free sample test', ROUTES.mockTests], link: ['Start practising free', SIGNUP_URL] }}>
       <PageBanner art="/images/art/prep.webp" pos="50% 50%" eyebrow="Company prep" h1="Company-wise placement preparation"
         sub="Each company tests a little differently. Pick yours to see the pattern, try 10 free questions and practise full mocks in test conditions."
-        cta={['Take a free sample test', '/mock-tests/']} link={['Choose your company', '#companies']} crumb={<Crumb items={[['Home', '/'], ['Company prep']]} />} />
+        cta={['Take a free sample test', ROUTES.mockTests]} link={['Choose your company', '#companies']} crumb={<Crumb items={[['Home', ROUTES.home], ['Company prep']]} />} />
 
       <Sec id="companies">
         <Head h="Choose your company" />

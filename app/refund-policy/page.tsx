@@ -1,7 +1,8 @@
 import { LegalPage } from '@/components/Legal';
 import { SUPPORT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
-export const metadata = { title: 'Refund and cancellation policy', description: 'When you can get a refund on a Crack The Campus plan, and how to cancel.', alternates: { canonical: '/refund-policy/' } };
+export const metadata = { title: 'Refund and cancellation policy', description: 'When you can get a refund on a Crack The Campus plan, and how to cancel.', alternates: { canonical: ROUTES.refund } };
 
 export default function Refund() {
   return (

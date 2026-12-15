@@ -4,14 +4,15 @@ import { Faq, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { ARROW, Btn, Card, Chips, Crumb, Head, PracticeWin, Icon, JsonLd, PH, Sec, Shot } from '@/components/ui';
 import { btn, card, heroGrid, split, tw } from '@/components/tw';
-import { APP_URL, SITE_URL } from '@/content/site';
+import { SIGNUP_URL, SITE_URL } from '@/content/site';
 import { COURSE } from '@/content/dummy';
 import { COURSE_LIST } from '@/content/courses';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'Python for Placements: Free Course | CTC' },
   description: `Learn Python from the basics to placement coding problems, with practice after every module. First ${COURSE.freeModules} modules free.`,
-  alternates: { canonical: '/courses/python/' },
+  alternates: { canonical: ROUTES.course('python') },
 };
 
 const free = <span className={`${tw.badge} ${tw.bOk} ml-auto flex-none`}>Free</span>;
@@ -31,12 +32,12 @@ export default function Course() {
         <section className={`${tw.hero} ${tw.heroCompact}`}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${heroGrid('75')} ${tw.enter}`}>
             <div data-hide-sticky>
-              <Crumb items={[['Home', '/'], ['Courses', '/courses/'], ['Python']]} />
+              <Crumb items={[['Home', ROUTES.home], ['Courses', ROUTES.courses], ['Python']]} />
               <span className={tw.eyebrow}>CTC Skill Track</span>
               <h1 className={`${tw.h1} ${tw.heroH1}`}>Python for placements</h1>
               <p className={`${tw.lead} ${tw.heroLead}`}>Python is easy to read and quick to write, which makes it a good choice for timed coding rounds. Go from basics to placement problems with practice after every module.</p>
               <Chips items={['Beginner', COURSE.duration, `${COURSE.modules} modules`, 'Certificate included']} />
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Start this course free</Btn><a className={btn('g')} data-btn="g" href="#lesson1">Preview lesson 1</a></div>
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Start this course free</Btn><a className={btn('g')} data-btn="g" href="#lesson1">Preview lesson 1</a></div>
             </div>
             <div className={card({ lg: true })} style={{ padding: 0, overflow: 'hidden' }}>
               <Shot className="!border-0 !rounded-none" alt="Python lesson showing a for loop example"><PracticeWin shot="coding" label="Python course, lesson 4: for loops" tags={['Python', 'Loops']} q="for i in range(1, 6, 2): print(i). What prints?" opts={['1 3 5', '1 2 3 4 5', '2 4 6']} sel={0} /></Shot>
@@ -83,12 +84,12 @@ export default function Course() {
         <Sec className={tw.light} id="lesson1">
           <div className={split('75')} data-reveal="split">
             <figure className={PH} style={{ aspectRatio: '16/9' }} role="img" aria-label={`Python for placements, lesson 1: ${COURSE.lesson1}`}>
-              <a className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[72px] h-[72px] rounded-full bg-l400 text-l950 flex items-center justify-center cursor-pointer shadow-[0_8px_30px_rgba(162,148,249,.6)] transition-transform duration-fast hover:scale-[1.06] [&_svg]:w-7 [&_svg]:h-7 [&_svg]:ml-[3px]" href={APP_URL} aria-label="Watch lesson 1 free in the app"><Icon name="play" /></a>
+              <a className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[72px] h-[72px] rounded-full bg-l400 text-l950 flex items-center justify-center cursor-pointer shadow-[0_8px_30px_rgba(162,148,249,.6)] transition-transform duration-fast hover:scale-[1.06] [&_svg]:w-7 [&_svg]:h-7 [&_svg]:ml-[3px]" href={SIGNUP_URL} aria-label="Watch lesson 1 free in the app"><Icon name="play" /></a>
             </figure>
             <div>
               <h2 className={tw.h2}>Watch lesson 1 free</h2>
               <p className={tw.lead} style={{ margin: '16px 0 28px' }}>{COURSE.lesson1}, {COURSE.lesson1Len}. See how examples and practice fit together.</p>
-              <a className={`${btn('s')}`} data-btn="s" href={APP_URL}><Icon name="play" />Watch lesson 1 free</a>
+              <a className={`${btn('s')}`} data-btn="s" href={SIGNUP_URL}><Icon name="play" />Watch lesson 1 free</a>
             </div>
           </div>
         </Sec>
@@ -96,9 +97,9 @@ export default function Course() {
         <Sec>
           <Head h="Practise what you learn" />
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
-            <Card icon="code" title="Python practice set" href={APP_URL} link="Open practice">60 problems, auto-graded</Card>
-            <Card icon="monitor" title="Coding mock test" href={APP_URL} link="See mock test">Proctored, 60 minutes, in the desktop app</Card>
-            <Card icon="building" title="Company prep" href="/prep/" link="Browse companies">Infosys, Wipro and Capgemini</Card>
+            <Card icon="code" title="Python practice set" href={SIGNUP_URL} link="Open practice">60 problems, auto-graded</Card>
+            <Card icon="monitor" title="Coding mock test" href={SIGNUP_URL} link="See mock test">Proctored, 60 minutes, in the desktop app</Card>
+            <Card icon="building" title="Company prep" href={ROUTES.prep} link="Browse companies">Infosys, Wipro and Capgemini</Card>
           </div>
         </Sec>
 
@@ -115,13 +116,13 @@ export default function Course() {
           <Head h="Related courses" />
           <div className={`${tw.cols} ${tw.c5} ${tw.hscroll}`} data-reveal="kids">
             {COURSE_LIST.filter((c) => c.slug !== 'python').map((c) => (
-              <article className={card({ i: true })} key={c.slug}><span className={`${tw.badge} ${tw.bN}`} style={{ alignSelf: 'flex-start', marginBottom: 12 }}>Beginner</span><h3 className={tw.h4}>{c.name}</h3><p style={{ marginTop: 6 }}>{c.line}</p><a className={CARD_LINK} href={`/courses/${c.slug}/`}>See {c.name}<Icon name="arrow" /></a></article>
+              <article className={card({ i: true })} key={c.slug}><span className={`${tw.badge} ${tw.bN}`} style={{ alignSelf: 'flex-start', marginBottom: 12 }}>Beginner</span><h3 className={tw.h4}>{c.name}</h3><p style={{ marginTop: 6 }}>{c.line}</p><a className={CARD_LINK} href={ROUTES.course(c.slug)}>See {c.name}<Icon name="arrow" /></a></article>
             ))}
           </div>
         </Sec>
       </Main>
       <Footer />
-      <StickyCta title="Python for placements" sub="First modules free" cta="Start free" href={APP_URL} />
+      <StickyCta title="Python for placements" sub="First modules free" cta="Start free" href={SIGNUP_URL} />
     </>
   );
 }

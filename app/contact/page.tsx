@@ -5,12 +5,13 @@ import { LeadForm, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { ARROW, ArrowLink, Frame, Head, Icon, Sec } from '@/components/ui';
 import { btn, card, FORM_CARD_ON_ALT, FSUB, split, tw } from '@/components/tw';
-import { ADDRESS_SHORT, DOWNLOAD_URL, EMAIL, MAPS_URL, SUPPORT } from '@/content/site';
+import { ADDRESS_SHORT, EMAIL, MAPS_URL, SUPPORT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'Contact Crack The Campus | Students & Colleges' },
   description: 'Reach the Crack The Campus team for student support, college demos or partnerships. Email and our Bengaluru office.',
-  alternates: { canonical: '/contact/' },
+  alternates: { canonical: ROUTES.contact },
 };
 
 const FIELDS: FieldDef[] = [
@@ -42,7 +43,7 @@ export default function Contact() {
         <Sec className={tw.light} style={{ padding: '56px 0' }}>
           <h2 className={tw.sr}>Who to contact</h2>
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
-            {[['Students', 'Account, payments, tests and the desktop app.', SUPPORT, `mailto:${SUPPORT}`, 'user'], ['Colleges', 'Demos, licences and rollout.', 'Book a demo', '/colleges/demo/', 'building'], ['Partnerships and press', 'Partnerships, institutions and press.', EMAIL, `mailto:${EMAIL}`, 'mail']].map(([h, p, l, href]) => (
+            {[['Students', 'Account, payments, tests and the desktop app.', SUPPORT, `mailto:${SUPPORT}`, 'user'], ['Colleges', 'Demos, licences and rollout.', 'Book a demo', ROUTES.demo, 'building'], ['Partnerships and press', 'Partnerships, institutions and press.', EMAIL, `mailto:${EMAIL}`, 'mail']].map(([h, p, l, href]) => (
               <article className={card({ i: true })} key={h}><h3 className={tw.h3s}>{h}</h3><p>{p}</p>
                 {href.startsWith('/') ? <Link className={CARD_LINK} href={href}>{l}<Icon name="arrow" /></Link> : <a className={CARD_LINK} href={href}>{l}<Icon name="arrow" /></a>}</article>
             ))}
@@ -51,7 +52,7 @@ export default function Contact() {
 
         <Sec className={tw.light}>
           <div className={`${split('75')}`} data-reveal="split" style={{ alignItems: 'start' }}>
-            <LeadForm next="/contact/thank-you/" subject="Contact message" className={FORM_CARD_ON_ALT} fields={FIELDS} submit="Send message" btnClass={btn('p')}
+            <LeadForm next={ROUTES.contactThanks} subject="Contact message" className={FORM_CARD_ON_ALT} fields={FIELDS} submit="Send message" btnClass={btn('p')}
               note="We use your details only to reply." privacy
               success={{ title: 'Message sent', body: `We’ll reply to {email}.` }}>
               <h2 className={tw.h2} style={{ fontSize: 'var(--fs-h3)', lineHeight: 'var(--lh-h3)' }}>Send us a message</h2>
@@ -75,7 +76,7 @@ export default function Contact() {
         <Sec className={tw.light} id="help">
           <Head h="Find an answer now" />
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
-            {[['Student FAQ', 'info', 'Free plan, CTC Score, desktop app and proctoring', 'Read the student FAQ', '/faq/'], ['Billing FAQ', 'card', 'Plans, payments and refunds', 'Read the billing FAQ', '/faq/#billing'], ['Install help', 'dl', 'Download the desktop app for Windows, macOS or Linux', 'Go to downloads', DOWNLOAD_URL]].map(([h, , p, l, href]) => (
+            {[['Student FAQ', 'info', 'Free plan, CTC Score, desktop app and proctoring', 'Read the student FAQ', ROUTES.faq], ['Billing FAQ', 'card', 'Plans, payments and refunds', 'Read the billing FAQ', `${ROUTES.faq}#billing`], ['Install help', 'dl', 'Download the desktop app for Windows, macOS or Linux', 'Go to downloads']].map(([h, , p, l, href]) => (
               <article className={card({ i: true })} key={h}><h3 className={tw.h3s}>{h}</h3><p>{p}</p><a className={CARD_LINK} href={href}>{l}<Icon name="arrow" /></a></article>
             ))}
           </div>

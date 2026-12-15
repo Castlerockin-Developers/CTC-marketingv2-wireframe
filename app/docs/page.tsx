@@ -1,12 +1,13 @@
 import { Cards, Hero, Page } from '@/components/blocks';
 import { SUPPORT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.16 Help docs hub. The doc lists a URL per topic but no article text yet,
 // so topics are shown without links until those articles are written.
 export const metadata = {
   title: { absolute: 'Crack The Campus Help Docs: Tests, App & Account' },
   description: 'Step-by-step help for your account, the desktop app, proctored exams, results, learning and your profile.',
-  alternates: { canonical: '/docs/' },
+  alternates: { canonical: ROUTES.docs },
 };
 
 export default function Docs() {
@@ -18,8 +19,8 @@ export default function Docs() {
         ['Where do I see my results?', 'In Results and analytics on your dashboard.'],
         ['The installer shows a security warning. What should I do?', `Download only from crackthecampus.com/download. If you’re unsure about a warning, email ${SUPPORT} with a screenshot.`],
       ] }}
-      band={{ h: 'Still need help?', p: `Email ${SUPPORT} with your registered email and a screenshot.`, cta: ['Contact support', '/contact/'], link: ['FAQ', '/faq/'] }}>
-      <Hero crumb={[['Home', '/'], ['Help docs']]} h1="Help docs" sub="Step-by-step guides for students and colleges. Pick a topic, or write to support if you’re stuck." cta={['Contact support', '/contact/']} link={['Download the app', '/download/']} />
+      band={{ h: 'Still need help?', p: `Email ${SUPPORT} with your registered email and a screenshot.`, cta: ['Contact support', ROUTES.contact], link: ['FAQ', ROUTES.faq] }}>
+      <Hero crumb={[['Home', ROUTES.home], ['Help docs']]} h1="Help docs" sub="Step-by-step guides for students and colleges. Pick a topic, or write to support if you’re stuck." cta={['Contact support', ROUTES.contact]} link={['Download the app', ROUTES.download]} />
 
       <Cards h="Help topics" cols={4} items={[
         { t: 'Getting started', icon: 'spark', b: 'Create your account and find your way around.' },

@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { Hero, Page, Prose, Split, Steps } from '@/components/blocks';
 import { Btn, Head, Icon, PracticeWin, Sec, DashWin } from '@/components/ui';
 import { card, tw } from '@/components/tw';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.11 Aptitude practice. Topic quizzes live in the web app, so topic links go there.
 export const metadata = {
   title: { absolute: 'Aptitude Test for Placement: Practice & Mock Tests | CTC' },
   description: 'Topic-wise quant, reasoning and verbal practice for campus placements, plus timed aptitude mock tests.',
-  alternates: { canonical: '/aptitude/' },
+  alternates: { canonical: ROUTES.aptitude },
 };
 
 const TOPICS: [string, string[]][] = [
@@ -28,11 +29,11 @@ export default function Aptitude() {
         ['Is aptitude practice free?', 'Notes and topic quizzes are free. Full mocks use your plan’s assessments.'],
         ['Do non-CS students need aptitude?', 'Yes. Aptitude rounds are the same across branches.'],
       ] }}
-      band={{ h: 'Find your weak topics in one sitting', p: 'Take a full aptitude mock, then fix one topic a day.', cta: ['Take a free aptitude mock', APP_URL], link: ['Aptitude & Reasoning course', '/courses/aptitude-reasoning/'] }}
-      sticky={['Aptitude practice', 'Topic quizzes free', 'Start', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['Aptitude']]} h1="Aptitude practice for placements"
+      band={{ h: 'Find your weak topics in one sitting', p: 'Take a full aptitude mock, then fix one topic a day.', cta: ['Take a free aptitude mock', SIGNUP_URL], link: ['Aptitude & Reasoning course', ROUTES.course('aptitude-reasoning')] }}
+      sticky={['Aptitude practice', 'Topic quizzes free', 'Start', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['Aptitude']]} h1="Aptitude practice for placements"
         sub="Almost every campus drive starts with an aptitude round. Practise the topics companies test most, learn the shortcuts, then prove your speed in timed mocks."
-        cta={['Take a free aptitude mock', APP_URL]} link={['Browse topics', '#topics']}
+        cta={['Take a free aptitude mock', SIGNUP_URL]} link={['Browse topics', '#topics']}
         visual={<PracticeWin label="Web app, aptitude" tags={['Quant', 'Time and work']} q="A can finish a job in 12 days and B in 18 days. Together, how many days?" opts={['7.2 days', '7.5 days', '8 days']} sel={0} />} />
 
       <Prose h="What placement aptitude tests check">
@@ -50,9 +51,9 @@ export default function Aptitude() {
                 <span className="text-[13px] font-medium text-muted">{ts.length} topics</span>
               </div>
               <ul className="mb-8 list-none">
-                {ts.map((t) => <li key={t}><a href={APP_URL} className="group flex items-center justify-between border-b border-line py-2.5 text-[15px] !text-body !no-underline hover:!text-act">{t}<span className="text-line-2 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-act"><Icon name="arrow" /></span></a></li>)}
+                {ts.map((t) => <li key={t}><a href={SIGNUP_URL} className="group flex items-center justify-between border-b border-line py-2.5 text-[15px] !text-body !no-underline hover:!text-act">{t}<span className="text-line-2 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-act"><Icon name="arrow" /></span></a></li>)}
               </ul>
-              <Btn kind="s" href={APP_URL} className="mt-auto self-start">Practise {g.toLowerCase()}</Btn>
+              <Btn kind="s" href={SIGNUP_URL} className="mt-auto self-start">Practise {g.toLowerCase()}</Btn>
             </article>
           ))}
         </div>
@@ -63,7 +64,7 @@ export default function Aptitude() {
         'Timed 10-question quizzes with explanations',
         'Full aptitude mocks in company patterns',
         'Topic-wise accuracy and speed tracking',
-        <>The <Link href="/courses/aptitude-reasoning/">Aptitude & Logical Reasoning course</Link> for structured learning</>,
+        <>The <Link href={ROUTES.course('aptitude-reasoning')}>Aptitude & Logical Reasoning course</Link> for structured learning</>,
       ]} visual={<DashWin shot="dashboard" title="Your aptitude, by topic" label="Topic tracker" unit="accuracy" rows={[['Percentages', 84], ['Time and work', 62], ['Series', 78], ['Seating arrangements', 51], ['Reading comprehension', 70]]} />} />
 
       <Steps alt h="How to prepare for an aptitude test for placement" items={[

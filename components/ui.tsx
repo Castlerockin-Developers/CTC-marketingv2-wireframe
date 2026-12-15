@@ -13,6 +13,7 @@ import type { Quote as Q } from '@/content/dummy';
 import { ScaleToFit } from './ScaleToFit';
 import { SITE_URL } from '@/content/site';
 import { btn, card, tw, type BtnKind } from './tw';
+import { ROUTES } from '@/content/routes';
 
 const ICONS: Record<string, PhosphorIcon> = {
   arrow: ArrowRightIcon, book: BookOpenIcon, building: BuildingsIcon, cal: CalendarBlankIcon, camera: CameraIcon, chart: ChartLineUpIcon, check: CheckIcon,
@@ -107,7 +108,7 @@ export function Crumb({ items }: { items: [string, string?][] }) {
   return (
     <nav className="text-[14px] text-tx3 mb-6 m:mb-4" aria-label="Breadcrumb">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([t, href], k) => ({ '@type': 'ListItem', position: k + 1, name: t, ...(href ? { item: `${SITE_URL}${href}` } : {}) })) }} />
-      <ol className="list-none flex gap-2 flex-wrap items-center [&>li+li]:before:content-['/'] [&>li+li]:before:mr-2 [&>li+li]:before:text-l300">{items.map(([t, href], k) => (k < items.length - 1 ? <li key={t}><Link className="!text-tx2 !no-underline hover:!underline" href={href || '/'}>{t}</Link></li> : <li key={t} aria-current="page">{t}</li>))}</ol>
+      <ol className="list-none flex gap-2 flex-wrap items-center [&>li+li]:before:content-['/'] [&>li+li]:before:mr-2 [&>li+li]:before:text-l300">{items.map(([t, href], k) => (k < items.length - 1 ? <li key={t}><Link className="!text-tx2 !no-underline hover:!underline" href={href || ROUTES.home}>{t}</Link></li> : <li key={t} aria-current="page">{t}</li>))}</ol>
     </nav>
   );
 }

@@ -7,8 +7,10 @@ import { StickyCta } from './interactive';
 import { Main } from './sections';
 import { Band, Btn, Crumb, Frame, Head, Icon, JsonLd, Sec } from './ui';
 import { tw } from './tw';
-import { GUIDES, SITE_URL, type Faq } from '@/content/site';
+import { SITE_URL, type Faq, type Guide } from '@/content/site';
 import { AUTHOR } from '@/content/dummy';
+import { fmtDate } from '@/lib/cms';
+import { ROUTES } from '@/content/routes';
 
 // Guide article template (same layout as the first guide): header, cover, sticky table of contents,
 // prose body, FAQ, author box, related guides and a closing band.
@@ -16,6 +18,7 @@ export type ArticleProps = {
   slug: string; title: string; desc: string; cat: string; read: string;
   cover?: { src: string; alt: string }; toc: [string, string][]; faq: Faq[];
   cta: { h: string; p: string; btn: [string, string] }; children: ReactNode;
+  /** Last updated, YYYY-MM-DD. */ updated?: string;
 };
 
 /** Mid-article call to action box. */
@@ -25,24 +28,24 @@ export const CtaBox = ({ h, p, btn }: ArticleProps['cta']) => (
   </aside>
 );
 
-export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, children }: ArticleProps) {
+export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, children, updated = '2026-11-26', related }: ArticleProps & { related: Guide[] }) {
   const url = `${SITE_URL}/guides/${slug}/`;
   return (
     <>
       <Header progress />
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, mainEntityOfPage: url, dateModified: '2026-11-26',
+        { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, mainEntityOfPage: url, dateModified: updated,
           author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role }, publisher: { '@type': 'Organization', name: 'Crack The Campus', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ]} />
       <Main>
         <section className="bg-alt pb-12 pt-10">
           <div className={tw.wrap}><div className={tw.articleHd}>
-            <Crumb items={[['Home', '/'], ['Guides', '/guides/'], [cat]]} />
+            <Crumb items={[['Home', ROUTES.home], ['Guides', ROUTES.guides], [cat]]} />
             <span className={`${tw.badge} ${tw.bV}`}>{cat}</span>
             <h1 className={`${tw.h1} mt-4`}>{title}</h1>
             <p className={`${tw.lead} mt-4 max-w-[680px]`}>{desc}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-tx3"><span><b className="font-medium text-ink">{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {AUTHOR.updated}</span><span>{read}</span></div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-tx3"><span><b className="font-medium text-ink">{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {fmtDate(updated)}</span><span>{read}</span></div>
             {cover && <Frame className="mt-10" src={cover.src} eager alt={cover.alt} ratio="16/9" />}
           </div></div>
         </section>
@@ -65,23 +68,23 @@ export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, ch
                   </details>
                 ))}
               </div>
-              <p className="mt-6"><Link href="/contact/">Ask us anything</Link></p>
+              <p className="mt-6"><Link href={ROUTES.contact}>Ask us anything</Link></p>
             </section>
             <section className="block rounded-[20px] border border-line bg-s1 p-8 m:px-5 m:py-6" aria-labelledby="about-author">
               <h2 className={`${tw.h3} mb-5 border-b border-line pb-5`} id="about-author">About the author</h2>
               <p className="text-[15px] text-muted">{AUTHOR.role}</p>
               <p className="font-head text-[24px] font-bold text-ink">{AUTHOR.name}</p>
               <p className="max-w-[60ch] text-[17px] leading-[1.6] text-body">{AUTHOR.bio}</p>
-              <p className={`${tw.cap} mt-3`}>Reviewed by {AUTHOR.reviewer}. Updated {AUTHOR.updated}.</p>
+              <p className={`${tw.cap} mt-3`}>Reviewed by {AUTHOR.reviewer}. Updated {fmtDate(updated)}.</p>
             </section>
           </article>
         </div></div></section>
 
         <Sec className={tw.light}>
           <Head h="Related guides" />
-          <div className={`${tw.cols} ${tw.c3} ${tw.hscroll}`} data-reveal="kids">{GUIDES.filter((g) => g.slug !== slug).slice(0, 3).map((g) => <PostCard key={g.slug} g={g} />)}</div>
+          <div className={`${tw.cols} ${tw.c3} ${tw.hscroll}`} data-reveal="kids">{related.filter((g) => g.slug !== slug).slice(0, 3).map((g) => <PostCard key={g.slug} g={g} />)}</div>
         </Sec>
-        <Band h={cta.h} p={cta.p} cta={<Btn href={cta.btn[1]}>{cta.btn[0]}</Btn>} cta2={<Link href="/guides/">More placement guides</Link>} />
+        <Band h={cta.h} p={cta.p} cta={<Btn href={cta.btn[1]}>{cta.btn[0]}</Btn>} cta2={<Link href={ROUTES.guides}>More placement guides</Link>} />
       </Main>
       <Footer />
       <StickyCta title={cta.h} sub="Free to start" cta={cta.btn[0]} href={cta.btn[1]} />

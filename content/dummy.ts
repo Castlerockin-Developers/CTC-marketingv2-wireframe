@@ -52,23 +52,29 @@ export const RELEASES: Release[] = [
     fixes: ['Fixed the full-screen lock not covering the macOS menu bar on some displays.'] },
 ];
 
-// shortcut: contest dates, format and last results are placeholders (Revamp doc assumption 7); replace with the real Code Nova 3 details before launch.
-export const CONTEST: { date: string; iso: string; time: string; duration: string; deadline: string; results: string; format: string; eligibility: string; languages: string; eliteRanks: string; growthRanks: string; lastName: string; lastResults: string[][] } = {
-  date: '14 Dec 2026',
-  iso: '2026-12-14T19:00:00+05:30',
-  time: '7:00 pm',
-  duration: '90 minutes',
-  deadline: '12 Dec 2026',
-  results: '17 Dec 2026',
-  format: '3 coding problems, easy to hard',
-  eligibility: 'Any student enrolled in a UG or PG programme in India',
-  languages: 'Python, Java, C, C++, JavaScript',
-  eliteRanks: 'Ranks 1–10',
-  growthRanks: 'Ranks 11–50',
-  lastName: 'Code Nova 2',
-  lastResults: [
-    ['1', 'PRI****YA', '[College]', '8'],
-    ['2', 'ARJ****AN', '[College]', '7.8'],
-    ['3', 'NEH****RI', '[College]', '7.2'],
-  ],
+// shortcut: contest dates, format and results are placeholders (Revamp doc assumption 7); replace with the real details in Sanity before launch.
+// Used only when Sanity is not configured or has no contests (see lib/cms.tsx).
+export type Contest = {
+  slug: string; name: string; startsAt: string; minutes: number; deadline: string; resultsOn: string;
+  format: string; eligibility: string; languages: string; eliteRanks: string; growthRanks: string;
+  banner?: string; bannerAlt: string; results: string[][]; faq: [string, string][];
 };
+const NOVA = { minutes: 90, format: '3 coding problems, easy to hard', eligibility: 'Any student enrolled in a UG or PG programme in India', languages: 'Python, Java, C, C++, JavaScript', eliteRanks: 'Ranks 1–10', growthRanks: 'Ranks 11–50' };
+export const CONTESTS: Contest[] = [
+  { ...NOVA, slug: 'code-nova-3', name: 'Code Nova 3', startsAt: '2026-12-14T19:00:00+05:30', deadline: '2026-12-12', resultsOn: '2026-12-17',
+    banner: '/images/contest/code-nova-3.jpg', bannerAlt: 'Code Nova 3: a developer typing on a keyboard in front of two monitors showing code and a contest dashboard', results: [],
+    faq: [
+      ['Is Code Nova 3 free?', 'Yes, registration is free.'],
+      ['What if my internet drops during the contest?', 'The app saves your progress. You can rejoin within 10 minutes and continue where you left off.'],
+      ['Can I practise before the contest?', 'Yes. Try the coding practice sets and past contest problems.'],
+      ['When will results be announced?', 'On 17 Dec 2026, on this page and by email.'],
+      ['How will I receive my prize?', 'We email winners for a shipping address and college ID; prizes ship within 30 days.'],
+    ] },
+  { ...NOVA, slug: 'code-nova-2', name: 'Code Nova 2', startsAt: '2026-11-09T19:00:00+05:30', deadline: '2026-11-07', resultsOn: '2026-11-12',
+    bannerAlt: 'Code Nova 2 contest banner', faq: [],
+    results: [
+      ['1', 'PRI****YA', '[College]', '8'],
+      ['2', 'ARJ****AN', '[College]', '7.8'],
+      ['3', 'NEH****RI', '[College]', '7.2'],
+    ] },
+];

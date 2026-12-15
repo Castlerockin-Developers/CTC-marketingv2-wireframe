@@ -10,15 +10,17 @@ import { BrandLogo } from '@/components/Logo';
 import { CompanySwap, FeatureTabs, JourneyBar } from '@/components/home';
 import { tw } from '@/components/tw';
 import { Art, GLOW, H2, Pill, TextLink } from '@/components/brand';
-import { APP_URL, COMPANIES, DOWNLOAD_URL, FAQ_HOME, NOT_AFFILIATED } from '@/content/site';
+import { SIGNUP_URL, COMPANIES, NOT_AFFILIATED } from '@/content/site';
+import { getFaqs } from '@/lib/cms';
 import { INFOSYS, STATS } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 // Copy follows "CTC Homepage Copy — SEO Version (Same Layout)", H1 replaced by owner (prep + jobs, no company names); one filled button per screen, the rest are text links.
 export const metadata = {
   title: { absolute: 'Campus Placement Preparation Platform | Crack The Campus' },
   description: 'Campus placement preparation online: company-specific mock tests, aptitude and coding practice, proctored mocks, AI interviews and a CTC readiness score.',
   openGraph: { title: 'Campus placement preparation, built like the real test', siteName: 'Crack The Campus', type: 'website', locale: 'en_IN' },
-  alternates: { canonical: '/' },
+  alternates: { canonical: ROUTES.home },
 };
 
 // banner height follows screen height so small laptops keep room for the content below; focal point sits high so heads stay in frame when it is short
@@ -57,7 +59,8 @@ const SOON = 'inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1.5 
 const BENTO_H = 'font-head text-[22px] font-bold tracking-[-.01em] text-ink';
 const VERDICT = { yes: ['check', 'bg-black/[.06] text-muted'], part: ['minus', 'bg-black/[.06] text-muted'], no: ['x', 'bg-err-bg text-err'] } as const;
 
-export default function Home() {
+export default async function Home() {
+  const faqs = await getFaqs();
   return (
     <>
       <Header />
@@ -71,7 +74,7 @@ export default function Home() {
               <h1 data-blur className="mt-5 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]"><span className="block">Prepare for placements.</span> <span className="block">Get hired with confidence.</span></h1>
               <p className="mx-auto mt-6 max-w-[780px] text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise practice, proctored mock tests and AI interviews, plus a CTC Score that tells you when you’re ready and placement support that helps you get placed.</p>
               <div className="mt-9 flex items-center justify-center gap-6 m:flex-col m:gap-3">
-                <Pill href={APP_URL} kind="white">Start practising free</Pill>
+                <Pill href={SIGNUP_URL} kind="white">Start practising free</Pill>
                 <TextLink href="#how-it-works" dark className="rounded-full bg-[rgba(10,24,70,.32)] px-4 backdrop-blur-md">See how it works</TextLink>
               </div>
               <p className="mt-5 text-[14px] text-white/85 [text-shadow:0_1px_12px_rgba(0,20,80,.45)]">Free forever plan · No credit card · Works in your browser</p>
@@ -97,7 +100,7 @@ export default function Home() {
             <h2 data-blur className={`mx-auto max-w-[720px] text-center ${H2}`}>Mock tests for every company</h2>
             <p className="mx-auto mt-4 max-w-[600px] text-center text-body">Each recruiter has its own rounds, timings and question styles. Pick a company, practise its exact pattern and finish every path with a timed placement mock test.</p>
             <div className="mx-auto mt-10 max-w-[920px]"><CompanySwap items={COMPANIES} /></div>
-            <p className="mt-8 text-center text-[15px] text-muted">Don’t see your company? <Link href="/contact/">Request it</Link></p>
+            <p className="mt-8 text-center text-[15px] text-muted">Don’t see your company? <Link href={ROUTES.contact}>Request it</Link></p>
           </div>
         </section>
 
@@ -135,7 +138,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2"><Pill href={APP_URL}>Start practising free</Pill><span className="text-[14px] text-muted">Free forever plan · No credit card</span></div>
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2"><Pill href={SIGNUP_URL}>Start practising free</Pill><span className="text-[14px] text-muted">Free forever plan · No credit card</span></div>
                 </div>
               </div>
             </div>
@@ -165,7 +168,7 @@ export default function Home() {
             </div>
             <section id="practise" className="scroll-mt-36 pt-14">
               <ChapterHead n="01" art="/images/art/practise.webp" title="Practise like it’s the real test" />
-              <Feature p="Take courses, drill aptitude and coding topics, and work through company prep at your own pace, on any device with a browser. Company-specific mock tests follow what recruiters actually use, including Capgemini’s game-based aptitude rounds, which you can play rather than just read about." link={['See company prep', '/prep/']}>
+              <Feature p="Take courses, drill aptitude and coding topics, and work through company prep at your own pace, on any device with a browser. Company-specific mock tests follow what recruiters actually use, including Capgemini’s game-based aptitude rounds, which you can play rather than just read about." link={['See company prep', ROUTES.prep]}>
                 <FeatureTabs tabs={[
                   { title: 'Company patterns', body: 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free sample and full mock tests.', visual: <PrepDeskWin /> },
                   { title: 'Aptitude, topic by topic', body: 'Aptitude test practice for placements: quant, logical reasoning and verbal ability, with timed quizzes.', visual: <PracticeWin label="Web app, aptitude" tags={['Reasoning']} q="If APPLE is written as ELPPA, how is MANGO written?" opts={['OGNAM', 'ONGAM', 'OGMAN']} sel={0} /> },
@@ -176,7 +179,7 @@ export default function Home() {
 
             <section id="prove" className="scroll-mt-36 pt-sec">
               <ChapterHead n="02" art="/images/art/proctored.webp" title="Sit the test before the test" />
-              <Feature p="Take timed, AI-proctored mock tests in the free desktop app for Windows, macOS or Linux. The timer, camera checks and locked screen make the real placement test feel familiar, not frightening. After every mock you get a report with your accuracy and time for each section, including quant, reasoning, verbal, pseudocode and coding, so you know exactly what to practise next." cta={['Get the desktop app', DOWNLOAD_URL]}>
+              <Feature p="Take timed, AI-proctored mock tests in the free desktop app for Windows, macOS or Linux. The timer, camera checks and locked screen make the real placement test feel familiar, not frightening. After every mock you get a report with your accuracy and time for each section, including quant, reasoning, verbal, pseudocode and coding, so you know exactly what to practise next." cta={['Get the desktop app', ROUTES.download]}>
                 <FeatureTabs tabs={[
                   { title: 'Proctored mock tests', body: 'Full timed placement mocks with AI monitoring in a secure window.', visual: <PracticeWin shot="question" /> },
                   { title: 'Results you can act on', body: 'See accuracy and timing by section after every mock.', visual: <DashWin shot="results" title="Your last mock, by section" label="Mock test report" unit="accuracy" rows={[['Quant', 72], ['Reasoning', 81], ['Verbal', 64], ['Pseudocode', 58], ['Coding', 70]]} /> },
@@ -196,7 +199,7 @@ export default function Home() {
                   </ul>
                   <p className="mt-6 max-w-[560px] text-body">A score of 7.0 or above means you’re ready for most mass-recruiter tests. Watch it rise week by week as you practise.</p>
                   <p className="mt-3 text-[15px] text-muted">It’s a readiness score, not your salary “CTC”, and only you can see it unless you share your profile.</p>
-                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><Pill href={APP_URL}>Get my CTC Score</Pill><TextLink href="/ctc-score/">How the score is calculated</TextLink></div>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><Pill href={SIGNUP_URL}>Get my CTC Score</Pill><TextLink href={ROUTES.ctcScore}>How the score is calculated</TextLink></div>
                 </div>
                 <div className={`p-4 m:p-3 ${GLOW}`} data-reveal=""><div className="drop-shadow-[0_16px_32px_rgba(29,29,31,.12)]"><ScoreCard big /></div></div>
               </div>
@@ -205,7 +208,7 @@ export default function Home() {
             <section id="get-placed" className="scroll-mt-36 pt-sec">
               <ChapterHead n="04" art="/images/art/stories.webp" title="Get placed" />
               <div className="mt-10 max-w-[760px] text-[18px] leading-[30px] text-body">Walk into your campus drive having already sat the test, under the same timer and the same pressure. Your CTC Score tells you when you’re ready for the aptitude round and the interview that follows.</div>
-              <div className="mt-6"><Pill href={APP_URL}>Start preparing free</Pill></div>
+              <div className="mt-6"><Pill href={SIGNUP_URL}>Start preparing free</Pill></div>
             </section>
           </div>
         </div>
@@ -220,7 +223,7 @@ export default function Home() {
               <div>
                 <p className="text-body">Clearing the aptitude test is only half the campus drive. The AI Interviewer runs a realistic mock interview for the role you’re applying for, asks follow-up questions based on your answers, and gives you a structured report on what to improve before the real panel.</p>
                 {/* copy doc: "[confirm free access]" before launch */}
-                <Pill href={APP_URL} className="mt-6">Try a free AI mock interview</Pill>
+                <Pill href={SIGNUP_URL} className="mt-6">Try a free AI mock interview</Pill>
               </div>
             </div>
             <div className="mt-10 grid grid-cols-[7fr_5fr] gap-6 m:grid-cols-1" data-reveal="">
@@ -246,7 +249,7 @@ export default function Home() {
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
               <p className="text-[14px] text-muted">AI feedback helps you prepare. It doesn’t replace a human interviewer or guarantee a selection.</p>
-              <TextLink href="/ai-interviewer/">See how AI mock interviews work</TextLink>
+              <TextLink href={ROUTES.aiInterviewer}>See how AI mock interviews work</TextLink>
             </div>
           </div>
         </section>
@@ -259,7 +262,7 @@ export default function Home() {
               <h2 data-blur className={`text-balance ${H2}`}>Mentoring from people on the job</h2>
               <div>
                 <p className="text-body">Practice gets you through the test. Industry experts help you understand the job behind it. Our network of subject matter experts mentors freshers, designs real projects and shares how hiring actually works in their field.</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><Pill href="/mentorship/">Find a mentor</Pill><span className="flex items-center gap-1.5 text-[14px] text-muted [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act"><Icon name="shield" />Every expert is reviewed and verified before their profile goes live.</span></div>
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><Pill href={ROUTES.mentorship}>Find a mentor</Pill><span className="flex items-center gap-1.5 text-[14px] text-muted [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act"><Icon name="shield" />Every expert is reviewed and verified before their profile goes live.</span></div>
               </div>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-6 m:grid-cols-1" data-reveal="">
@@ -286,7 +289,7 @@ export default function Home() {
             </div>
             <div className="mt-6 flex items-center justify-between gap-x-8 gap-y-5 rounded-[24px] bg-ink px-8 py-6 text-white m:flex-col m:items-start m:px-6" data-reveal="">
               <p className="text-white/75"><b className="font-head text-[19px] font-bold text-white">Are you an industry professional?</b> Turn your expertise into someone else’s career breakthrough.</p>
-              <TextLink href="/mentorship/" dark className="flex-none">Become a mentor</TextLink>
+              <TextLink href={ROUTES.mentorship} dark className="flex-none">Become a mentor</TextLink>
             </div>
           </div>
         </section>
@@ -303,14 +306,14 @@ export default function Home() {
                 <ul className={`${CHECKS} mt-7 text-white/90 [&_svg]:!text-lav`}>
                   {['AI-proctored internal exams, run on your schedule', 'Placement readiness reports by batch, department and student', 'Curriculum-linked practice from your own syllabus', 'Contest and mock test results across your whole campus'].map((t) => <li className={CHECK_LI} key={t}><Icon name="checkc" /><span>{t}</span></li>)}
                 </ul>
-                <div className="mt-10 flex flex-wrap items-center gap-6"><Pill href="/colleges/demo/">Book a 20-minute demo</Pill><TextLink href="/colleges/" dark>See the admin suite</TextLink></div>
+                <div className="mt-10 flex flex-wrap items-center gap-6"><Pill href={ROUTES.demo}>Book a 20-minute demo</Pill><TextLink href={ROUTES.colleges} dark>See the admin suite</TextLink></div>
               </div>
               <div className="relative rounded-[24px] bg-white/[.06] p-8 ring-1 ring-white/10 m:p-4" data-reveal=""><div className="drop-shadow-[0_30px_60px_rgba(0,0,0,.45)]"><DashWin /></div></div>
             </div>
           </div>
         </section>
 
-        <FaqSec h="Questions students ask" items={FAQ_HOME}  />
+        <FaqSec h="Questions students ask" items={faqs.home} />
 
         {/* 12 ---------- closing: painted dusk, one clear action ---------- */}
         <section className="px-4 py-4 m:px-2" data-hide-sticky>
@@ -319,15 +322,15 @@ export default function Home() {
               <h2 data-blur className="font-head text-h1 font-bold tracking-[-.02em] text-white">Start preparing today</h2>
               <p className="mx-auto mt-5 max-w-[560px] text-[18px] leading-7 text-white/85">Create a free account, try a company mock test, take a proctored mock and see your CTC Score. It takes a minute to start, and your next placement test is closer than you think.</p>
               <div className="mt-9 flex items-center justify-center gap-6 m:flex-col m:gap-3">
-                <Pill href={APP_URL} kind="white">Start practising free</Pill>
-                <TextLink href="/contact/" dark>Talk to us</TextLink>
+                <Pill href={SIGNUP_URL} kind="white">Start practising free</Pill>
+                <TextLink href={ROUTES.contact} dark>Talk to us</TextLink>
               </div>
             </div>
           </Art>
         </section>
       </Main>
       <Footer disclaim={NOT_AFFILIATED} />
-      <StickyCta title="Free forever plan" sub="No credit card" cta="Start practising free" href={APP_URL} />
+      <StickyCta title="Free forever plan" sub="No credit card" cta="Start practising free" href={SIGNUP_URL} />
     </>
   );
 }

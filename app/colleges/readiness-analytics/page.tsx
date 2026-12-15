@@ -1,12 +1,13 @@
 import { Hero, Page, Prose, Split, Steps } from '@/components/blocks';
 import { DashWin } from '@/components/ui';
 import { COLLEGE_STICKY, collegeBand, collegeCrumb, DEMO } from '@/content/colleges';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.24 Readiness analytics for colleges.
 export const metadata = {
   title: { absolute: 'Placement Readiness Assessment & Analytics | CTC' },
   description: 'Measure every student’s placement readiness by batch and department, and act before the hiring season.',
-  alternates: { canonical: '/colleges/readiness-analytics/' },
+  alternates: { canonical: ROUTES.readinessAnalytics },
 };
 
 export default function ReadinessAnalytics() {

@@ -1,7 +1,8 @@
 import { Cards, Hero, Page, Prose, Steps } from '@/components/blocks';
 import { Head, PracticeWin, Sec } from '@/components/ui';
 import { tw } from '@/components/tw';
-import { APP_URL, NOT_AFFILIATED } from '@/content/site';
+import { SIGNUP_URL, NOT_AFFILIATED } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.3. Lives under [company] (Capgemini only) so /prep/capgemini keeps its own page.
 export const dynamicParams = false;
@@ -10,7 +11,7 @@ export const generateStaticParams = () => [{ company: 'capgemini' }];
 export const metadata = {
   title: { absolute: 'Capgemini Pseudo Code Questions with Answers | CTC' },
   description: 'Practise Capgemini pseudocode questions: loops, conditionals and output tracing, with explanations and a timed quiz.',
-  alternates: { canonical: '/prep/capgemini/pseudocode/' },
+  alternates: { canonical: ROUTES.companyPseudocode('capgemini') },
 };
 
 const CODE = `SET total = 0
@@ -29,11 +30,11 @@ export default function Pseudocode() {
         ['Are pseudocode questions hard for non-CS students?', 'They take practice, but they test logic rather than syntax, so non-CS students can do well.'],
         ['Is recursion included?', 'Our question bank includes recursion questions alongside loops and conditions.'],
       ] }}
-      band={{ h: 'Trace ten questions tonight', p: 'A timed quiz with a step-by-step explanation for every answer.', cta: ['Start a timed pseudocode quiz', APP_URL], link: ['Full Capgemini prep', '/prep/capgemini/'] }}
-      sticky={['Pseudocode quiz', 'First quiz free', 'Start', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['Company prep', '/prep/'], ['Capgemini', '/prep/capgemini/'], ['Pseudocode']]} h1="Capgemini pseudocode questions"
+      band={{ h: 'Trace ten questions tonight', p: 'A timed quiz with a step-by-step explanation for every answer.', cta: ['Start a timed pseudocode quiz', SIGNUP_URL], link: ['Full Capgemini prep', ROUTES.company('capgemini')] }}
+      sticky={['Pseudocode quiz', 'First quiz free', 'Start', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], ['Capgemini', ROUTES.company('capgemini')], ['Pseudocode']]} h1="Capgemini pseudocode questions"
         sub="Pseudocode questions look like code but test logic. Learn to trace them line by line and you’ll answer faster than students who try to guess the output."
-        cta={['Start a timed pseudocode quiz', APP_URL]} link={['See a worked example', '#example']}
+        cta={['Start a timed pseudocode quiz', SIGNUP_URL]} link={['See a worked example', '#example']}
         visual={<PracticeWin label="Pseudocode quiz, question 4 of 10" tags={['Pseudocode', 'Loops']} q="x = 5; FOR i = 1 TO 3: x = x + i. What is x?" opts={['11', '8', '9']} sel={0} />} />
 
       <Prose h="What the pseudocode section tests">

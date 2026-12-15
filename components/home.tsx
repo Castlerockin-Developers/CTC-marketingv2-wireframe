@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { ROUTES } from '@/content/routes';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,7 +50,7 @@ export function CompanySwap({ items, cells = 4, every = 3200 }: { items: Co[]; c
       {Array.from({ length: cells }, (_, i) => {
         const cur = at(k, i), prev = k ? at(k - 1, i) : null;
         return (
-          <Link key={i} href={`/prep/${cur.slug}/`} className="group relative h-[112px] overflow-hidden border-b border-r border-line !no-underline transition-colors duration-300 hover:bg-alt m:h-[88px]">
+          <Link key={i} href={ROUTES.company(cur.slug)} className="group relative h-[112px] overflow-hidden border-b border-r border-line !no-underline transition-colors duration-300 hover:bg-alt m:h-[88px]">
             {prev && <span data-prev aria-hidden="true" className={CELL}><Logo c={prev} className={CELL_LOGO} /></span>}
             <span data-cur className={CELL}><Logo c={cur} alt={`${cur.name} test prep`} className={CELL_LOGO} /></span>
           </Link>

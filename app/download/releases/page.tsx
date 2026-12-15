@@ -2,11 +2,12 @@ import { Hero, Page } from '@/components/blocks';
 import { CHECK_LI, CHECKS, Icon, Sec } from '@/components/ui';
 import { tw } from '@/components/tw';
 import { RELEASES } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'CTC Desktop App Release Notes' },
   description: 'What changed in each version of the Crack The Campus desktop app, for students and colleges.',
-  alternates: { canonical: '/download/releases/' },
+  alternates: { canonical: ROUTES.releases },
 };
 
 function List({ h, items }: { h: string; items: string[] }) {
@@ -20,9 +21,9 @@ function List({ h, items }: { h: string; items: string[] }) {
 
 export default function Releases() {
   return (
-    <Page sticky={null} band={{ h: 'Get the latest version', p: `Version ${RELEASES[0].v} is available for Windows, macOS and Linux.`, cta: ['Download the app', '/download/'] }}>
-      <Hero crumb={[['Home', '/'], ['Download', '/download/'], ['Release notes']]} h1="Release notes"
-        sub="What changed in each version of the desktop app, for students and for colleges." cta={['Download the latest', '/download/']} />
+    <Page sticky={null} band={{ h: 'Get the latest version', p: `Version ${RELEASES[0].v} is available for Windows, macOS and Linux.`, cta: ['Download the app', ROUTES.download] }}>
+      <Hero crumb={[['Home', ROUTES.home], ['Download', ROUTES.download], ['Release notes']]} h1="Release notes"
+        sub="What changed in each version of the desktop app, for students and for colleges." cta={['Download the latest', ROUTES.download]} />
       {RELEASES.map((r, k) => (
         <Sec key={r.v} id={`v${r.v.replace(/\./g, '-')}`} className={k % 2 ? tw.light : ''}>
           <p className="text-[13px] font-medium text-muted">{new Date(r.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}{k === 0 && ' · Latest'}</p>

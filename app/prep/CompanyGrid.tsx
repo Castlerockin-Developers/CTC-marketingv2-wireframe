@@ -2,12 +2,13 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui';
+import { ROUTES } from '@/content/routes';
 
 type Co = [name: string, body: string, href: string, link: string, tags?: string[]];
 
 // The featured (big, dark) card starts on a random company and follows the hovered card.
 export function CompanyGrid({ cos }: { cos: Co[] }) {
-  const picks = cos.flatMap((c, i) => (c[2] === '/contact/' ? [] : [i]));
+  const picks = cos.flatMap((c, i) => (c[2] === ROUTES.contact ? [] : [i]));
   const [active, setActive] = useState(picks[0]); // server/no-JS render keeps the first card featured
   const last = useRef('');
   useEffect(() => setActive(picks[Math.floor(Math.random() * picks.length)]), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -23,7 +24,7 @@ export function CompanyGrid({ cos }: { cos: Co[] }) {
         if (picks.includes(i)) setActive(i);
       }}>
       {cos.map(([name, body, href, link, tags], k) => {
-        const lead = k === active, more = href === '/contact/';
+        const lead = k === active, more = href === ROUTES.contact;
         return (
           <li key={name} data-i={k} className={lead ? 'col-span-2 row-span-2 m:col-span-1' : more ? 'col-span-2 m:col-span-1' : ''}>
             <Link href={href} className={`group relative flex h-full flex-col rounded-[24px] p-7 !no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 hover:-translate-y-0.5 ${lead ? 'bg-ink p-10 text-white hover:shadow-[0_24px_60px_rgba(29,29,31,.25)] m:p-7' : more ? 'border-[1.5px] border-dashed border-line-2 bg-transparent hover:border-ink' : 'border border-line bg-s1 hover:border-line-2 hover:shadow-2'}`}>

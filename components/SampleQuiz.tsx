@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { Icon } from './ui';
 import { btn, tw } from './tw';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
 
 // Dummy sample questions (draft); real ones come from the Prep Deck.
 const QS: { s: string; q: string; o: string[]; a: number }[] = [
@@ -63,7 +63,7 @@ export default function SampleQuiz({ company, minutes }: { company: string; minu
           <span className={`${tw.badge} ${tw.bOk}`}>Sample complete</span>
           <h3 className={tw.h3} style={{ margin: '12px 0 4px' }}>Your score: <span className={tw.mono} style={{ color: 'var(--act-h)' }}>{score} / 10</span></h3>
           <p className={tw.sm}>{Object.keys(bySec).length ? Object.entries(bySec).map(([s, v]) => `${s}: ${v}`).join(', ') : 'Try the topic drills to find your weakest section.'}</p>
-          <div style={{ marginTop: 20 }}><a className={btn('p', { blk: true })} data-btn="p" href={APP_URL}>Create a free account to save your result</a></div>
+          <div style={{ marginTop: 20 }}><a className={btn('p', { blk: true })} data-btn="p" href={SIGNUP_URL}>Create a free account to save your result</a></div>
           <p className={tw.cap} style={{ marginTop: 10, textAlign: 'center' }}>Then go on to full {company} mocks.</p>
         </div>
       </div>

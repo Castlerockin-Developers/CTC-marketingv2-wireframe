@@ -5,12 +5,13 @@ import { CompareTable, PricingPlans } from '@/components/Pricing';
 import { FaqSec, Main } from '@/components/sections';
 import { Band, Btn, Head, Icon, JsonLd, Sec } from '@/components/ui';
 import { btn, split, tw } from '@/components/tw';
-import { APP_URL, SITE_URL } from '@/content/site';
+import { SIGNUP_URL, SITE_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'Pricing: Free & Pro Placement Prep Plans | CTC' },
   description: 'Start free with no credit card. Pro from ₹3,499 for 6 months; Pro + Placement from ₹7,499. Institutional licences for colleges.',
-  alternates: { canonical: '/pricing/' },
+  alternates: { canonical: ROUTES.pricing },
 };
 
 export default function Pricing() {
@@ -36,7 +37,7 @@ export default function Pricing() {
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted" data-reveal="">
             <span>Pay with UPI, cards or net banking. Colleges can pay by bank transfer.</span>
             <span>Change plans any time, from your next billing cycle.</span>
-            <Link href="/refund-policy/">Refund &amp; cancellation policy</Link>
+            <Link href={ROUTES.refund}>Refund &amp; cancellation policy</Link>
           </p>
         </Sec>
 
@@ -60,12 +61,12 @@ export default function Pricing() {
           ['Is there a coupon right now?', 'When an offer is running, it’s shown at the top of the site and applied automatically on this page.'],
           ['Is the price per month or one-time?', 'Each plan is paid once for the full period (6 or 12 months). The monthly figure is shown only for comparison.'],
         ]} />
-        <Band hide={false} h="Not sure yet? Start free and upgrade any time." cta={<Btn kind="s" href={APP_URL}>Start free</Btn>} cta2={<Link href="/contact/">Talk to us</Link>} />
+        <Band hide={false} h="Not sure yet? Start free and upgrade any time." cta={<Btn kind="s" href={SIGNUP_URL}>Start free</Btn>} cta2={<Link href={ROUTES.contact}>Talk to us</Link>} />
       </Main>
       <Footer />
       <div className={tw.sticky} role="region" aria-label="Selected plan">
         <div className={tw.stickyText}><b>Pro + Placement</b><span data-stprice="">₹7,499 for 6 months</span></div>
-        <a className={btn('p', { size: 'min-h-12 px-[18px]' })} data-btn="p" href={APP_URL}>Get plan</a>
+        <a className={btn('p', { size: 'min-h-12 px-[18px]' })} data-btn="p" href={SIGNUP_URL}>Get plan</a>
       </div>
     </>
   );

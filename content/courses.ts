@@ -2,6 +2,7 @@
 // lesson preview; the others share app/courses/[course]. Module lists, durations and certificates are not confirmed
 // in the doc yet, so those pages leave them out rather than invent them.
 import type { Faq } from './site';
+import { ROUTES } from '@/content/routes';
 
 export type Course = {
   slug: string; name: string; seoTitle: string; desc: string; line: string;
@@ -31,9 +32,9 @@ export const COURSES: Course[] = [
     objection: ['“Java is verbose. Will it slow me down?”', 'A little at first. Templates and practice close the gap, and the OOP knowledge pays off in interviews.'],
     sample: { label: 'Java course, classes and objects', tags: ['Java', 'OOP'], q: 'Which OOP idea lets a subclass give its own version of a parent method?', opts: ['Overriding', 'Overloading', 'Encapsulation'] },
     practice: [
-      { t: 'Java problem set', b: 'Placement-style problems, auto-graded.', href: '/coding/', link: 'Open practice' },
-      { t: 'Coding mock test', b: 'Proctored and timed, in the desktop app.', href: '/mock-tests/', link: 'See mock tests' },
-      { t: 'Oracle prep', b: 'Aptitude and technical practice for freshers.', href: '/prep/oracle/', link: 'Start Oracle prep' },
+      { t: 'Java problem set', b: 'Placement-style problems, auto-graded.', href: ROUTES.coding, link: 'Open practice' },
+      { t: 'Coding mock test', b: 'Proctored and timed, in the desktop app.', href: ROUTES.mockTests, link: 'See mock tests' },
+      { t: 'Oracle prep', b: 'Aptitude and technical practice for freshers.', href: ROUTES.company('oracle'), link: 'Start Oracle prep' },
     ],
     faq: [
       ['Is Java good for placements?', 'Yes, especially for interviews that test OOP.'],
@@ -52,9 +53,9 @@ export const COURSES: Course[] = [
     objection: ['“Isn’t C outdated?”', 'Not for interviews. It’s still a favourite for testing whether you understand what code actually does.'],
     sample: { label: 'C course, pointers', tags: ['C', 'Pointers'], q: 'int a = 5; int *p = &a; *p = 9; What is a now?', opts: ['9', '5', 'Address of a'] },
     practice: [
-      { t: 'Coding practice', b: 'Foundation problems in C.', href: '/coding/', link: 'Open practice' },
-      { t: 'Pseudocode practice', b: 'Output tracing for Capgemini and similar tests.', href: '/prep/capgemini/pseudocode/', link: 'Practise pseudocode' },
-      { t: 'Coding mock test', b: 'Proctored and timed, in the desktop app.', href: '/mock-tests/', link: 'See mock tests' },
+      { t: 'Coding practice', b: 'Foundation problems in C.', href: ROUTES.coding, link: 'Open practice' },
+      { t: 'Pseudocode practice', b: 'Output tracing for Capgemini and similar tests.', href: ROUTES.companyPseudocode('capgemini'), link: 'Practise pseudocode' },
+      { t: 'Coding mock test', b: 'Proctored and timed, in the desktop app.', href: ROUTES.mockTests, link: 'See mock tests' },
     ],
     faq: [
       ['Why learn C for placements?', 'It builds strong fundamentals and appears in technical MCQs.'],
@@ -73,8 +74,8 @@ export const COURSES: Course[] = [
     objection: ['“C++ looks complicated.”', 'You only need a focused subset for coding rounds; the course teaches exactly that subset.'],
     sample: { label: 'C++ course, STL', tags: ['C++', 'STL'], q: 'Which STL container keeps unique keys in sorted order?', opts: ['std::set', 'std::vector', 'std::unordered_map'] },
     practice: [
-      { t: 'Microsoft prep', b: 'Online assessment practice for freshers.', href: '/prep/microsoft/', link: 'Start Microsoft prep' },
-      { t: 'Coding practice', b: 'From foundation to advanced tracks.', href: '/coding/', link: 'Open practice' },
+      { t: 'Microsoft prep', b: 'Online assessment practice for freshers.', href: ROUTES.company('microsoft'), link: 'Start Microsoft prep' },
+      { t: 'Coding practice', b: 'From foundation to advanced tracks.', href: ROUTES.coding, link: 'Open practice' },
     ],
     faq: [
       ['Is C++ good for coding rounds?', 'Yes, especially when speed and data structures matter.'],
@@ -93,9 +94,9 @@ export const COURSES: Course[] = [
     objection: ['“Will JavaScript help in mass-recruiter tests?”', 'For aptitude rounds, no; for web-role interviews and projects, yes. Pair it with aptitude practice.'],
     sample: { label: 'JavaScript course, closures', tags: ['JavaScript', 'Scope'], q: 'What does [1, 2, 3].map(x => x * 2) return?', opts: ['[2, 4, 6]', '[1, 2, 3, 2]', '12'] },
     practice: [
-      { t: 'Coding practice', b: 'Problems you can solve in JavaScript.', href: '/coding/', link: 'Open practice' },
-      { t: 'AI resume builder', b: 'Add your project to an ATS-friendly resume.', href: '/resume-builder/', link: 'Build my resume' },
-      { t: 'Aptitude practice', b: 'Pair it with the aptitude round.', href: '/aptitude/', link: 'Practise aptitude' },
+      { t: 'Coding practice', b: 'Problems you can solve in JavaScript.', href: ROUTES.coding, link: 'Open practice' },
+      { t: 'AI resume builder', b: 'Add your project to an ATS-friendly resume.', href: ROUTES.resumeBuilder, link: 'Build my resume' },
+      { t: 'Aptitude practice', b: 'Pair it with the aptitude round.', href: ROUTES.aptitude, link: 'Practise aptitude' },
     ],
     faq: [
       ['Is JavaScript good for placements?', 'For web roles, yes.'],
@@ -114,9 +115,9 @@ export const COURSES: Course[] = [
     objection: ['“I can watch free videos.”', 'You can. The course adds practice after every lesson and timed tests that show whether it stuck.'],
     sample: { label: 'Aptitude course, time, speed and distance', tags: ['Quant', 'Trains'], q: 'A 240 m train passes a pole in 16 s. What is its speed?', opts: ['54 km/h', '15 km/h', '60 km/h'] },
     practice: [
-      { t: 'Aptitude topics', b: 'Practise any topic on demand.', href: '/aptitude/', link: 'Practise aptitude' },
-      { t: 'Company prep', b: 'Mocks in each company’s pattern.', href: '/prep/', link: 'Browse companies' },
-      { t: 'Mock tests', b: 'Timed and proctored.', href: '/mock-tests/', link: 'See mock tests' },
+      { t: 'Aptitude topics', b: 'Practise any topic on demand.', href: ROUTES.aptitude, link: 'Practise aptitude' },
+      { t: 'Company prep', b: 'Mocks in each company’s pattern.', href: ROUTES.prep, link: 'Browse companies' },
+      { t: 'Mock tests', b: 'Timed and proctored.', href: ROUTES.mockTests, link: 'See mock tests' },
     ],
     faq: [
       ['What’s covered?', 'Quant, logical reasoning and verbal basics in placement order.'],

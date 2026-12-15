@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { LegalPage } from '@/components/Legal';
 import { EMAIL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
-export const metadata = { title: 'Terms of service', description: 'The terms for using Crack The Campus.', alternates: { canonical: '/terms/' } };
+export const metadata = { title: 'Terms of service', description: 'The terms for using Crack The Campus.', alternates: { canonical: ROUTES.terms } };
 
 export default function Terms() {
   return (
@@ -10,7 +11,7 @@ export default function Terms() {
       <h2 id="accounts">Your account</h2>
       <p>Use accurate details and keep your password private. One account per person; accounts cannot be shared or resold. You must be at least 16 years old.</p>
       <h2 id="plans">Plans and payment</h2>
-      <p>The free plan has no time limit. Paid plans are paid once for the full period shown (6 or 12 months), in INR, with taxes as applicable. Plan limits, such as CTC assessments a month, are listed on the <Link href="/pricing/">pricing page</Link>. Refunds follow our <Link href="/refund-policy/">refund and cancellation policy</Link>.</p>
+      <p>The free plan has no time limit. Paid plans are paid once for the full period shown (6 or 12 months), in INR, with taxes as applicable. Plan limits, such as CTC assessments a month, are listed on the <Link href={ROUTES.pricing}>pricing page</Link>. Refunds follow our <Link href={ROUTES.refund}>refund and cancellation policy</Link>.</p>
       <h2 id="integrity">Fair use and test integrity</h2>
       <ul>
         <li>Proctored tests and contests must be taken alone, in the desktop app, without outside help, AI tools or second devices.</li>

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { ArticleProps } from '@/components/Article';
+import { ROUTES } from '@/content/routes';
 
 // Guide articles from the content doc §6.3–6.4, rendered by app/guides/[slug] with components/Article.
 // Editor note from the doc: game names, counts and scoring change between drives; verify specifics before each season.
 
-type Post = Omit<ArticleProps, 'children'> & { seoTitle: string; body: React.ReactNode };
+export type Post = Omit<ArticleProps, 'children'> & { seoTitle: string; body: React.ReactNode };
 
 export const POSTS: Post[] = [
   {
@@ -13,7 +14,7 @@ export const POSTS: Post[] = [
     title: 'Capgemini game-based aptitude test: what it is and how to prepare',
     desc: 'What the Capgemini game-based aptitude test is, what each game measures, how scoring usually works and a 3-week practice plan.',
     toc: [['what', 'What is a game-based aptitude test?'], ['fit', 'Where it fits in the Capgemini test'], ['games', 'What the games usually look like'], ['score', 'How is the game round scored?'], ['why', 'Why practice helps so much'], ['plan', 'A 3-week practice plan'], ['tips', 'Test-day tips'], ['faq', 'Frequently asked questions']],
-    cta: { h: 'Play a Capgemini-style challenge now', p: 'Timed practice with scores, free to start.', btn: ['Play a free challenge', '/prep/capgemini/game-based-aptitude/'] },
+    cta: { h: 'Play a Capgemini-style challenge now', p: 'Timed practice with scores, free to start.', btn: ['Play a free challenge', ROUTES.companyGame('capgemini')] },
     faq: [
       ['Has Capgemini removed logical reasoning MCQs?', 'In recent cycles, game-based aptitude has replaced the traditional logical reasoning MCQ section. Confirm for your drive, as formats can change.'],
       ['Can you really prepare for a game-based test?', 'Yes. You can learn the rules, controls and pacing, which removes surprises and improves your speed and accuracy.'],
@@ -26,7 +27,7 @@ export const POSTS: Post[] = [
       <p>The good news is that this round is very learnable. You can’t memorise answers, but you can learn how each game works, get used to the controls and pacing, and walk in without the shock that costs many students marks. This guide explains what to expect and gives you a simple three-week plan.</p>
 
       <h2 id="what">What is a game-based aptitude test?</h2>
-      <p>A <Link href="/prep/game-based-aptitude/">game-based aptitude test</Link> measures thinking skills through tasks that look and feel like simple puzzle games. Each game focuses on one ability, such as:</p>
+      <p>A <Link href={ROUTES.gameAptitude}>game-based aptitude test</Link> measures thinking skills through tasks that look and feel like simple puzzle games. Each game focuses on one ability, such as:</p>
       <ul>
         <li><strong>Memory:</strong> remembering positions, sequences or symbols for a short time.</li>
         <li><strong>Attention:</strong> staying accurate while information changes quickly.</li>
@@ -39,13 +40,13 @@ export const POSTS: Post[] = [
       <h2 id="fit">Where it fits in the Capgemini online test</h2>
       <p>Based on recent cycles, Capgemini’s online assessment has combined several sections:</p>
       <ul>
-        <li><strong>Pseudocode:</strong> tracing short pieces of code to predict output. <Link href="/prep/capgemini/pseudocode/">Practise pseudocode</Link>.</li>
+        <li><strong>Pseudocode:</strong> tracing short pieces of code to predict output. <Link href={ROUTES.companyPseudocode('capgemini')}>Practise pseudocode</Link>.</li>
         <li><strong>Quantitative aptitude:</strong> arithmetic, number systems and data interpretation.</li>
         <li><strong>English communication:</strong> grammar, vocabulary and comprehension.</li>
         <li><strong>Game-based aptitude:</strong> the interactive section this guide covers.</li>
         <li><strong>Behavioural profile:</strong> work-style questions that aren’t scored as right or wrong.</li>
       </ul>
-      <p>Shortlisted candidates then usually face technical and HR interviews. Always check the latest pattern for your drive on our <Link href="/prep/capgemini/">Capgemini prep page</Link>, which shows when it was last reviewed.</p>
+      <p>Shortlisted candidates then usually face technical and HR interviews. Always check the latest pattern for your drive on our <Link href={ROUTES.company('capgemini')}>Capgemini prep page</Link>, which shows when it was last reviewed.</p>
 
       <h2 id="games">What the games usually look like</h2>
       <p>The exact games can change from drive to drive, but students commonly describe tasks in a few families:</p>
@@ -78,7 +79,7 @@ export const POSTS: Post[] = [
       <h2 id="plan">A 3-week practice plan</h2>
       <p><strong>Week 1: Learn the games.</strong> Play each game type once a day for 15 minutes. Don’t worry about scores; focus on understanding the rules and controls. Start basic pseudocode practice alongside.</p>
       <p><strong>Week 2: Build accuracy.</strong> Spend 10 minutes a day on your weakest game and 5 minutes on your strongest. Keep a note of the level you reach. Add timed quant and English sets for the rest of the test.</p>
-      <p><strong>Week 3: Test conditions.</strong> Play the full game set in one sitting, under a timer, at least twice. Take one or two full <Link href="/mock-tests/">proctored mock tests</Link> so the whole Capgemini test, not just the games, feels familiar.</p>
+      <p><strong>Week 3: Test conditions.</strong> Play the full game set in one sitting, under a timer, at least twice. Take one or two full <Link href={ROUTES.mockTests}>proctored mock tests</Link> so the whole Capgemini test, not just the games, feels familiar.</p>
 
       <h2 id="tips">Test-day tips</h2>
       <ul>
@@ -97,7 +98,7 @@ export const POSTS: Post[] = [
     title: 'What is a proctored exam? A student’s guide to online proctored tests',
     desc: 'What online proctored exams are, what they monitor, the rules that trip students up and a checklist to prepare for proctored placement tests.',
     toc: [['types', 'Types of proctoring'], ['ai', 'How does AI proctoring work?'], ['rules', 'Common rules'], ['trouble', 'What gets students into trouble'], ['checklist', 'Your proctored test checklist'], ['practise', 'Why practise under proctored conditions'], ['colleges', 'For colleges'], ['faq', 'Frequently asked questions']],
-    cta: { h: 'Take a proctored mock test', p: 'Experience the camera check, locked screen and timer before your real drive.', btn: ['Start a free mock test', '/mock-tests/'] },
+    cta: { h: 'Take a proctored mock test', p: 'Experience the camera check, locked screen and timer before your real drive.', btn: ['Start a free mock test', ROUTES.mockTests] },
     faq: [
       ['What does “proctored” mean?', 'It means supervised. A proctored exam is one where someone or something monitors the test to ensure fair conditions.'],
       ['Can a proctored exam detect tab switching?', 'Yes. Most proctoring tools record or block switching windows and tabs.'],
@@ -157,7 +158,7 @@ export const POSTS: Post[] = [
       <p><strong>The day before</strong></p>
       <ul>
         <li>Read every instruction from the company or college, including what’s allowed on your desk.</li>
-        <li>Install any required browser or app and run its system check. For Crack The Campus mocks, <Link href="/download/">download the desktop app</Link>.</li>
+        <li>Install any required browser or app and run its system check. For Crack The Campus mocks, <Link href={ROUTES.download}>download the desktop app</Link>.</li>
         <li>Update your laptop and restart it.</li>
         <li>Plan where you’ll sit: a quiet room, a plain wall behind you, light in front of you rather than behind.</li>
         <li>Tell the people you live with when your test is, and ask not to be disturbed.</li>
@@ -180,10 +181,10 @@ export const POSTS: Post[] = [
 
       <h2 id="practise">Why you should practise under proctored conditions</h2>
       <p>Here’s the part most students skip. Knowing the material is only half of a proctored test. The other half is performing while a timer runs, the screen is locked and you’re aware of being watched. Students who meet these conditions for the first time on the day of a drive often lose time to nerves, setup problems or simple unfamiliarity.</p>
-      <p>The fix is to rehearse. Take a few practice tests in a proctored environment before your real one, so the camera check, the locked screen and the timer feel normal. On Crack The Campus, <Link href="/mock-tests/">proctored mock tests</Link> run in our desktop app with AI monitoring, so you experience the same kind of setup you’ll see in many company tests. Your results also feed your <Link href="/ctc-score/">CTC Score</Link>, which shows whether your readiness is improving.</p>
+      <p>The fix is to rehearse. Take a few practice tests in a proctored environment before your real one, so the camera check, the locked screen and the timer feel normal. On Crack The Campus, <Link href={ROUTES.mockTests}>proctored mock tests</Link> run in our desktop app with AI monitoring, so you experience the same kind of setup you’ll see in many company tests. Your results also feed your <Link href={ROUTES.ctcScore}>CTC Score</Link>, which shows whether your readiness is improving.</p>
 
       <h2 id="colleges">For colleges: proctoring your internal tests</h2>
-      <p>If you’re a placement officer or faculty member, proctoring internal assessments has two benefits. Your readiness data becomes trustworthy, and your students get used to the conditions before hiring season. Learn how colleges run <Link href="/colleges/#proctored-exams">proctored online exams</Link> on Crack The Campus.</p>
+      <p>If you’re a placement officer or faculty member, proctoring internal assessments has two benefits. Your readiness data becomes trustworthy, and your students get used to the conditions before hiring season. Learn how colleges run <Link href={`${ROUTES.colleges}#proctored-exams`}>proctored online exams</Link> on Crack The Campus.</p>
       <p>The best way to stay calm in a proctored test is to have done one before.</p>
     </>),
   },

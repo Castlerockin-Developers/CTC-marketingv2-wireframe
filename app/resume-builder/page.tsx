@@ -1,13 +1,14 @@
 import { Cards, Hero, Page, Steps } from '@/components/blocks';
 import { Head, Sec } from '@/components/ui';
 import { card, tw } from '@/components/tw';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.13 AI resume builder.
 export const metadata = {
   title: { absolute: 'AI Resume Builder for Freshers (ATS-Friendly) | CTC' },
   description: 'Build an ATS-friendly fresher resume in minutes with AI suggestions for engineering students. One resume free.',
-  alternates: { canonical: '/resume-builder/' },
+  alternates: { canonical: ROUTES.resumeBuilder },
 };
 
 /** A resume line being rewritten: the product visual for this page. */
@@ -35,11 +36,11 @@ export default function ResumeBuilder() {
         ['Can I make different resumes for different roles?', 'Yes, on Pro plans you can export multiple versions tailored to each role.'],
         ['Does the AI make up achievements?', 'No. It improves wording only; you add the facts.'],
       ] }}
-      band={{ h: 'Your resume, ready before your next drive', p: 'Fill in your projects and skills, take the AI’s suggestions and export.', cta: ['Build my resume free', APP_URL], micro: '1 AI-powered resume free · No credit card' }}
-      sticky={['AI resume builder', '1 resume free', 'Build mine', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['Resume builder']]} h1="AI resume builder for freshers"
+      band={{ h: 'Your resume, ready before your next drive', p: 'Fill in your projects and skills, take the AI’s suggestions and export.', cta: ['Build my resume free', SIGNUP_URL], micro: '1 AI-powered resume free · No credit card' }}
+      sticky={['AI resume builder', '1 resume free', 'Build mine', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['Resume builder']]} h1="AI resume builder for freshers"
         sub="Turn your projects, internships and skills into a clean, ATS-friendly resume in minutes, with AI suggestions written for engineering freshers."
-        cta={['Build my resume free', APP_URL]} link={['See an example', '#example']} micro="1 AI-powered resume free · No credit card" visual={<ResumeWin />} />
+        cta={['Build my resume free', SIGNUP_URL]} link={['See an example', '#example']} micro="1 AI-powered resume free · No credit card" visual={<ResumeWin />} />
 
       <Cards h="Built for students with little work experience" cols={3}
         p="Most resume tools assume years of jobs to list. Freshers have projects, internships, coursework and contests. The builder helps you describe those clearly, in a format applicant tracking systems (ATS) can read."

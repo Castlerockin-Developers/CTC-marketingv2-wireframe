@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import { Cards, Hero, Page } from '@/components/blocks';
 import { Chips, Head, Icon, PracticeWin, Sec } from '@/components/ui';
 import { card, tw } from '@/components/tw';
-import { APP_URL, SITE_URL } from '@/content/site';
+import { SIGNUP_URL, SITE_URL } from '@/content/site';
 import { COURSE_LIST, COURSES } from '@/content/courses';
+import { ROUTES } from '@/content/routes';
 
 // Course detail template for the content doc's §4.16–4.20 (Python keeps its own richer page).
 export const dynamicParams = false;
@@ -15,7 +16,7 @@ const find = (slug: string) => COURSES.find((c) => c.slug === slug);
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const c = find((await params).course);
-  return c ? { title: { absolute: c.seoTitle }, description: c.desc, alternates: { canonical: `/courses/${c.slug}/` } } : {};
+  return c ? { title: { absolute: c.seoTitle }, description: c.desc, alternates: { canonical: ROUTES.course(c.slug) } } : {};
 }
 
 export default async function CoursePage({ params }: P) {
@@ -28,11 +29,11 @@ export default async function CoursePage({ params }: P) {
         provider: { '@type': 'Organization', name: 'Crack The Campus', sameAs: SITE_URL }, educationalLevel: 'Beginner',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR', category: 'Free' } }}
       faq={{ h: `${c.name} course FAQs`, items: c.faq }}
-      band={{ h: `Start ${c.name} today`, p: 'Short lessons, practice after every module and placement-style problems at the end.', cta: ['Start this course free', APP_URL], link: ['All courses', '/courses/'] }}
-      sticky={[h1, 'First modules free', 'Start free', APP_URL]}>
-      <Hero crumb={[['Home', '/'], ['Courses', '/courses/'], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={c.sub}
+      band={{ h: `Start ${c.name} today`, p: 'Short lessons, practice after every module and placement-style problems at the end.', cta: ['Start this course free', SIGNUP_URL], link: ['All courses', ROUTES.courses] }}
+      sticky={[h1, 'First modules free', 'Start free', SIGNUP_URL]}>
+      <Hero crumb={[['Home', ROUTES.home], ['Courses', ROUTES.courses], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={c.sub}
         chips={<Chips items={['Beginner', 'Practice after every module', 'First modules free']} />}
-        cta={['Start this course free', APP_URL]} link={['Practise what you learn', '#practice']}
+        cta={['Start this course free', SIGNUP_URL]} link={['Practise what you learn', '#practice']}
         visual={<PracticeWin shot="skills" label={c.sample.label} tags={c.sample.tags} q={c.sample.q} opts={c.sample.opts} sel={0} />} />
 
       <Sec>
@@ -53,7 +54,7 @@ export default async function CoursePage({ params }: P) {
 
       <Cards id="practice" h="Practise what you learn" items={c.practice.map((p) => ({ ...p, icon: 'code' }))} />
 
-      <Cards alt h="Related courses" cols={4} items={COURSE_LIST.filter((o) => o.slug !== c.slug).slice(0, 4).map((o) => ({ t: o.name, b: o.line, href: `/courses/${o.slug}/`, link: `See ${o.name}` }))} />
+      <Cards alt h="Related courses" cols={4} items={COURSE_LIST.filter((o) => o.slug !== c.slug).slice(0, 4).map((o) => ({ t: o.name, b: o.line, href: ROUTES.course(o.slug), link: `See ${o.name}` }))} />
     </Page>
   );
 }

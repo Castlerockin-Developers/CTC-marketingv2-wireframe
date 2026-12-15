@@ -3,13 +3,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Frame, Icon } from './ui';
 import { btn, INP, SITE, tw } from './tw';
-import { GUIDES, POST_SLUG, type Guide } from '@/content/site';
+import { POST_SLUG, type Guide } from '@/content/site';
 import { AUTHOR } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 const CATS = ['All', 'Company guides', 'Aptitude', 'Coding', 'Interviews', 'Resume', 'Assessments', 'For colleges'];
 const FEATURED = { title: 'How to prepare for campus placement: a step-by-step plan', summary: 'A step-by-step plan for campus placements: aptitude, coding, company tests, resume and interviews, by year of study.', cats: ['Company guides', 'Assessments'] };
 
-const Cover = ({ g }: { g: Guide }) => <Frame className="!border-0 !rounded-none" src={`/images/guides/${g.slug}.jpg`} alt={g.alt} ratio="16/9" />;
+const Cover = ({ g }: { g: Guide }) => <Frame className="!border-0 !rounded-none" src={g.cover ?? `/images/guides/${g.slug}.jpg`} alt={g.alt} ratio="16/9" />;
 
 export function PostCard({ g }: { g: Guide }) {
   // written guides link to their article; `planned` ones show "Coming soon" until they're written
@@ -18,18 +19,18 @@ export function PostCard({ g }: { g: Guide }) {
       <Cover g={g} />
       <div className="pt-5 px-6 pb-6 flex flex-col gap-2.5 flex-1">
         <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bV}`}>{g.cat}</span>{g.planned && <span className={`${tw.badge} ${tw.bWarn}`}>Coming soon</span>}</div>
-        <h3 className="font-head text-[20px] leading-7 text-tx !mb-0">{g.planned ? g.title : <Link className={`!text-tx !no-underline ${tw.stretch}`} href={`/guides/${g.slug}/`}>{g.title}</Link>}</h3><p>{g.summary}</p>
+        <h3 className="font-head text-[20px] leading-7 text-tx !mb-0">{g.planned ? g.title : <Link className={`!text-tx !no-underline ${tw.stretch}`} href={ROUTES.guide(g.slug)}>{g.title}</Link>}</h3><p>{g.summary}</p>
         <p className="!text-[14px] !text-tx3 mt-auto">{AUTHOR.name}, {g.read}</p>
       </div>
     </article>
   );
 }
 
-export function GuideList() {
+export function GuideList({ guides }: { guides: Guide[] }) {
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
   const match = (text: string, cats: string[]) => (cat === 'All' || cats.includes(cat)) && (!q || text.toLowerCase().includes(q.toLowerCase()));
-  const shown = GUIDES.filter((g) => match(g.title + g.summary, [g.cat]));
+  const shown = guides.filter((g) => match(g.title + g.summary, [g.cat]));
   const featShown = match(FEATURED.title + FEATURED.summary, FEATURED.cats);
   const n = shown.length + (featShown ? 1 : 0);
 
@@ -50,7 +51,7 @@ export function GuideList() {
             <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bGold}`}>Featured</span>{FEATURED.cats.map((c) => <span className={`${tw.badge} ${tw.bV}`} key={c}>{c}</span>)}</div>
             <h2 className={tw.h3}>{FEATURED.title}</h2><p className={tw.sm}>{FEATURED.summary}</p>
             <p className={tw.cap}>{AUTHOR.name}, updated {AUTHOR.updated}, 8 min read</p>
-            <div><Link className={btn('s')} data-btn="s" href={`/guides/${POST_SLUG}/`}>Read the guide</Link></div>
+            <div><Link className={btn('s')} data-btn="s" href={ROUTES.guide(POST_SLUG)}>Read the guide</Link></div>
           </div>
         </article>
       )}
@@ -60,7 +61,7 @@ export function GuideList() {
           <article className={`${tw.card} p-6 ${tw.cardI} bg-[linear-gradient(160deg,var(--tint),var(--tint2))] !border-tint2 text-l900 [&_h3]:text-l950 [&_p]:!text-l900`}>
             <span className={`${tw.ic} ${tw.icGold}`}><Icon name="target" /></span><h3 className={tw.h3s}>Try 10 free company-style questions</h3>
             <p>Pick Infosys, Wipro or Capgemini and see your score in 15 minutes. No sign-up needed to start.</p>
-            <div style={{ marginTop: 'auto', paddingTop: 20 }}><Link className={btn('p', { blk: true })} data-btn="p" href="/prep/infosys/#sample">Start a free sample test</Link></div>
+            <div style={{ marginTop: 'auto', paddingTop: 20 }}><Link className={btn('p', { blk: true })} data-btn="p" href={`${ROUTES.company('infosys')}#sample`}>Start a free sample test</Link></div>
           </article>
         )}
         {shown.slice(2).map((g) => <PostCard key={g.slug} g={g} />)}
@@ -126,7 +127,7 @@ export function ExitIntent() {
             <span className={`${tw.ic} ${tw.icGold}`}><Icon name="target" /></span>
             <h2 className={tw.h3s} id="mh">Try 10 free company-style questions</h2>
             <p className={tw.sm} style={{ margin: '8px 0 24px' }}>Pick Infosys, Wipro or Capgemini and see your score in 15 minutes. No sign-up needed to start.</p>
-            <Link className={btn('p', { blk: true })} data-btn="p" href="/prep/infosys/#sample">Start a free sample test</Link>
+            <Link className={btn('p', { blk: true })} data-btn="p" href={`${ROUTES.company('infosys')}#sample`}>Start a free sample test</Link>
             <div className="text-center" style={{ marginTop: 8 }}><button className={btn('g')} data-btn="g" type="button" onClick={() => setOpen(false)}>No thanks</button></div>
           </div>
         </div>

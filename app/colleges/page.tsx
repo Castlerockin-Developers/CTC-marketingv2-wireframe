@@ -7,11 +7,12 @@ import { FaqSec, Main } from '@/components/sections';
 import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
 import { ArrowLink, Band, Btn, Card, Checks, CHECKS2, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'Placement Management & Assessment Platform for Colleges' },
   description: 'Run placement-grade proctored exams and see every student’s readiness in one dashboard. Built for placement officers, HODs and faculty.',
-  alternates: { canonical: '/colleges/' },
+  alternates: { canonical: ROUTES.colleges },
 };
 
 // cro: 5 required fields; role is optional context for routing.
@@ -41,7 +42,7 @@ export default function Colleges() {
               <div className={tw.mOnly} style={{ marginTop: 32 }}><Shot alt="Admin dashboard showing placement readiness by department"><DashWin /></Shot></div>
             </div>
             <div id="demo" data-hide-sticky="">
-              <LeadForm next="/colleges/demo/thank-you/" subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
+              <LeadForm next={ROUTES.demoThanks} subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
                 note="No spam."
                 success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you to confirm a time.` }}>
                 <h2 className={tw.h3s}>Book a 20-minute demo</h2>
@@ -124,7 +125,7 @@ export default function Colleges() {
           ['How long does rollout take?', 'A pilot can start within 7 days; full rollout typically takes 4 weeks.'],
           ['Is student data shared with anyone?', 'No. Student data is never sold or shared with recruiters without the student’s consent.'],
         ]} />
-        <Band h="See your students’ readiness before the next drive." p="A 20-minute demo with your own use case. No commitment." cta={<Btn href="#demo">Book a demo</Btn>} cta2={<Link href="/contact/">Talk to our team</Link>} />
+        <Band h="See your students’ readiness before the next drive." p="A 20-minute demo with your own use case. No commitment." cta={<Btn href="#demo">Book a demo</Btn>} cta2={<Link href={ROUTES.contact}>Talk to our team</Link>} />
       </Main>
       <Footer />
       <StickyCta title="20-minute demo" sub="Free, no commitment" cta="Book a demo" href="#demo" />

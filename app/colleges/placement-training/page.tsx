@@ -1,12 +1,13 @@
 import { Cards, Hero, Page, Prose, Steps } from '@/components/blocks';
 import { DashWin } from '@/components/ui';
 import { COLLEGE_STICKY, collegeBand, collegeCrumb, DEMO } from '@/content/colleges';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.23 Placement training (CRT) for colleges.
 export const metadata = {
   title: { absolute: 'Placement Training (CRT) for Engineering Colleges | CTC' },
   description: 'Online CRT and placement training for colleges: aptitude, coding and company tracks with batch-wise readiness reports.',
-  alternates: { canonical: '/colleges/placement-training/' },
+  alternates: { canonical: ROUTES.placementTraining },
 };
 
 export default function PlacementTraining() {

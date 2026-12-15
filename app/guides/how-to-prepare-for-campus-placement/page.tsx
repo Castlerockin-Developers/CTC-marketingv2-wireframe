@@ -6,14 +6,16 @@ import { StickyCta } from '@/components/interactive';
 import { Main } from '@/components/sections';
 import { Band, Btn, Crumb, Frame, Head, Icon, JsonLd, Sec } from '@/components/ui';
 import { tw } from '@/components/tw';
-import { GUIDES, POST_SLUG, SITE_URL } from '@/content/site';
+import { POST_SLUG, SITE_URL } from '@/content/site';
+import { getGuides } from '@/lib/cms';
 import { AUTHOR } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 const TITLE = 'How to prepare for campus placement: a step-by-step plan';
 const DESC = 'A step-by-step plan for campus placements: aptitude, coding, company tests, resume and interviews, by year of study.';
 const URL = `${SITE_URL}/guides/${POST_SLUG}/`;
 
-export const metadata = { title: { absolute: 'How to Prepare for Campus Placement (2026 Guide)' }, description: DESC, alternates: { canonical: `/guides/${POST_SLUG}/` }, openGraph: { type: 'article', title: TITLE, description: DESC } };
+export const metadata = { title: { absolute: 'How to Prepare for Campus Placement (2026 Guide)' }, description: DESC, alternates: { canonical: ROUTES.guide(POST_SLUG) }, openGraph: { type: 'article', title: TITLE, description: DESC } };
 
 const TOC: [string, string][] = [
   ['how', 'How campus placement works'], ['when', 'When should you start preparing?'], ['s1', 'Step 1: Build your aptitude base'],
@@ -37,11 +39,11 @@ const CtaBox = () => (
   <aside className="rounded-2xl p-7 bg-tint border border-tint2 text-l900 !my-10 m:py-[22px] m:px-5 [&_h3]:text-l950 [&_h3]:font-head [&_h3]:text-[22px] [&_h3]:leading-[30px] [&_p]:mt-1.5 [&_p]:mb-[18px] [&_p]:text-[16px] [&_p]:leading-6 m:[&_[data-btn]]:w-full" data-hide-sticky="">
     <h3>See where you stand in 15 minutes.</h3>
     <p>Take a free 10-question company sample. No sign-up needed to start.</p>
-    <Btn href="/prep/infosys/#sample">Start a free sample test</Btn>
+    <Btn href={`${ROUTES.company('infosys')}#sample`}>Start a free sample test</Btn>
   </aside>
 );
 
-export default function Post() {
+export default async function Post() {
   return (
     <>
       <Header progress />
@@ -53,7 +55,7 @@ export default function Post() {
         <section className={`${tw.hero} ${tw.heroCompact}`} style={{ paddingBottom: 48 }}>
           <div className={`${tw.wrap} ${tw.heroWrap}`}><div className={`${tw.articleHd} ${tw.enter}`}>
             <div>
-              <Crumb items={[['Home', '/'], ['Guides', '/guides/'], ['Company guides']]} />
+              <Crumb items={[['Home', ROUTES.home], ['Guides', ROUTES.guides], ['Company guides']]} />
               <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bV}`}>Company guides</span><span className={`${tw.badge} ${tw.bN}`}>Assessments</span></div>
               <h1 className={`${tw.h1} ${tw.heroH1}`} style={{ marginTop: 16 }}>{TITLE}</h1>
               <p className={`${tw.lead} ${tw.heroLead}`} style={{ marginTop: 16 }}>{DESC}</p>
@@ -109,7 +111,7 @@ export default function Post() {
               <li><strong>Practise output tracing</strong> if your target companies use pseudocode questions. Capgemini is the best-known example.</li>
               <li><strong>Time yourself</strong> from week two onwards.</li>
             </ul>
-            <p>New to programming? Start with the <Link href="/courses/python/">Python for placements</Link> course.</p>
+            <p>New to programming? Start with the <Link href={ROUTES.course('python')}>Python for placements</Link> course.</p>
 
             <h2 id="s3">Step 3: Prepare for the companies visiting your campus</h2>
             <p>This is where many students go wrong. They practise general aptitude and then meet a test with a different section mix, a strict sectional timer or an unfamiliar format like game-based aptitude.</p>
@@ -120,11 +122,11 @@ export default function Post() {
               <li>Practise its weakest sections for you.</li>
               <li>Take at least two full mocks in the company’s pattern before the drive.</li>
             </ol>
-            <p>Our <Link href="/prep/infosys/">company prep pages</Link> cover Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample.</p>
+            <p>Our <Link href={ROUTES.company('infosys')}>company prep pages</Link> cover Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample.</p>
 
             <h2 id="s4">Step 4: Practise in real test conditions</h2>
             <p>Knowing the answers is not the same as performing on test day. Most online placement tests are proctored: your camera is on, other windows are locked and a timer is always running. Students who have never experienced that often lose marks to nerves rather than to knowledge.</p>
-            <p>The fix is simple: take some of your practice tests under the same conditions. Proctored mock tests in the Crack The Campus desktop app recreate a monitored test environment, and your results feed into your <Link href="/#ctc-score">CTC Score</Link>, so you can see whether you’re getting more ready week by week.</p>
+            <p>The fix is simple: take some of your practice tests under the same conditions. Proctored mock tests in the Crack The Campus desktop app recreate a monitored test environment, and your results feed into your <Link href={`${ROUTES.home}#ctc-score`}>CTC Score</Link>, so you can see whether you’re getting more ready week by week.</p>
 
             <h2 id="s5">Step 5: Build a resume that gets you shortlisted</h2>
             <p>Your resume matters most for interviews, but some companies screen on it too. As a fresher:</p>
@@ -173,7 +175,7 @@ export default function Post() {
                   </details>
                 ))}
               </div>
-              <p className="mt-6"><Link href="/contact/">Ask us anything</Link></p>
+              <p className="mt-6"><Link href={ROUTES.contact}>Ask us anything</Link></p>
             </section>
 
             <section className="block border border-l200 rounded-[20px] p-8 bg-s1 m:py-6 m:px-5" aria-labelledby="about-author">
@@ -196,12 +198,12 @@ export default function Post() {
 
         <Sec>
           <Head h="Related guides" />
-          <div className={`${tw.cols} ${tw.c3} ${tw.hscroll}`} data-reveal="kids">{GUIDES.slice(0, 3).map((g) => <PostCard key={g.slug} g={g} />)}</div>
+          <div className={`${tw.cols} ${tw.c3} ${tw.hscroll}`} data-reveal="kids">{(await getGuides()).cards.slice(0, 3).map((g) => <PostCard key={g.slug} g={g} />)}</div>
         </Sec>
-        <Band h="See where you stand in 15 minutes." p="Take a free 10-question company sample. No sign-up needed to start." cta={<Btn href="/prep/infosys/#sample">Start a free sample test</Btn>} cta2={<Link href="/prep/infosys/">Explore company prep</Link>} />
+        <Band h="See where you stand in 15 minutes." p="Take a free 10-question company sample. No sign-up needed to start." cta={<Btn href={`${ROUTES.company('infosys')}#sample`}>Start a free sample test</Btn>} cta2={<Link href={ROUTES.company('infosys')}>Explore company prep</Link>} />
       </Main>
       <Footer />
-      <StickyCta title="Free company sample" sub="10 questions, no sign-up" cta="Start test" href="/prep/infosys/#sample" />
+      <StickyCta title="Free company sample" sub="10 questions, no sign-up" cta="Start test" href={`${ROUTES.company('infosys')}#sample`} />
       <ExitIntent />
     </>
   );

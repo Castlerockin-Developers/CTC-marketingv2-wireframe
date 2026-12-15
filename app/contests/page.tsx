@@ -4,12 +4,13 @@ import { Countdown } from '@/components/interactive';
 import { Crumb, Head, Sec } from '@/components/ui';
 import { card, tw } from '@/components/tw';
 import { CONTEST } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.8 Contests hub. Only Code Nova 3 has a confirmed date, so it is the one bookable contest.
 export const metadata = {
   title: { absolute: 'Monthly Coding Contests for College Students | CTC' },
   description: 'Free monthly coding contests for engineering students. Compete, climb the leaderboard and win rewards.',
-  alternates: { canonical: '/contests/' },
+  alternates: { canonical: ROUTES.contests },
 };
 
 export default function Contests() {
@@ -22,11 +23,11 @@ export default function Contests() {
         ['Which programming languages can I use?', `${CONTEST.languages}.`],
         ['How are winners chosen?', 'By score. Results are reviewed for malpractice before they’re published.'],
       ] }}
-      band={{ h: 'The next contest is open', p: `Code Nova 3 runs on ${CONTEST.date}. Registration is free.`, cta: ['Register free', '/contests/code-nova-3/'], link: ['Download the app', '/download/'] }}
-      sticky={['Code Nova 3', 'Free to enter', 'Register free', '/contests/code-nova-3/']}>
+      band={{ h: 'The next contest is open', p: `Code Nova 3 runs on ${CONTEST.date}. Registration is free.`, cta: ['Register free', ROUTES.codeNova3], link: ['Download the app', ROUTES.download] }}
+      sticky={['Code Nova 3', 'Free to enter', 'Register free', ROUTES.codeNova3]}>
       <PageBanner art="/images/art/contests.webp" pos="50% 60%" eyebrow="Contests" h1="Monthly coding contests for college students"
         sub="Every month, test your skills against students from other colleges in a proctored contest. Top performers win rewards, and every finisher earns recognition on their CTC Score profile."
-        cta={['Register for Code Nova 3', '/contests/code-nova-3/']} link={['Past results', '#results']} crumb={<Crumb items={[['Home', '/'], ['Contests']]} />} />
+        cta={['Register for Code Nova 3', ROUTES.codeNova3]} link={['Past results', '#results']} crumb={<Crumb items={[['Home', ROUTES.home], ['Contests']]} />} />
 
       <Sec>
         <Head h="Upcoming contests" />
@@ -36,7 +37,7 @@ export default function Contests() {
             <h3 className={tw.h3}>Code Nova 3</h3>
             <p>{CONTEST.date}, {CONTEST.time} IST · {CONTEST.duration} · {CONTEST.format}</p>
             <Countdown iso={CONTEST.iso} label="Countdown to Code Nova 3" />
-            <Link className={`${tw.stretch} pt-2 font-medium`} href="/contests/code-nova-3/">Register →</Link>
+            <Link className={`${tw.stretch} pt-2 font-medium`} href={ROUTES.codeNova3}>Register →</Link>
           </article>
           <article className={`${card({ lg: true })} gap-4 !bg-alt`}>
             <span className={`${tw.badge} ${tw.bN} self-start`}>Coming next</span>

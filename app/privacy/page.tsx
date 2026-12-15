@@ -1,7 +1,8 @@
 import { LegalPage } from '@/components/Legal';
 import { ADDRESS_SHORT, EMAIL, SUPPORT } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
-export const metadata = { title: 'Privacy policy', description: 'How Crack The Campus collects, uses and protects your personal data.', alternates: { canonical: '/privacy/' } };
+export const metadata = { title: 'Privacy policy', description: 'How Crack The Campus collects, uses and protects your personal data.', alternates: { canonical: ROUTES.privacy } };
 
 export default function Privacy() {
   return (

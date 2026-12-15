@@ -3,12 +3,13 @@ import { LeadForm, type FieldDef } from '@/components/interactive';
 import { CHECK_LI, CHECKS, Crumb, Icon, Sec } from '@/components/ui';
 import { FORM_CARD, FSUB, split, tw } from '@/components/tw';
 import { EMAIL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.25 Book a demo.
 export const metadata = {
   title: { absolute: 'Book a Demo: Crack The Campus for Colleges' },
   description: 'Book a 20-minute demo of proctored exams, readiness analytics and placement training for your college.',
-  alternates: { canonical: '/colleges/demo/' },
+  alternates: { canonical: ROUTES.demo },
 };
 
 const FIELDS: FieldDef[] = [
@@ -33,7 +34,7 @@ export default function Demo() {
         ['Will you share pricing?', 'Yes, we’ll send a quote based on your cohort size after the demo.'],
       ] }}>
       <Sec className={`${tw.light} !pt-10`}>
-        <Crumb items={[['Home', '/'], ['For Colleges', '/colleges/'], ['Book a demo']]} />
+        <Crumb items={[['Home', ROUTES.home], ['For Colleges', ROUTES.colleges], ['Book a demo']]} />
         <div className={split('11')} style={{ alignItems: 'start' }}>
           <div>
             <h1 className={tw.h1}>Book a 20-minute demo</h1>
@@ -47,7 +48,7 @@ export default function Demo() {
               <p className="mt-1 text-[15px] text-body">Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
             </div>
           </div>
-          <LeadForm next="/colleges/demo/thank-you/" subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
+          <LeadForm next={ROUTES.demoThanks} subject="College demo request" className={FORM_CARD} fields={FIELDS} submit="Book my demo"
             note="We use your details only to arrange the demo."
             success={{ title: 'Demo request received', body: `Thanks, {name}. We’ll contact you to confirm a time.` }}>
             <h2 className={tw.h3s}>Your details</h2>

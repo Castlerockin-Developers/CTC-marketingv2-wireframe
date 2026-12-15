@@ -5,13 +5,14 @@ import { FaqSec, Main } from '@/components/sections';
 import { Steps } from '@/components/blocks';
 import { Band, Btn, Crumb, Frame, Head, Icon, JsonLd, Micro, Sec } from '@/components/ui';
 import { btn, heroGrid, split, tw } from '@/components/tw';
-import { APP_URL, DOWNLOAD_URL, SITE_URL } from '@/content/site';
+import { SIGNUP_URL, SITE_URL } from '@/content/site';
 import { CONTEST } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'Code Nova 3: Free Coding Contest for Students | CTC' },
   description: `Code Nova 3 on ${CONTEST.date}, ${CONTEST.time} IST. Compete with students from other colleges and win prizes. Free to enter.`,
-  alternates: { canonical: '/contests/code-nova-3/' },
+  alternates: { canonical: ROUTES.codeNova3 },
 };
 
 const ICS = '/code-nova-3.ics';
@@ -30,12 +31,12 @@ export default function Contest() {
         <section className={`${tw.hero} ${tw.heroCompact}`} style={{ background: 'radial-gradient(80% 90% at 90% 0%,rgba(162,148,249,.12),transparent 60%)' }}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${heroGrid()} ${tw.enter}`}>
             <div data-hide-sticky>
-              <Crumb items={[['Home', '/'], ['Contests', '/contests/code-nova-3/'], ['Code Nova 3']]} />
+              <Crumb items={[['Home', ROUTES.home], ['Contests', ROUTES.codeNova3], ['Code Nova 3']]} />
               <span className={tw.eyebrow} style={{ color: 'var(--act-h)' }}><span className={tw.dot} style={{ display: 'inline-block', marginRight: 10, verticalAlign: 'middle' }} />Upcoming, registration open</span>
               <h1 className={`${tw.display} ${tw.heroH1}`}>Code Nova 3</h1>
               <p className={`${tw.lead} ${tw.heroLead}`}>A monthly Crack The Campus coding contest. Compete with students from other colleges, climb the leaderboard and win rewards that show on your CTC Score profile.</p>
               <div style={{ marginTop: 28 }}><Countdown iso={CONTEST.iso} seconds label="Time until Code Nova 3 starts" /></div>
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Register free</Btn>{cal}</div>
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Register free</Btn>{cal}</div>
               <Micro className={tw.heroMicro} icon="monitor" style={{ marginTop: 16 }}>{CONTEST.date}, {CONTEST.time} IST, {CONTEST.duration}. Desktop app on Windows, macOS or Linux.</Micro>
             </div>
             <div><Frame src="/images/contest/code-nova-3.jpg" eager alt="Code Nova 3: a developer typing on a keyboard in front of two monitors showing code and a contest dashboard" ratio="4/3" /></div>
@@ -81,7 +82,7 @@ export default function Contest() {
             <div>
               <h2 className={tw.h2}>Rules</h2>
               <p className={tw.lead} style={{ margin: '16px 0 24px' }}>Fair for everyone, so the leaderboard means something.</p>
-              <a className={`${btn('s')}`} data-btn="s" href={DOWNLOAD_URL}><Icon name="dl" />Download the desktop app</a>
+              <a className={`${btn('s')}`} data-btn="s" href={ROUTES.download}><Icon name="dl" />Download the desktop app</a>
             </div>
             <ol className={tw.numlist}>
               {[`Register with your Crack The Campus account before ${CONTEST.deadline}.`, 'Take the contest in the desktop app with AI proctoring on for the whole session.', `Use ${CONTEST.languages}. No outside help, AI tools or second devices.`, 'Score is points per problem solved; ties break on total time.', 'A flagged session is reviewed; confirmed malpractice removes you from the leaderboard.', 'Prizes ship within 30 days after an eligibility check.'].map((r) => <li key={r}><span>{r}</span></li>)}
@@ -106,10 +107,10 @@ export default function Contest() {
           ['When will results be announced?', `On ${CONTEST.results}, on this page and by email.`],
           ['How will I receive my prize?', 'We email winners for a shipping address and college ID; prizes ship within 30 days.'],
         ]} />
-        <Band h="Code Nova 3 is coming up. Save your seat." cta={<Btn href={APP_URL}>Register free</Btn>} cta2={<a href={ICS} download>Add to calendar</a>} />
+        <Band h="Code Nova 3 is coming up. Save your seat." cta={<Btn href={SIGNUP_URL}>Register free</Btn>} cta2={<a href={ICS} download>Add to calendar</a>} />
       </Main>
       <Footer />
-      <StickyCta title={`Starts ${CONTEST.date}`} sub="Free to enter" cta="Register free" href={APP_URL} />
+      <StickyCta title={`Starts ${CONTEST.date}`} sub="Free to enter" cta="Register free" href={SIGNUP_URL} />
     </>
   );
 }

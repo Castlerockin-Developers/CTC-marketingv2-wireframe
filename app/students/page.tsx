@@ -1,11 +1,12 @@
 import { Cards, Page, PageBanner, Steps } from '@/components/blocks';
-import { APP_URL } from '@/content/site';
+import { SIGNUP_URL } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §3.2 For Students
 export const metadata = {
   title: { absolute: 'Placement Preparation for Engineering Students | CTC' },
   description: 'Practise for campus placements by company, topic and round. Free sample tests, proctored mocks and your CTC Score.',
-  alternates: { canonical: '/students/' },
+  alternates: { canonical: ROUTES.students },
 };
 
 export default function Students() {
@@ -18,26 +19,26 @@ export default function Students() {
         ['How long does it take to get placement-ready?', 'It depends on your starting point. Regular practice with one proctored mock a week is a good plan for most students.'],
         ['Can I practise on my phone?', 'Yes, practice and courses work in a mobile browser. Proctored mocks and contests need the desktop app on a laptop or PC.'],
       ] }}
-      band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practise company tests, take a proctored mock and see your CTC Score.', cta: ['Start practising free', APP_URL], link: ['Talk to us', '/contact/'], micro: 'Free forever plan · No credit card' }}>
+      band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practise company tests, take a proctored mock and see your CTC Score.', cta: ['Start practising free', SIGNUP_URL], link: ['Talk to us', ROUTES.contact], micro: 'Free forever plan · No credit card' }}>
       <PageBanner art="/images/art/students.webp" pos="50% 35%" eyebrow="For students" h1="Placement preparation for engineering students"
         sub="Whether your first drive is next month or next year, prepare in the order recruiters test you: aptitude, coding, company patterns, then interviews."
-        cta={['Start practising free', APP_URL]} link={['Find your company', '#companies']} />
+        cta={['Start practising free', SIGNUP_URL]} link={['Find your company', '#companies']} />
 
       <Cards h="Start from where you are" cols={4} items={[
-        { t: '2nd or 3rd year', b: 'Build your base: aptitude topics, one programming language and a first resume.', href: '/aptitude/', link: 'Start with aptitude' },
-        { t: 'Final year, drives coming', b: 'Switch to company prep and timed mocks for the recruiters visiting your campus.', href: '/prep/', link: 'Browse companies' },
-        { t: 'Drive in under 30 days', b: 'Focus on your target company’s pattern and take two full proctored mocks a week.', href: '/mock-tests/', link: 'Take a mock test' },
-        { t: 'Off-campus or fresher', b: 'Keep practising, keep your CTC Score current.', href: '/ctc-score/', link: 'See your CTC Score' },
+        { t: '2nd or 3rd year', b: 'Build your base: aptitude topics, one programming language and a first resume.', href: ROUTES.aptitude, link: 'Start with aptitude' },
+        { t: 'Final year, drives coming', b: 'Switch to company prep and timed mocks for the recruiters visiting your campus.', href: ROUTES.prep, link: 'Browse companies' },
+        { t: 'Drive in under 30 days', b: 'Focus on your target company’s pattern and take two full proctored mocks a week.', href: ROUTES.mockTests, link: 'Take a mock test' },
+        { t: 'Off-campus or fresher', b: 'Keep practising, keep your CTC Score current.', href: ROUTES.ctcScore, link: 'See your CTC Score' },
       ]} />
 
       <Cards id="companies" alt h="Everything you need for placements" cols={4} items={[
-        { t: 'Company prep', icon: 'building', b: 'Hiring patterns and mocks for Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft.', href: '/prep/', link: 'Company prep' },
-        { t: 'Aptitude practice', icon: 'sigma', b: 'Quant, reasoning and verbal, with shortcuts and timed quizzes.', href: '/aptitude/', link: 'Aptitude' },
-        { t: 'Coding practice', icon: 'code', b: 'Problems in the style of placement coding rounds.', href: '/coding/', link: 'Coding' },
-        { t: 'Courses', icon: 'book', b: 'Python, Java, C, C++, JavaScript and Aptitude & Logical Reasoning.', href: '/courses/', link: 'Courses' },
-        { t: 'Proctored mock tests', icon: 'monitor', b: 'Timed tests in the desktop app with AI monitoring.', href: '/mock-tests/', link: 'Mock tests' },
-        { t: 'AI resume builder', icon: 'file', b: 'An ATS-friendly fresher resume in minutes.', href: '/resume-builder/', link: 'Resume builder' },
-        { t: 'CTC Score', icon: 'target', b: 'Your readiness score from 0 to 10.', href: '/ctc-score/', link: 'CTC Score' },
+        { t: 'Company prep', icon: 'building', b: 'Hiring patterns and mocks for Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft.', href: ROUTES.prep, link: 'Company prep' },
+        { t: 'Aptitude practice', icon: 'sigma', b: 'Quant, reasoning and verbal, with shortcuts and timed quizzes.', href: ROUTES.aptitude, link: 'Aptitude' },
+        { t: 'Coding practice', icon: 'code', b: 'Problems in the style of placement coding rounds.', href: ROUTES.coding, link: 'Coding' },
+        { t: 'Courses', icon: 'book', b: 'Python, Java, C, C++, JavaScript and Aptitude & Logical Reasoning.', href: ROUTES.courses, link: 'Courses' },
+        { t: 'Proctored mock tests', icon: 'monitor', b: 'Timed tests in the desktop app with AI monitoring.', href: ROUTES.mockTests, link: 'Mock tests' },
+        { t: 'AI resume builder', icon: 'file', b: 'An ATS-friendly fresher resume in minutes.', href: ROUTES.resumeBuilder, link: 'Resume builder' },
+        { t: 'CTC Score', icon: 'target', b: 'Your readiness score from 0 to 10.', href: ROUTES.ctcScore, link: 'CTC Score' },
       ]} />
 
       <Steps h="A simple weekly routine" items={[
@@ -45,7 +46,7 @@ export default function Students() {
         ['One company mock', 'A company-pattern mock for the recruiter you’re targeting.'],
         ['One review session', 'Go through your mistakes and the explanations.'],
         ['Check your score', 'Look at your CTC Score and pick next week’s focus.'],
-      ]} cta={['Start practising free', APP_URL]} />
+      ]} cta={['Start practising free', SIGNUP_URL]} />
 
     </Page>
   );

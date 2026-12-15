@@ -6,7 +6,8 @@ import { createPortal } from 'react-dom';
 import { Icon } from './ui';
 import { btn, SITE, tw } from './tw';
 import { BrandLogo } from './Logo';
-import { APP_URL, DOWNLOAD_URL, LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
+import { SIGNUP_URL, LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
+import { ROUTES } from '@/content/routes';
 
 type Sub = { title: string; cta: string; chip: string };
 
@@ -35,7 +36,7 @@ function active(path: string) {
 }
 
 export default function Header({ sub, progress }: { sub?: Sub; progress?: boolean }) {
-  const path = usePathname() || '/';
+  const path = usePathname() || ROUTES.home;
   const act = active(path);
   const isCol = act === 'col';
   const [open, setOpen] = useState<string | null>(null);
@@ -79,21 +80,21 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
   );
 
   const cta = isCol ? 'Book a demo' : 'Start free';
-  const ctaHref = isCol ? '/colleges/demo/' : APP_URL;
+  const ctaHref = isCol ? ROUTES.demo : SIGNUP_URL;
 
   return (
     <>
       <header className={`sticky top-0 z-40 border-b [transition:border-color_var(--t-med),box-shadow_var(--t-med),background-color_var(--t-med)] ${scrolled ? 'border-b-line' : 'border-transparent'} ${act === 'download' && !scrolled ? 'bg-alt' : 'bg-[rgba(247,245,254,.97)]'}`}>
         <div className={`${tw.wrap} flex items-center gap-2 h-[72px] m:h-16`}>
-          <Link className={`${tw.logo} mr-4 nav:mr-auto`} href="/" aria-label="Crack The Campus home"><BrandLogo /></Link>
+          <Link className={`${tw.logo} mr-4 nav:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>
           <nav className="flex items-center gap-0.5 nav:hidden" aria-label="Main" ref={navRef}>
             {navBtn('For students', 'stu', STUDENT_NAV)}
             {navBtn('For colleges', 'col', COLLEGE_NAV, '', (
-              <div className="col-[1/-1] border-t border-l200 mt-1.5 pt-2.5 px-3 pb-0.5 flex justify-between items-center gap-3"><span className={tw.cap}>See the admin suite with your own use case.</span><Link className={btn('p', { sm: true })} data-btn="p" href="/colleges/demo/" onClick={close}>Book a demo</Link></div>
+              <div className="col-[1/-1] border-t border-l200 mt-1.5 pt-2.5 px-3 pb-0.5 flex justify-between items-center gap-3"><span className={tw.cap}>See the admin suite with your own use case.</span><Link className={btn('p', { sm: true })} data-btn="p" href={ROUTES.demo} onClick={close}>Book a demo</Link></div>
             ))}
-            <Link className={NAV_LINK} href="/pricing/" aria-current={act === 'pricing' ? 'page' : undefined}>Pricing</Link>
+            <Link className={NAV_LINK} href={ROUTES.pricing} aria-current={act === 'pricing' ? 'page' : undefined}>Pricing</Link>
             {navBtn('Resources', 'res', RESOURCE_NAV, 'narrow')}
-            <Link className={NAV_LINK} href={DOWNLOAD_URL} aria-current={act === 'download' ? 'page' : undefined}>Download</Link>
+            <Link className={NAV_LINK} href={ROUTES.download} aria-current={act === 'download' ? 'page' : undefined}>Download</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <a className="!text-l900 !no-underline font-medium text-[14px] min-h-11 inline-flex items-center px-3 rounded-[10px] hover:!text-l950 hover:bg-l50 nav:hidden" href={LOGIN_URL}>Log in</a>
@@ -102,7 +103,7 @@ export default function Header({ sub, progress }: { sub?: Sub; progress?: boolea
           </div>
         </div>
         {sub && (
-          <div className="border-t border-l200 bg-l50 m:hidden"><div className={`${tw.wrap} flex items-center gap-4 h-14`}><b className="text-l950 font-head text-[16px]">{sub.title}</b><span className={tw.chip}>{sub.chip}</span><span style={{ marginLeft: 'auto' }} /><a className={btn('p', { sm: true })} data-btn="p" href={APP_URL}>{sub.cta}</a></div></div>
+          <div className="border-t border-l200 bg-l50 m:hidden"><div className={`${tw.wrap} flex items-center gap-4 h-14`}><b className="text-l950 font-head text-[16px]">{sub.title}</b><span className={tw.chip}>{sub.chip}</span><span style={{ marginLeft: 'auto' }} /><a className={btn('p', { sm: true })} data-btn="p" href={SIGNUP_URL}>{sub.cta}</a></div></div>
         )}
         {progress && <div className="absolute left-0 -bottom-px h-[3px] w-0 bg-[linear-gradient(90deg,var(--lav),var(--act))] transition-[width] duration-[80ms] ease-linear" style={{ width: `${prog * 100}%` }} aria-hidden="true" />}
       </header>
@@ -150,13 +151,13 @@ function MobileMenu({ isCol, onClose }: { isCol: boolean; onClose: () => void })
             <button className={tw.iconBtn} type="button" aria-label="Close menu" onClick={onClose}><Icon name="x" /></button>
           </div>
           <div className="flex-1 overflow-auto p-5 overscroll-contain">
-            <Link className={btn('p', { blk: true })} data-btn="p" href={isCol ? '/colleges/demo/' : APP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practising free'}</Link>
+            <Link className={btn('p', { blk: true })} data-btn="p" href={isCol ? ROUTES.demo : SIGNUP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practising free'}</Link>
             <div style={{ height: 12 }} />
             {acc('For students', STUDENT_NAV)}
-            {acc('For colleges', COLLEGE_NAV, <li><Link href="/colleges/demo/" onClick={onClose}><b>Book a demo</b></Link></li>)}
-            <Link className={`${MROW} border-b border-l200`} href="/pricing/" onClick={onClose}>Pricing<Icon name="arrow" /></Link>
+            {acc('For colleges', COLLEGE_NAV, <li><Link href={ROUTES.demo} onClick={onClose}><b>Book a demo</b></Link></li>)}
+            <Link className={`${MROW} border-b border-l200`} href={ROUTES.pricing} onClick={onClose}>Pricing<Icon name="arrow" /></Link>
             {acc('Resources', RESOURCE_NAV)}
-            <Link className={`${MROW} border-b border-l200`} href={DOWNLOAD_URL} onClick={onClose}>Download<Icon name="arrow" /></Link>
+            <Link className={`${MROW} border-b border-l200`} href={ROUTES.download} onClick={onClose}>Download<Icon name="arrow" /></Link>
             <a className={`${MROW} border-b border-l200`} href={LOGIN_URL}>Log in<Icon name="arrow" /></a>
           </div>
           <div className="pt-4 px-5 pb-6 border-t border-l200 text-[14px] text-l700">Need help? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>

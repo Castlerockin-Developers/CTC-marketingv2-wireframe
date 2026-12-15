@@ -1,12 +1,13 @@
 import { Cards, Hero, Page, Prose, Split, Steps } from '@/components/blocks';
 import { DashWin, ProctorWin } from '@/components/ui';
 import { COLLEGE_STICKY, collegeBand, collegeCrumb, DEMO } from '@/content/colleges';
+import { ROUTES } from '@/content/routes';
 
 // Content doc §4.22 Proctored exams for colleges.
 export const metadata = {
   title: { absolute: 'Online Proctored Exam Platform for Colleges | CTC' },
   description: 'Run internal exams in a secure AI-proctored desktop app with screen lock and behaviour checks. Built for placement cells.',
-  alternates: { canonical: '/colleges/proctored-exams/' },
+  alternates: { canonical: ROUTES.proctoredExams },
 };
 
 export default function ProctoredExams() {

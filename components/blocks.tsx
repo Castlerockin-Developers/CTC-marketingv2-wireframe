@@ -6,7 +6,7 @@ import { FaqSec, Main } from './sections';
 import { Band, Btn, Card, CHECK_LI, CHECKS, Crumb, Head, Icon, JsonLd, Micro, Sec } from './ui';
 import { GLOW, PageBanner, TextLink } from './brand';
 import { heroGrid, split, tw } from './tw';
-import { APP_URL, type Faq } from '@/content/site';
+import { SIGNUP_URL, type Faq } from '@/content/site';
 
 // Section blocks the content-doc pages are assembled from, so every page shares one rhythm:
 // hero → alternating white / warm-paper sections → FAQ → painted closing band.
@@ -14,7 +14,7 @@ import { APP_URL, type Faq } from '@/content/site';
 export type Link2 = [label: string, href: string];
 
 /** Page frame: header, main, footer, the doc's mobile sticky CTA, extra JSON-LD and the closing band. */
-export function Page({ children, sticky = ['Free forever plan', 'No credit card', 'Start practising free', APP_URL], band, faq, schema, disclaim }: {
+export function Page({ children, sticky = ['Free forever plan', 'No credit card', 'Start practising free', SIGNUP_URL], band, faq, schema, disclaim }: {
   children: ReactNode; sticky?: [string, string, string, string] | null; schema?: object | object[]; disclaim?: string;
   band?: { h: string; p?: string; cta: Link2; link?: Link2; micro?: string };
   faq?: { h: string; items: Faq[]; link?: Link2 };

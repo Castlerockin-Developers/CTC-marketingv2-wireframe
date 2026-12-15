@@ -4,13 +4,14 @@ import Footer from '@/components/Footer';
 import { FaqSec, Main } from '@/components/sections';
 import { ArrowLink, Band, Btn, Frame, Head, Proof, Sec } from '@/components/ui';
 import { card, heroGrid, split, tw } from '@/components/tw';
-import { ADDRESS_LONG, APP_URL } from '@/content/site';
+import { ADDRESS_LONG, SIGNUP_URL, MAPS_URL } from '@/content/site';
 import { STATS } from '@/content/dummy';
+import { ROUTES } from '@/content/routes';
 
 export const metadata = {
   title: { absolute: 'About Crack The Campus -- Bengaluru' },
   description: 'Who we are, why we built Crack The Campus, and the team behind it in Bengaluru.',
-  alternates: { canonical: '/about/' },
+  alternates: { canonical: ROUTES.about },
 };
 
 export default function About() {
@@ -24,7 +25,7 @@ export default function About() {
               <h1 className={`${tw.h1} ${tw.heroH1}`}>About Crack The Campus</h1>
               <p className={`${tw.lead} ${tw.heroLead}`}>We help every engineering student prove they’re ready for their first job, and help colleges see that readiness early.</p>
               <p className="mt-4 text-body">Crack The Campus is a campus-to-career platform based in Bengaluru, built for engineering students and the colleges that train them.</p>
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={APP_URL}>Start practising free</Btn></div>
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Start practising free</Btn></div>
             </div>
             <div><Frame alt="The Crack The Campus team at the Bengaluru office" ratio="4/3" icon="camera" /></div>
           </div>
@@ -57,8 +58,8 @@ export default function About() {
 
         <Sec className={tw.light}>
           <div className={`${split()} ${tw.rev} ${tw.imgLast}`} data-reveal="split">
-            <a href="https://maps.app.goo.gl/y6P9HgeWedwsfCiz9" aria-label="Open the office location in Google Maps"><Frame alt="Map showing the Crack The Campus office at ThiDiff Tech Park, Singasandra, Bengaluru" icon="pin" /></a>
-            <div><h2 className={tw.h2}>Visit us in Bengaluru</h2><p className={tw.lead} style={{ margin: '16px 0 20px' }}>{ADDRESS_LONG}.</p><ArrowLink href="/contact/">Contact us</ArrowLink></div>
+            <a href={MAPS_URL} aria-label="Open the office location in Google Maps"><Frame alt="Map showing the Crack The Campus office at ThiDiff Tech Park, Singasandra, Bengaluru" icon="pin" /></a>
+            <div><h2 className={tw.h2}>Visit us in Bengaluru</h2><p className={tw.lead} style={{ margin: '16px 0 20px' }}>{ADDRESS_LONG}.</p><ArrowLink href={ROUTES.contact}>Contact us</ArrowLink></div>
           </div>
         </Sec>
 
@@ -70,7 +71,7 @@ export default function About() {
           ['Is Crack The Campus affiliated with the companies on its prep pages?', 'No. We name companies only to describe the tests we help students practise for.'],
           ['Are you hiring?', 'Yes. Send your CV to info@crackthecampus.com with the role in the subject line.'],
         ]} />
-        <Band h="Ready to see where you stand?" cta={<Btn href={APP_URL}>Start practising free</Btn>} cta2={<Link href="/contact/">Talk to the team</Link>} />
+        <Band h="Ready to see where you stand?" cta={<Btn href={SIGNUP_URL}>Start practising free</Btn>} cta2={<Link href={ROUTES.contact}>Talk to the team</Link>} />
       </Main>
       <Footer />
     </>
