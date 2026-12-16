@@ -5,7 +5,7 @@ import { RELEASES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 import { loadDesktopRelease } from '@/content/desktop-release';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: { absolute: 'CTC Desktop App Release Notes' },

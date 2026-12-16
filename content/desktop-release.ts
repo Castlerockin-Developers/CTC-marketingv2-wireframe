@@ -60,7 +60,9 @@ export function fallbackRelease(): DesktopRelease {
 
 async function readFeed(name: string): Promise<Feed | null> {
   try {
-    const response = await fetch(`${UPDATE_FEED_URL}/${name}`, { next: { revalidate: 60 } });
+    // Bypass Next/OpenNext data cache: ISR on Cloudflare can stay STALE for days
+    // (s-maxage=2 + SWR) while the R2 feed already has a newer version.
+    const response = await fetch(`${UPDATE_FEED_URL}/${name}`, { cache: 'no-store' });
     if (!response.ok) return null;
     return parseFeed(await response.text());
   } catch (error) {

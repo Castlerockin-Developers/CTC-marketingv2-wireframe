@@ -10,17 +10,16 @@ export const SIGNUP_URL = `${APP}/#/signup`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://crackthecampus.com').replace(/\/$/, '');
 
 /** Fallback desktop installers, used only if the published update feed cannot be read. Sizes in MB. */
-const STORE = 'https://storage.crackthecampus.com/';
-export const APP_VERSION = '1.4.17';
-// shortcut: the 1.4.17 .deb files on storage are empty (96 bytes), so Linux points at 1.4.16 until they are re-uploaded
-export const LINUX_VERSION = '1.4.16';
+const STORE = 'https://pub-c6bb8a689ac9492685b4b69d375716c3.r2.dev/';
+export const APP_VERSION = '2.0.3';
+export const LINUX_VERSION = '2.0.3';
 export const DOWNLOADS = {
-  windows: { label: 'Windows installer (.exe)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-Setup.exe`, mb: 150 },
-  macUniversal: { label: 'macOS Universal (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-universal.dmg`, mb: 255 },
-  macArm: { label: 'Apple Silicon only (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-arm64.dmg`, mb: 173 },
-  macIntel: { label: 'Intel only (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}.dmg`, mb: 180 },
-  linuxX64: { label: 'Linux x64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_amd64.deb`, mb: 133 },
-  linuxArm: { label: 'Linux ARM64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_arm64.deb`, mb: 128 },
+  windows: { label: 'Windows installer (.exe)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-Setup.exe`, mb: 128 },
+  macUniversal: { label: 'macOS Universal (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-universal.dmg`, mb: 239 },
+  macArm: { label: 'Apple Silicon only (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}-arm64.dmg`, mb: 134 },
+  macIntel: { label: 'Intel only (.dmg)', href: `${STORE}Crack%20The%20Campus-${APP_VERSION}.dmg`, mb: 142 },
+  linuxX64: { label: 'Linux x64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_amd64.deb`, mb: 102 },
+  linuxArm: { label: 'Linux ARM64 (.deb)', href: `${STORE}crackthecampus_${LINUX_VERSION}_arm64.deb`, mb: 97 },
 };
 /** Social profiles in the footer. LinkedIn and Instagram default to our profiles; YouTube shows only when its env var is set. */
 export const SOCIAL: { label: string; icon: string; href: string }[] = [
