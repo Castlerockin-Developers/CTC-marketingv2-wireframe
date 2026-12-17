@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SITE_URL, EMAIL } from '@/content/site';
@@ -30,6 +31,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           address: { '@type': 'PostalAddress', streetAddress: 'Ground Floor, ThiDiff Tech Park, Singasandra', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560068', addressCountry: 'IN' } }} />
         {children}
         <Motion />
+        {/* Microsoft Clarity. id must not be "clarity": the element would become window.clarity and break the tag */}
+        <Script id="ms-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zstnpa6n2l");`}
+        </Script>
+        <Script src="https://analytics.ahrefs.com/analytics.js" data-key="K60MzEtcGcHolLyj6XCZIg" strategy="afterInteractive" />
       </body>
     </html>
   );
