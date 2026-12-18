@@ -46,7 +46,7 @@ function Tabs({ aud, variant }: { aud: string; variant: Variant }) {
     <nav aria-label="Who are you?" className="flex items-end gap-0.5">
       {AUD.map(([k, t, ic]) => (
         <a key={k} href={`#${k}`} aria-current={k === aud ? 'true' : undefined} draggable={false}
-          className={`relative -mb-px flex min-h-11 items-center gap-2 rounded-t-[10px] border border-b-0 px-4 text-[13px] font-medium !no-underline transition-colors duration-150 [&_svg]:h-3.5 [&_svg]:w-3.5 m:px-2.5 m:[&_svg]:hidden ${
+          className={`relative -mb-px flex min-h-11 items-center gap-2 rounded-t-[10px] border border-b-0 px-4 text-[13px] font-medium !no-underline transition-colors duration-150 [&_svg]:h-3.5 [&_svg]:w-3.5 t:px-2.5 t:[&_svg]:hidden ${
             k === aud ? 'border-line bg-white !text-ink' : 'border-transparent !text-body/70 hover:bg-white/60 hover:!text-ink'}`}>
           <Icon name={ic} />{t}
         </a>
@@ -136,9 +136,9 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
   if (variant === 'window') return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
       <div className={`${BOX} min-h-[min(84vh,780px)] bg-[#F4F2FC] ring-1 ring-inset ring-tint m:flex-col`}>
-        <div className="relative z-[1] flex w-[58%] flex-none t:w-[66%] flex-col justify-center py-16 pl-12 pr-8 t:pl-8 m:w-full m:px-5 m:py-8">
+        <div className="relative z-[1] flex w-[58%] flex-none flex-col justify-center py-16 pl-12 pr-8 t:pl-8 m:w-full m:px-5 m:py-8">
           <Editable as="h1" id={aud + '-h1'} data-blur className="text-balance font-head text-[clamp(30px,3.1vw,48px)] font-bold leading-[1.03] tracking-[-.03em] text-ink">{h1[0]} {h1[1]}</Editable>
-          <Editable id={aud + '-lead'} className="mt-6 text-balance text-[18px] leading-[28px] text-body">{lead}</Editable>
+          <Editable id={aud + '-lead'} className="mt-6 text-balance text-[18px] leading-[28px] text-body t:text-[16px] t:leading-[26px]">{lead}</Editable>
           <div className={CTA_ROW}><Pill href={cta[1]}>{cta[0]}</Pill><TextLink href={link[1]}>{link[0]}</TextLink></div>
         </div>
         {/* the window runs off the right and bottom edges: it reads as the product itself, not a picture of it */}
@@ -474,7 +474,7 @@ function Institutions({ variant }: { variant?: Variant }) {
   return (
     <>
       <Hero aud="institutions" variant={variant} url="admin.crackthecampus.com/readiness" screen={<div className="bg-alt p-8 m:p-4"><DashWin /></div>} art="/images/art/students.webp" pos="50% 50%" h1={['See every student’s readiness', 'before the recruiter does.']}
-        lead="Run proctored placement exams and see readiness by student, batch and department in one dashboard, built for placement officers."
+        lead="Run proctored placement exams and track readiness by student, batch and department in one dashboard."
         cta={['Book a 20-minute demo', ROUTES.demo]} link={['See the admin suite', '#suite']} />
 
       <Sec>
