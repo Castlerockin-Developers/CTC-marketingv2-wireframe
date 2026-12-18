@@ -136,7 +136,7 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
   if (variant === 'window') return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
       <div className={`${BOX} min-h-[min(84vh,780px)] bg-[#F4F2FC] ring-1 ring-inset ring-tint m:flex-col`}>
-        <div className="relative z-[1] flex w-[58%] flex-none flex-col justify-center py-16 pl-12 pr-8 t:pl-8 m:w-full m:px-5 m:py-8">
+        <div className="relative z-[1] flex w-[58%] flex-none t:w-[66%] flex-col justify-center py-16 pl-12 pr-8 t:pl-8 m:w-full m:px-5 m:py-8">
           <Editable as="h1" id={aud + '-h1'} data-blur className="text-balance font-head text-[clamp(30px,3.1vw,48px)] font-bold leading-[1.03] tracking-[-.03em] text-ink">{h1[0]} {h1[1]}</Editable>
           <Editable id={aud + '-lead'} className="mt-6 text-balance text-[18px] leading-[28px] text-body">{lead}</Editable>
           <div className={CTA_ROW}><Pill href={cta[1]}>{cta[0]}</Pill><TextLink href={link[1]}>{link[0]}</TextLink></div>
