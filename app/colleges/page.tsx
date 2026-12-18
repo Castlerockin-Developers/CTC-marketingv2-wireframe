@@ -128,7 +128,7 @@ export default function Colleges() {
         <Band h="See your students’ readiness before the next drive." p="A 20-minute demo with your own use case. No commitment." cta={<Btn href="#demo">Book a demo</Btn>} cta2={<Link href={ROUTES.contact}>Talk to our team</Link>} />
       </Main>
       <Footer />
-      <StickyCta title="20-minute demo" sub="Free, no commitment" cta="Book a demo" href="#demo" />
+      <StickyCta cta="Book a demo" href="#demo" />
     </>
   );
 }

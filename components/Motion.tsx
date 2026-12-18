@@ -66,8 +66,17 @@ export default function Motion() {
         gsap.from(bar, { scaleX: 0, transformOrigin: 'left center', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: bar, start: 'top 92%', once: true } });
       });
     });
-    // Fonts and images change layout after load; re-measure trigger positions.
+    // Fonts, images and late content change page height after the triggers measure; re-measure (debounced) whenever it does,
+    // or scroll-linked UI like the home JourneyBar lights the wrong section.
+    let t = 0, h = document.body.offsetHeight;
+    const ro = new ResizeObserver(() => {
+      if (document.body.offsetHeight === h) return;
+      h = document.body.offsetHeight;
+      clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => { ro.disconnect(); clearTimeout(t); };
   }, { dependencies: [path], revertOnUpdate: true });
 
   return null;

@@ -31,7 +31,7 @@ export default async function Guides() {
         <Band h="Practice what you read." p="Free company-wise practice, mock tests and your CTC Score." cta={<Btn href={SIGNUP_URL}>Start practicing free</Btn>} cta2={<Link href="#nl-email">Get new guides by email</Link>} />
       </Main>
       <Footer />
-      <StickyCta title="Free forever plan" sub="No credit card" cta="Start practicing free" href={SIGNUP_URL} />
+      <StickyCta cta="Start practicing free" href={SIGNUP_URL} />
     </>
   );
 }

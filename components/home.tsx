@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ROUTES } from '@/content/routes';
+import { Icon } from './ui';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,10 +96,10 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
         ))}
       </div>
       <div className="relative overflow-hidden rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5FF_0%,transparent_55%),radial-gradient(80%_110%_at_100%_100%,#BFE3FF_0%,transparent_60%),linear-gradient(135deg,#EEF0FF,#F4F8FF)]">
-        <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto nav:aspect-[16/10] m:aspect-auto m:min-h-[320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto nav:aspect-[16/10] m:aspect-auto m:min-h-[320px] m:has-[[data-shot]]:min-h-0">
           {tabs.map((t, i) => (
             <div key={t.title} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`}
-              className={`[grid-area:1/1] flex items-center justify-center p-10 has-[[data-shot]]:p-3 transition-[opacity,transform,filter] duration-700 ease-snap m:p-5 m:has-[[data-shot]]:p-2 ${i === cur ? 'opacity-100 scale-100 blur-0' : 'pointer-events-none opacity-0 scale-[.98] blur-[6px]'}`}
+              className={`[grid-area:1/1] flex items-center justify-center p-10 has-[[data-shot]]:p-3 transition-[opacity,transform,filter] duration-700 ease-snap m:p-5 m:has-[[data-shot]]:p-4 ${i === cur ? 'opacity-100 scale-100 blur-0' : 'pointer-events-none opacity-0 scale-[.98] blur-[6px]'}`}
               inert={i !== cur}>
               <div className="w-full max-w-[440px] has-[[data-shot]]:max-w-none drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]">{t.visual}</div>
             </div>
@@ -119,7 +120,9 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
       const sec = document.getElementById(id);
       if (!fill || !sec || !link) return;
       ScrollTrigger.create({
-        trigger: sec, start: 'top 60%', end: 'bottom 60%',
+        // fixed line just below the sticky bars (a tab click lands a section's top at ~224px: scroll-mt-36 + Lenis offset 80),
+        // so the lit tab is the section being read, at any viewport height
+        trigger: sec, start: 'top 240px', end: 'bottom 240px',
         onUpdate: (s) => { fill.style.transform = `scaleX(${s.progress})`; },
         onToggle: (s) => {
           link.toggleAttribute('data-on', s.isActive);
@@ -143,5 +146,61 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
         ))}
       </ol>
     </nav>
+  );
+}
+
+/* ---------- Student video testimonials: tall poster cards, Watch opens one shared player in a native <dialog> ---------- */
+type Story = { name: string; college: string; company: string; headline: string; sub: string; video: string; poster: string; pos: string; captions?: string };
+export function VideoStories({ items, companies }: { items: Story[]; companies: Co[] }) {
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [cur, setCur] = useState<Story | null>(null);
+  const row = useRef<HTMLUListElement>(null);
+  const open = (s: Story) => { setCur(s); dlg.current?.showModal(); };
+  // one card width per click; smooth unless the user prefers reduced motion
+  const step = (dir: 1 | -1) => { const r = row.current, li = r?.firstElementChild as HTMLElement | null; if (r && li) r.scrollBy({ left: dir * (li.offsetWidth + 20), behavior: calm() ? 'auto' : 'smooth' }); };
+  const ARW = 'flex h-11 w-11 items-center justify-center rounded-full border border-line bg-s1 text-ink transition-colors duration-fast hover:bg-alt [&_svg]:h-5 [&_svg]:w-5';
+  return (
+    <>
+      <div className="mt-8 flex justify-end gap-3 m:hidden">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous stories" className={ARW}><span className="rotate-180"><Icon name="arrow" /></span></button>
+        <button type="button" onClick={() => step(1)} aria-label="Next stories" className={ARW}><Icon name="arrow" /></button>
+      </div>
+      {/* one swipe row at every width, scrollbar hidden; bleeds to the screen edge but stays inside the page width */}
+      <ul ref={row} className="-mx-mar mt-6 flex list-none snap-x snap-mandatory scroll-px-mar gap-5 overflow-x-auto px-mar [scrollbar-width:none] t:gap-4 [&::-webkit-scrollbar]:hidden" data-reveal="">
+        {items.map((s) => {
+          const co = companies.find((c) => c.slug === s.company);
+          return (
+            <li key={s.name} className="relative isolate flex aspect-[9/14] w-[265px] flex-none snap-start flex-col justify-between overflow-hidden rounded-[24px] bg-ink p-6 text-white t:w-[calc((100vw-80px)/3.3)] t:p-5 m:w-[78%]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export; poster is pre-compressed site art */}
+              <img src={s.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" style={{ objectPosition: s.pos }} />
+              <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,16,48,.45),rgba(8,16,48,0)_22%,rgba(8,16,48,.55)_45%,rgba(8,16,48,.92)_70%,rgba(8,16,48,.96))]" />
+              {co && <span className="flex h-8 items-center"><Logo c={co} alt={`Placed at ${co.name}`} className="brightness-0 invert" /></span>}
+              <div className="[text-shadow:0_1px_12px_rgba(8,16,48,.6)]">
+                <p className="text-balance font-head text-[24px] font-medium leading-[1.15] tracking-[-.02em] t:text-[22px]">{s.headline}</p>
+                <p className="mt-3 text-[14px] leading-[21px] text-white/95">{s.sub}</p>
+                <p className="mt-1 text-[13px] text-white/80">{s.name}, {s.college}</p>
+                {/* stretched button: the whole card is the tap target */}
+                <button type="button" onClick={() => open(s)} aria-label={`Watch ${s.name}’s story`}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white [text-shadow:none] px-5 text-[15px] font-medium text-ink transition-transform duration-fast after:absolute after:inset-0 after:content-[''] hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:h-4 [&_svg]:w-4">
+                  <Icon name="play" />Watch
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <dialog ref={dlg} onClose={() => setCur(null)} onClick={(e) => e.target === dlg.current && dlg.current.close()} aria-label={cur ? `${cur.name}’s story` : 'Student story'}
+        className="m-auto w-[min(92vw,440px)] overflow-visible rounded-[24px] bg-transparent p-0 backdrop:bg-[rgba(8,16,48,.8)] backdrop:backdrop-blur-sm">
+        {cur && (
+          <div className="relative">
+            {/* unmounts on close, which stops playback */}
+            <video src={cur.video} poster={cur.poster} controls autoPlay playsInline className="block aspect-[9/14] max-h-[85vh] w-full rounded-[24px] bg-black object-cover">
+              {cur.captions && <track kind="captions" src={cur.captions} srcLang="en" label="English" default />}
+            </video>
+            <button type="button" onClick={() => dlg.current?.close()} aria-label="Close video" className="absolute -top-3 -right-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-2 [&_svg]:h-5 [&_svg]:w-5"><Icon name="x" /></button>
+          </div>
+        )}
+      </dialog>
+    </>
   );
 }

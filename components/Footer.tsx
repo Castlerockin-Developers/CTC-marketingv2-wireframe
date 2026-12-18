@@ -42,9 +42,6 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
     <>
       <footer className="bg-l50 border-t border-l200 pt-[72px] pb-8 text-l700 text-[15px] leading-6 m:pt-10 m:pb-6">
         <div className={tw.wrap}>
-          <div className="hidden m:grid m:grid-cols-[repeat(1,1fr)] m:gap-2 m:mb-8 [&_a]:!text-l950 [&_a]:bg-s1 m:[&_a]:flex m:[&_a]:flex-col m:[&_a]:items-center m:[&_a]:justify-center m:[&_a]:gap-1.5 m:[&_a]:min-h-16 m:[&_a]:border m:[&_a]:!border-l200 m:[&_a]:rounded-xl m:[&_a]:!no-underline m:[&_a]:text-[14px] m:[&_a]:font-semibold [&_svg]:!text-l700 m:[&_svg]:w-5 m:[&_svg]:h-5">
-            <a href={`mailto:${EMAIL}`}><Icon name="mail" />Email</a>
-          </div>
           <div className="grid grid-cols-[4fr_8fr] gap-16 pb-12 border-b !border-l200 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:grid-cols-[minmax(0,1fr)] m:gap-8 m:pb-2 m:border-b-0">
             <div>
               <Link className={`${tw.logo} mr-4 m:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>
@@ -65,8 +62,9 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
           </div>
           <div className="grid grid-cols-[5fr_4fr_3fr] gap-8 py-8 border-b border-l200 m:grid-cols-[minmax(0,1fr)] m:gap-5 [&_b]:text-l950 [&_b]:font-semibold [&_b]:block [&_b]:mb-1.5 [&_b]:text-[14px] [&_a]:!text-linkc">
             <div><b>Crack The Campus</b>{ADDRESS_LONG}</div>
-            <div className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
-              <b>Email</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Student support: <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
+            <div className="[&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:w-fit">
+              <b>Email</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <b className="mt-3">Student support</b><a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
             </div>
             {SOCIAL.length > 0 && (
               <div>

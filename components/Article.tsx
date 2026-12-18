@@ -14,10 +14,13 @@ import { ROUTES } from '@/content/routes';
 
 // Guide article template (same layout as the first guide): header, cover, sticky table of contents,
 // prose body, FAQ, author box, related guides and a closing band.
+/** Guide writer from Sanity; guides without one show the team. */
+export type Author = { name: string; role?: string; bio?: string; photo?: string; linkedin?: string };
+
 export type ArticleProps = {
   slug: string; title: string; desc: string; cat: string; read: string;
   cover?: { src: string; alt: string }; toc: [string, string][]; faq: Faq[];
-  cta: { h: string; p: string; btn: [string, string] }; children: ReactNode;
+  cta: { h: string; p: string; btn: [string, string] }; children: ReactNode; author?: Author;
   /** Last updated, YYYY-MM-DD. */ updated?: string;
 };
 
@@ -28,14 +31,21 @@ export const CtaBox = ({ h, p, btn }: ArticleProps['cta']) => (
   </aside>
 );
 
-export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, children, updated = '2026-11-26', related }: ArticleProps & { related: Guide[] }) {
+/** Photo, or initials when an author has none yet. */
+const Avatar = ({ a, size }: { a: Author; size: number }) => a.photo
+  // eslint-disable-next-line @next/next/no-img-element -- static export; Sanity's CDN crops and sizes it
+  ? <img className="flex-none rounded-full object-cover" src={`${a.photo}?w=${size * 2}&h=${size * 2}&fit=crop&auto=format`} alt="" width={size} height={size} />
+  : <span aria-hidden className="flex flex-none items-center justify-center rounded-full bg-l100 font-semibold text-l800" style={{ width: size, height: size, fontSize: size * 0.38 }}>{a.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>;
+
+export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, children, updated = '2026-11-26', related, author }: ArticleProps & { related: Guide[] }) {
   const url = `${SITE_URL}/guides/${slug}/`;
+  const a: Author = author ?? { name: AUTHOR.name, role: AUTHOR.role };
   return (
     <>
       <Header progress />
       <JsonLd data={[
         { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, mainEntityOfPage: url, dateModified: updated,
-          author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role }, publisher: { '@type': 'Organization', name: 'Crack The Campus', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } } },
+          author: author ? { '@type': 'Person', name: a.name, jobTitle: a.role, ...(a.linkedin && { sameAs: [a.linkedin] }) } : { '@type': 'Organization', name: a.name }, publisher: { '@type': 'Organization', name: 'Crack The Campus', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ]} />
       <Main>
@@ -45,7 +55,7 @@ export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, ch
             <span className={`${tw.badge} ${tw.bV}`}>{cat}</span>
             <h1 className={`${tw.h1} mt-4`}>{title}</h1>
             <p className={`${tw.lead} mt-4 max-w-[680px]`}>{desc}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-tx3"><span><b className="font-medium text-ink">{AUTHOR.name}</b>, {AUTHOR.role}</span><span>Updated {fmtDate(updated)}</span><span>{read}</span></div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-tx3"><span className="flex items-center gap-2">{author && <Avatar a={a} size={28} />}<span><b className="font-medium text-ink">{a.name}</b>{a.role && `, ${a.role}`}</span></span><span>Updated {fmtDate(updated)}</span><span>{read}</span></div>
             {cover && <Frame className="mt-10" src={cover.src} eager alt={cover.alt} ratio="16/9" />}
           </div></div>
         </section>
@@ -70,12 +80,15 @@ export function Article({ slug, title, desc, cat, read, cover, toc, faq, cta, ch
               </div>
               <p className="mt-6"><Link href={ROUTES.contact}>Ask us anything</Link></p>
             </section>
-            <section className="block rounded-[20px] border border-line bg-s1 p-8 m:px-5 m:py-6" aria-labelledby="about-author">
-              <h2 className={`${tw.h3} mb-5 border-b border-line pb-5`} id="about-author">About the author</h2>
-              <p className="text-[15px] text-muted">{AUTHOR.role}</p>
-              <p className="font-head text-[24px] font-bold text-ink">{AUTHOR.name}</p>
-              <p className="max-w-[60ch] text-[17px] leading-[1.6] text-body">{AUTHOR.bio}</p>
-              <p className={`${tw.cap} mt-3`}>Reviewed by {AUTHOR.reviewer}. Updated {fmtDate(updated)}.</p>
+            {/* ! overrides the prose h2 size and margin */}
+            <section className="!mt-12 flex items-start gap-4 border-t border-line pt-6" aria-labelledby="about-author">
+              {author && <Avatar a={a} size={56} />}
+              <div>
+                <h2 className="!mt-0 !font-body !text-[16px] !leading-6 !tracking-normal font-semibold" id="about-author">{author ? `Written by ${a.name}` : `Written and reviewed by the ${a.name}`}</h2>
+                {author && a.role && <p className="!mt-0 text-[15px] leading-6 text-tx2">{a.role}</p>}
+                {author && a.bio && <p className="!mt-2 max-w-[60ch] text-[15px] leading-6 text-tx2">{a.bio}</p>}
+                <p className="!mt-2 text-[14px] leading-6 text-tx3">Updated {fmtDate(updated)}{author && a.linkedin && <a className="ml-4" href={a.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}</p>
+              </div>
             </section>
           </article>
         </div></div></section>

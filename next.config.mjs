@@ -18,6 +18,8 @@ const staticExport = !process.env.NEXT_PRIVATE_STANDALONE;
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(staticExport ? { output: 'export' } : {}),
+  // page.dev.tsx routes (e.g. /home-v2/) exist only in `next dev`; production builds never see them
+  pageExtensions: process.env.NODE_ENV === 'production' ? ['tsx', 'ts', 'jsx', 'js'] : ['dev.tsx', 'tsx', 'ts', 'jsx', 'js'],
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,

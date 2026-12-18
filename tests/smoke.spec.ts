@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const paths = ['/', '/pricing/', '/colleges/', '/about/', '/contact/', '/prep/infosys/', '/ai-interviewer/', '/download/', '/download/releases/', '/aptitude/', '/contests/', '/contests/code-nova-3/'];
+const paths = ['/', '/home-v2/', '/home-v3/', '/home-v4/', '/home-v5/', '/pricing/', '/colleges/', '/about/', '/contact/', '/prep/infosys/', '/ai-interviewer/', '/download/', '/download/releases/', '/aptitude/', '/contests/', '/contests/code-nova-3/'];
 
 for (const path of paths) {
   test(`${path} loads without errors`, async ({ page }, info) => {
@@ -38,4 +38,20 @@ test('home h2 headings fit in two lines', async ({ page }) => {
     return { t: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) };
   }).filter((h) => h.lines > 2));
   expect(long).toEqual([]);
+});
+
+// dev-only draft: the hero tabs swap the whole page by URL hash, and Back returns to the previous audience
+test('home-v2 audience tabs switch the page', async ({ page }) => {
+  await page.goto('/home-v2/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toHaveCount(1);
+  await page.getByRole('navigation', { name: 'Who are you?' }).getByRole('link', { name: 'Companies' }).click();
+  await expect(page).toHaveURL(/#companies$/);
+  await expect(page.locator('h1')).toContainText('Hire freshers');
+  await page.getByRole('navigation', { name: 'Who are you?' }).getByRole('link', { name: 'Institutions' }).click();
+  await expect(page.locator('h1')).toContainText('readiness');
+  await page.goBack();
+  await expect(page.locator('h1')).toContainText('Hire freshers');
+  await page.goto('/home-v2/#institutions', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1')).toContainText('readiness');
+  await expect(page.locator('h1')).toHaveCount(1);
 });

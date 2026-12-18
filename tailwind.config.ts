@@ -36,8 +36,10 @@ export default {
       keyframes: {
         enter: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'none' } },
         pop: { from: { opacity: '0', transform: 'scale(.97)' }, to: { opacity: '1', transform: 'none' } },
+        drift: { to: { transform: 'translate(80px,60px) scale(1.15)' } }, // wave hero glow blobs
+        pan: { from: { backgroundPosition: '0% 0%' }, to: { backgroundPosition: '100% 100%' } }, // wave hero gradient drifting under the curves
       },
-      animation: { enter: 'enter .6s var(--ease) both', pop: 'pop var(--t-med) var(--ease)' },
+      animation: { enter: 'enter .6s var(--ease) both', pop: 'pop var(--t-med) var(--ease)', drift: 'drift 16s ease-in-out infinite alternate', pan: 'pan 18s ease-in-out infinite alternate' },
     },
   },
 } satisfies Config;

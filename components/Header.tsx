@@ -165,8 +165,6 @@ function MobileMenu({ isCol, onClose }: { isCol: boolean; onClose: () => void })
             <button className={tw.iconBtn} type="button" aria-label="Close menu" onClick={onClose}><Icon name="x" /></button>
           </div>
           <div className="flex-1 overflow-auto p-5 overscroll-contain">
-            <Link className={btn('p', { blk: true })} data-btn="p" href={isCol ? ROUTES.demo : SIGNUP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practicing free'}</Link>
-            <div style={{ height: 12 }} />
             {acc('For students', STUDENT_NAV)}
             {acc('For colleges', COLLEGE_NAV, <li><Link href={ROUTES.demo} onClick={onClose}><b>Book a demo</b></Link></li>)}
             <Link className={`${MROW} border-b border-l200`} href={ROUTES.pricing} onClick={onClose}>Pricing<Icon name="arrow" /></Link>
@@ -175,7 +173,9 @@ function MobileMenu({ isCol, onClose }: { isCol: boolean; onClose: () => void })
             <a className={`${MROW} border-b border-l200`} href={LOGIN_URL}>Student login<Icon name="arrow" /></a>
             <a className={`${MROW} border-b border-l200`} href={COLLEGE_LOGIN_URL}>College login<Icon name="arrow" /></a>
           </div>
-          <div className="pt-4 px-5 pb-6 border-t border-l200 text-[14px] text-l700">Need help? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+          <div className="pt-4 px-5 pb-[calc(24px+env(safe-area-inset-bottom))] border-t border-l200 text-[14px] text-l700">
+            <Link className={`${btn('p', { blk: true })} mb-3`} data-btn="p" href={isCol ? ROUTES.demo : SIGNUP_URL} onClick={onClose}>{isCol ? 'Book a demo' : 'Start practicing free'}</Link>
+            Need help? <a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
         </div>
       </div>
     </div>,

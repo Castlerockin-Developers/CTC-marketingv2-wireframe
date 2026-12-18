@@ -3,24 +3,23 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Frame, Icon } from './ui';
 import { btn, INP, SITE, tw } from './tw';
-import { POST_SLUG, type Guide } from '@/content/site';
-import { AUTHOR } from '@/content/dummy';
+import type { Guide } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
 const CATS = ['All', 'Company guides', 'Aptitude', 'Coding', 'Interviews', 'Resume', 'Assessments', 'For colleges'];
-const FEATURED = { title: 'How to prepare for campus placement: a step-by-step plan', summary: 'A step-by-step plan for campus placements: aptitude, coding, company tests, resume and interviews, by year of study.', cats: ['Company guides', 'Assessments'] };
 
-const Cover = ({ g }: { g: Guide }) => <Frame className="!border-0 !rounded-none" src={g.cover ?? `/images/guides/${g.slug}.jpg`} alt={g.alt} ratio="16/9" />;
+// Covers are product screenshots, cropped to their top-left where the screen title sits. Solid border = written guide, dashed = coming soon.
+const Cover = ({ g, className = '' }: { g: Guide; className?: string }) => <Frame className={`!rounded-none !border-0 !border-b border-l200 [&_img]:object-left-top ${className}`} src={g.cover ?? `/images/guides/${g.slug}.jpg`} alt={g.alt} ratio="16/9" />;
 
 export function PostCard({ g }: { g: Guide }) {
-  // written guides link to their article; `planned` ones show "Coming soon" until they're written
   return (
-    <article className={`${tw.card} ${g.planned ? tw.cardBd : tw.cardI} p-0 overflow-hidden`}>
-      <Cover g={g} />
-      <div className="pt-5 px-6 pb-6 flex flex-col gap-2.5 flex-1">
-        <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bV}`}>{g.cat}</span>{g.planned && <span className={`${tw.badge} ${tw.bWarn}`}>Coming soon</span>}</div>
-        <h3 className="font-head text-[20px] leading-7 text-tx !mb-0">{g.planned ? g.title : <Link className={`!text-tx !no-underline ${tw.stretch}`} href={ROUTES.guide(g.slug)}>{g.title}</Link>}</h3><p>{g.summary}</p>
-        <p className="!text-[14px] !text-tx3 mt-auto">{AUTHOR.name}, {g.read}</p>
+    <article className={`relative flex flex-col overflow-hidden rounded-xl border transition-colors duration-fast ${g.planned ? 'border-dashed border-l200' : 'border-l200 bg-s1 hover:border-act focus-within:border-act'}`}>
+      <Cover g={g} className={g.planned ? 'opacity-60' : ''} />
+      <div className="flex flex-1 flex-col p-6">
+      <div className="flex items-baseline justify-between gap-3 text-[14px]"><span className="font-semibold text-l800">{g.cat}</span><span className="tabular-nums text-tx3">{g.read}</span></div>
+      <h3 className={`mt-3 font-head text-[20px] leading-7 ${g.planned ? 'text-tx2' : 'text-tx'}`}>{g.planned ? g.title : <Link className={`!text-tx !no-underline ${tw.stretch}`} href={ROUTES.guide(g.slug)}>{g.title}</Link>}</h3>
+      <p className="mt-2 text-[15px] leading-6 text-tx2">{g.summary}</p>
+      <p className="mt-auto pt-5 text-[14px] font-semibold">{g.planned ? <span className="text-tx3">Coming soon</span> : <span className="text-link">Read guide</span>}</p>
       </div>
     </article>
   );
@@ -30,13 +29,14 @@ export function GuideList({ guides }: { guides: Guide[] }) {
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
   const match = (text: string, cats: string[]) => (cat === 'All' || cats.includes(cat)) && (!q || text.toLowerCase().includes(q.toLowerCase()));
-  const shown = guides.filter((g) => match(g.title + g.summary, [g.cat]));
-  const featShown = match(FEATURED.title + FEATURED.summary, FEATURED.cats);
+  const feat = guides.find((g) => g.featured && !g.planned);
+  const shown = guides.filter((g) => g !== feat && match(g.title + g.summary, [g.cat]));
+  const featShown = feat && match(feat.title + feat.summary, [feat.cat]);
   const n = shown.length + (featShown ? 1 : 0);
 
   return (
     <>
-      <form className="relative max-w-[560px] mt-8 mx-auto [&_svg]:absolute [&_svg]:left-4 [&_svg]:top-1/2 [&_svg]:-translate-y-1/2 [&_svg]:w-5 [&_svg]:h-5 [&_svg]:text-tx3" role="search" onSubmit={(e) => e.preventDefault()} style={{ marginTop: -16, marginBottom: 32 }}>
+      <form className="relative max-w-[560px] mt-8 mx-auto [&_svg]:absolute [&_svg]:left-4 [&_svg]:top-1/2 [&_svg]:-translate-y-1/2 [&_svg]:w-5 [&_svg]:h-5 [&_svg]:text-tx3" role="search" onSubmit={(e) => e.preventDefault()} style={{ marginBottom: 32 }}>
         <label className={tw.sr} htmlFor="gsearch">Search guides</label><Icon name="search" />
         <input className={`${INP} border-l500 pl-12 pr-3.5 !min-h-14 !rounded-[14px]`} id="gsearch" type="search" placeholder="Search guides: Infosys, aptitude, resume…" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
@@ -45,20 +45,20 @@ export function GuideList({ guides }: { guides: Guide[] }) {
       </div>
       <p className={`${tw.cap} text-center`} style={{ marginTop: 12 }} aria-live="polite">{cat === 'All' && !q ? '' : `${n} guide${n === 1 ? '' : 's'} shown`}</p>
       {featShown && (
-        <article className="grid grid-cols-[7fr_5fr] gap-0 bg-s1 border border-l200 rounded-[20px] overflow-hidden m:grid-cols-[minmax(0,1fr)] m:rounded-2xl" style={{ marginTop: 32 }}>
-          <Frame className="!border-0 !rounded-none !min-h-[360px] m:!min-h-[200px]" src={`/images/guides/${POST_SLUG}.jpg`} alt="Study desk by a window at sunrise with a desk calendar, clock, mock test sheets and an interview preparation notebook" />
-          <div className="p-10 flex flex-col justify-center gap-3.5 m:p-6">
-            <div className={tw.row} style={{ gap: 8 }}><span className={`${tw.badge} ${tw.bGold}`}>Featured</span>{FEATURED.cats.map((c) => <span className={`${tw.badge} ${tw.bV}`} key={c}>{c}</span>)}</div>
-            <h2 className={tw.h3}>{FEATURED.title}</h2><p className={tw.sm}>{FEATURED.summary}</p>
-            <p className={tw.cap}>{AUTHOR.name}, updated {AUTHOR.updated}, 8 min read</p>
-            <div><Link className={btn('s')} data-btn="s" href={ROUTES.guide(POST_SLUG)}>Read the guide</Link></div>
+        <article className="relative mt-8 grid grid-cols-[7fr_5fr] overflow-hidden rounded-xl border border-l200 bg-s1 transition-colors duration-fast hover:border-act focus-within:border-act m:grid-cols-[minmax(0,1fr)]">
+          <Frame className="!h-full !min-h-[320px] !rounded-none !border-0 [&_img]:object-left-top m:!min-h-[200px]" src={feat.cover ?? `/images/guides/${feat.slug}.jpg`} alt={feat.alt} ratio="auto" />
+          <div className="flex flex-col justify-center gap-6 p-10 m:p-6"><div>
+            <p className="flex flex-wrap gap-x-4 text-[14px]"><span className="font-semibold text-act">Start here</span><span className="font-semibold text-l800">{feat.cat}</span><span className="tabular-nums text-tx3">{feat.read}</span></p>
+            <h2 className="mt-3 font-head text-[28px] font-bold leading-[36px] tracking-[-.015em] text-ink m:text-[24px] m:leading-[32px]">{feat.title}</h2>
+            <p className="mt-3 text-[17px] leading-7 text-tx2">{feat.summary}</p>
           </div>
+          <div><Link className={`${btn('p')} ${tw.stretch}`} data-btn="p" href={ROUTES.guide(feat.slug)}>Read the guide</Link></div></div>
         </article>
       )}
       <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids" style={{ marginTop: 32 }}>
         {shown.slice(0, 2).map((g) => <PostCard key={g.slug} g={g} />)}
         {cat === 'All' && !q && (
-          <article className={`${tw.card} p-6 ${tw.cardI} bg-[linear-gradient(160deg,var(--tint),var(--tint2))] !border-tint2 text-l900 [&_h3]:text-l950 [&_p]:!text-l900`}>
+          <article className="flex flex-col rounded-xl border border-tint2 bg-tint p-6 text-l900 [&_h3]:text-l950 [&_p]:mt-2 [&_p]:text-[15px] [&_p]:leading-6">
             <span className={`${tw.ic} ${tw.icGold}`}><Icon name="target" /></span><h3 className={tw.h3s}>Try 10 free company-style questions</h3>
             <p>Pick Infosys, Wipro or Capgemini and see your score in 15 minutes. No sign-up needed to start.</p>
             <div style={{ marginTop: 'auto', paddingTop: 20 }}><Link className={btn('p', { blk: true })} data-btn="p" href={`${ROUTES.company('infosys')}#sample`}>Start a free sample test</Link></div>

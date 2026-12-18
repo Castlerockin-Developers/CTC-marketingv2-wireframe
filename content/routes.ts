@@ -2,6 +2,10 @@
  *  Paths end in '/' to match trailingSlash in next.config.mjs. tests/routes.spec.ts checks each one loads. */
 export const ROUTES = {
   home: '/',
+  homeV2: '/home-v2/', // dev-only drafts (page.dev.tsx): 404 in production, never link to them
+  homeV3: '/home-v3/',
+  homeV4: '/home-v4/',
+  homeV5: '/home-v5/',
   students: '/students/',
   prep: '/prep/',
   company: (slug: string) => `/prep/${slug}/`,

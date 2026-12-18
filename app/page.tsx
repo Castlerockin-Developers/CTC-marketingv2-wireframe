@@ -6,12 +6,12 @@ import { StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { Bar, CHECK_LI, CHECKS, DashWin, Icon, InterviewWin, MentorWin, PracticeWin, PrepDeskWin, ScoreCard } from '@/components/ui';
 import { BrandLogo } from '@/components/Logo';
-import { CompanySwap, FeatureTabs, JourneyBar } from '@/components/home';
+import { CompanySwap, FeatureTabs, JourneyBar, VideoStories } from '@/components/home';
 import { tw } from '@/components/tw';
 import { Art, GLOW, H2, Pill, TextLink } from '@/components/brand';
 import { SIGNUP_URL, COMPANIES, NOT_AFFILIATED } from '@/content/site';
 import { getFaqs } from '@/lib/cms';
-import { STATS } from '@/content/dummy';
+import { STATS, VIDEO_STORIES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 
 // Copy follows "CTC Homepage Copy — SEO Version (Same Layout)", H1 replaced by owner (prep + jobs, no company names); one filled button per screen, the rest are text links.
@@ -25,7 +25,7 @@ export const metadata = {
 // banner height follows screen height so small laptops keep room for the content below; focal point sits high so heads stay in frame when it is short
 function ChapterHead({ n, title, art }: { n: string; title: string; art: string }) {
   return (
-    <Art src={art} pos="50% 25%" className="flex min-h-[clamp(320px,45vh,460px)] flex-col justify-end p-12 t:p-10 m:min-h-[360px] m:p-6">
+    <Art src={art} pos="50% 25%" className="flex min-h-[clamp(220px,30vh,300px)] flex-col justify-end p-10 t:p-8 m:min-h-[240px] m:p-6">
       <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,10,40,.6)]">Step {n}</p>
       <h3 data-blur className="mt-2 max-w-[760px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.25)]">{title}</h3>
     </Art>
@@ -33,12 +33,13 @@ function ChapterHead({ n, title, art }: { n: string; title: string; art: string 
 }
 
 /** Section intro for the bento sections (#25, #26): pill, heading, then copy in one column, so nothing floats beside an empty gap. */
-function SectionHead({ pill, h, children }: { pill: ReactNode; h: string; children: ReactNode }) {
+function SectionHead({ pill, h, p, link }: { pill: ReactNode; h: string; p: string; link: [string, string] }) {
   return (
-    <div className="max-w-[720px]">
+    <div>
       {pill}
       <h2 data-blur className={`mt-5 text-balance ${H2}`}>{h}</h2>
-      <div className="mt-5">{children}</div>
+      {/* link ends the sentence so it reads as part of the intro, not a separate CTA row */}
+      <p className="mt-5 max-w-[720px] text-body">{p} <Link href={link[1]} className="group whitespace-nowrap font-bold !text-act !no-underline">{link[0]} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span></Link></p>
     </div>
   );
 }
@@ -82,12 +83,11 @@ export default async function Home() {
             <div className="max-w-[1120px] px-6 pt-[104px] text-center text-white m:pt-14">
               {/* sized to break into two lines from tablet up; phones wrap more */}
               <h1 data-blur className="mt-5 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]"><span className="block">Prepare for placements.</span> <span className="block">Get hired with confidence.</span></h1>
-              <p className="mx-auto mt-6 max-w-[780px] text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.</p>
+              <p className="mx-auto mt-6 max-w-4xl text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.</p>
               <div className="mt-9 flex items-center justify-center gap-6 m:flex-col m:gap-3">
                 <Pill href={SIGNUP_URL} kind="white">Start practicing free</Pill>
                 <TextLink href="#how-it-works" dark>See how it works</TextLink>
               </div>
-              <p className="mt-5 inline-block rounded-full bg-[rgba(10,24,70,.6)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">Works in your browser</p>
             </div>
           </Art>
         </section>
@@ -148,7 +148,7 @@ export default async function Home() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2"><Pill href={SIGNUP_URL}>Start practicing free</Pill><span className="text-[14px] text-muted">Free forever plan · No credit card</span></div>
+                  <Pill href={SIGNUP_URL} className="mt-7">Start practicing free</Pill>
                 </div>
               </div>
             </div>
@@ -209,74 +209,68 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* 6b ---------- AI interviews (copy doc §6): bento of product snippets ---------- */}
-        <section className="py-sec">
+        {/* 6a ---------- student video testimonials (DUMMY data in content/dummy.ts until real videos exist) ---------- */}
+        <section className="pb-sec">
           <div className={tw.wrap}>
-            <SectionHead pill={<p className={SOON}><Icon name="spark" />AI Interviewer</p>} h="Practice interviews with AI">
-                <p className="text-body">The aptitude test is only half the drive. The AI Interviewer runs a mock interview for your role, asks follow-ups and tells you what to improve.</p>
-                {/* copy doc: "[confirm free access]" before launch */}
-                <Pill href={SIGNUP_URL} className="mt-6">Try a free AI mock interview</Pill>
-            </SectionHead>
-            <div className="mt-10 grid grid-cols-[7fr_5fr] gap-6 m:grid-cols-1" data-reveal="">
-              <div className={`row-span-2 flex flex-col overflow-hidden p-10 m:row-span-1 m:p-6 ${GLOW}`}>
+            <h2 data-blur className={`mx-auto max-w-[720px] text-balance text-center ${H2}`}>Hear it from students who got placed</h2>
+            <VideoStories items={VIDEO_STORIES} companies={COMPANIES} />
+          </div>
+        </section>
+
+        {/* 6b ---------- AI interviews (copy doc §6): bento of product snippets ---------- */}
+        <section className="py-16 m:py-12">
+          <div className={tw.wrap}>
+            <SectionHead pill={<p className={SOON}><Icon name="spark" />AI Interviewer</p>} h="Practice interviews with AI"
+              p="The aptitude test is only half the drive. The AI Interviewer runs a mock interview for your role, asks follow-ups and tells you what to improve." link={['See how it works', ROUTES.aiInterviewer]} />
+            <div className="mt-8 grid grid-cols-[7fr_5fr] gap-6 m:grid-cols-1" data-reveal="">
+              <div className={`row-span-2 flex flex-col overflow-hidden p-8 m:row-span-1 m:p-6 ${GLOW}`}>
                 <h3 className={BENTO_H}>Technical interview</h3>
-                <p className="mt-2 max-w-[440px] text-body">Role-based technical interview questions for software engineering and other fresher roles, with follow-ups like a real panel.</p>
-                <div className="mt-auto pt-10 drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]"><InterviewWin /></div>
+                <p className="mt-2 text-body">Role-based technical interview questions for software engineering and other fresher roles, with follow-ups like a real panel.</p>
+                <div className="mt-auto pt-6 drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]"><InterviewWin /></div>
               </div>
-              <div className="flex flex-col rounded-[24px] bg-alt p-8 m:p-6">
+              <div className="flex flex-col rounded-[24px] bg-alt p-7 m:p-6">
                 <h3 className={BENTO_H}>HR interview</h3>
-                <p className="mt-2 text-body">Common HR interview questions such as “Tell me about yourself” and “Why should we hire you?”, practiced until your answers sound natural.</p>
-                <div className="mt-auto pt-5" aria-hidden="true"><div className="flex items-center gap-3 rounded-2xl border border-line bg-s1 px-4 py-3 text-[13px] text-ink">
+                <p className="mt-2 text-body">Common HR questions like “Tell me about yourself”, practiced until your answers sound natural.</p>
+                <div className="mt-auto pt-4" aria-hidden="true"><div className="flex items-center gap-3 rounded-2xl border border-line bg-s1 px-4 py-3 text-[13px] text-ink">
                   <span className="h-2 w-2 flex-none rounded-full bg-err" /><span className="min-w-0 flex-1 truncate">Answering: “Tell me about yourself”</span>
                   <span className="flex h-4 items-end gap-[3px]">{[6, 12, 8, 14, 5].map((h, i) => <i key={i} className="block w-[3px] rounded-full bg-lav" style={{ height: h }} />)}</span><span className="font-mono tabular-nums text-muted">00:48</span>
                 </div></div>
               </div>
-              <div className="rounded-[24px] bg-alt p-8 m:p-6">
+              <div className="rounded-[24px] bg-alt p-7 m:p-6">
                 <div className="flex items-start justify-between gap-3"><h3 className={BENTO_H}>Structured feedback</h3><span className={`${tw.badge} ${tw.bN}`}>Example</span></div>
                 {/* copy doc: evaluation criteria still "[confirm]" */}
                 <p className="mt-2 text-body">A report on content, clarity and communication, showing which answers to rework first.</p>
-                <div className="mt-3" aria-hidden="true">{([['Content', 74], ['Clarity', 81], ['Communication', 63]] as const).map(([k, v]) => <Bar key={k} label={<><span>{k}</span><span className="tabular-nums text-muted">{v}/100</span></>} w={v} />)}</div>
+                <div className="mt-1" aria-hidden="true">{([['Content', 74], ['Clarity', 81], ['Communication', 63]] as const).map(([k, v]) => <Bar key={k} label={<><span>{k}</span><span className="tabular-nums text-muted">{v}/100</span></>} w={v} />)}</div>
               </div>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-              <p className="text-[14px] text-muted">AI feedback helps you prepare. It doesn’t replace a human interviewer or guarantee a selection.</p>
-              <TextLink href={ROUTES.aiInterviewer}>See how AI mock interviews work</TextLink>
             </div>
           </div>
         </section>
 
-        {/* 6c ---------- Learn from industry experts (copy doc §10): compact bento plus an expert strip ---------- */}
-        <section className="bg-alt py-sec">
+        {/* 6c ---------- Learn from industry experts (copy doc §10): compact bento with a become-a-mentor card ---------- */}
+        <section className="bg-alt py-16 m:py-12">
           <div className={tw.wrap}>
-            <SectionHead pill={<p className={`${SOON} !bg-s1`}><Icon name="users" />SME Network</p>} h="Mentoring from people on the job">
-                <p className="text-body">Verified industry experts mentor freshers, set real projects and explain how hiring works in their field.</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><Pill href={ROUTES.mentorship}>Find a mentor</Pill><span className="flex items-center gap-1.5 text-[14px] text-muted [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act"><Icon name="shield" />Every expert is reviewed and verified before their profile goes live.</span></div>
-            </SectionHead>
-            <div className="mt-10 grid grid-cols-2 gap-6 m:grid-cols-1" data-reveal="">
-              <div className={`row-span-2 flex flex-col overflow-hidden p-8 m:row-span-1 m:p-6 ${GLOW}`}>
+            <SectionHead pill={<p className={`${SOON} !bg-s1`}><Icon name="users" />SME Network</p>} h="Mentoring from people on the job"
+              p="Verified industry experts mentor freshers, set real projects and explain how hiring works in their field." link={['Find a mentor', ROUTES.mentorship]} />
+            <div className="mt-8 grid grid-cols-2 gap-6 m:grid-cols-1" data-reveal="">
+              <div className={`row-span-2 flex flex-col overflow-hidden p-7 m:row-span-1 m:p-6 ${GLOW}`}>
                 <h3 className={BENTO_H}>1:1 mentoring</h3>
                 <p className="mt-2 max-w-[460px] text-body">Book a session with a verified expert for interview preparation, career choices or a resume review.</p>
-                <div className="mt-auto pt-8 drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]"><MentorWin /></div>
+                <div className="mt-auto pt-6 drop-shadow-[0_24px_48px_rgba(29,29,31,.14)]"><MentorWin /></div>
               </div>
               <div className="rounded-[24px] bg-s1 p-7 m:p-6">
                 <h3 className={BENTO_H}>Industry projects</h3>
                 <p className="mt-2 text-body">Build projects designed by working professionals, so your fresher resume shows real work, not just marks.</p>
-                <ul className="mt-4 flex list-none flex-wrap gap-2" aria-hidden="true">
+                <ul className="mt-3 flex list-none flex-wrap gap-2" aria-hidden="true">
                   {([['Database schema', true], ['REST API', true], ['Expert code review', false]] as const).map(([t, done]) => (
                     <li key={t} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] [&_svg]:h-4 [&_svg]:w-4 ${done ? 'border-line text-ink [&_svg]:text-act' : 'border-dashed border-line-2 text-muted'}`}><Icon name="checkc" />{t}</li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-[24px] bg-s1 p-7 m:p-6">
-                <h3 className={BENTO_H}>Career guidance</h3>
-                <p className="mt-2 text-body">Hear what different roles involve day to day, and which skills recruiters value most, from people who do them.</p>
-                {/* one line at desktop; scrolls sideways inside the card on narrow screens instead of wrapping */}
-                <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] t:[mask-image:linear-gradient(90deg,#000_80%,transparent)]" aria-hidden="true">{['Software engineer', 'Data analyst', 'QA engineer', 'Cloud engineer'].map((r) => <span key={r} className="flex-none whitespace-nowrap rounded-full bg-alt px-3 py-1 text-[13px] leading-5 text-ink">{r}</span>)}</div>
+              <div className="flex flex-col rounded-[24px] bg-ink p-7 text-white m:p-6">
+                <h3 className={`${BENTO_H} !text-white`}>Are you an industry professional?</h3>
+                <p className="mt-2 text-white/80">Turn your expertise into someone else’s career breakthrough.</p>
+                <div className="mt-auto pt-5"><Pill href={ROUTES.mentorship} kind="white">Become a mentor</Pill></div>
               </div>
-            </div>
-            <div className="mt-6 flex items-center justify-between gap-x-8 gap-y-5 rounded-[24px] bg-ink px-8 py-6 text-white m:flex-col m:items-start m:px-6" data-reveal="">
-              <p className="text-white/75"><b className="font-head text-[19px] font-bold text-white">Are you an industry professional?</b> Turn your expertise into someone else’s career breakthrough.</p>
-              <TextLink href={ROUTES.mentorship} dark className="flex-none">Become a mentor</TextLink>
             </div>
           </div>
         </section>
@@ -293,7 +287,7 @@ export default async function Home() {
                 <ul className={`${CHECKS} mt-7 text-white/90 [&_svg]:!text-lav`}>
                   {['AI-proctored internal exams, run on your schedule', 'Placement readiness reports by batch, department and student', 'Curriculum-linked practice from your own syllabus', 'Contest and mock test results across your whole campus'].map((t) => <li className={CHECK_LI} key={t}><Icon name="checkc" /><span>{t}</span></li>)}
                 </ul>
-                <div className="mt-10 flex flex-wrap items-center gap-6"><Pill href={ROUTES.demo}>Book a 20-minute demo</Pill><TextLink href={ROUTES.colleges} dark>See the admin suite</TextLink></div>
+                <Pill href={ROUTES.demo} className="mt-10">Book a 20-minute demo</Pill>
               </div>
               <div className="relative rounded-[24px] bg-white/[.06] p-8 ring-1 ring-white/10 m:p-4" data-reveal=""><div className="drop-shadow-[0_30px_60px_rgba(0,0,0,.45)]"><DashWin /></div></div>
             </div>
@@ -317,7 +311,7 @@ export default async function Home() {
         </section>
       </Main>
       <Footer disclaim={NOT_AFFILIATED} />
-      <StickyCta title="Free forever plan" sub="No credit card" cta="Start practicing free" href={SIGNUP_URL} />
+      <StickyCta cta="Start practicing free" href={SIGNUP_URL} />
     </>
   );
 }

@@ -12,6 +12,25 @@ export const STATS = { drives: '10,000+', students: '20,000+', contest: '75,000+
 
 export type Quote = { text: string; name: string; meta: string };
 
+/**
+ * DUMMY video testimonials for the homepage. Names, quotes and companies are invented; every card plays the same CC0 sample clip
+ * (MDN "flower.mp4") and its poster is a crop of site art. Replace with real, consented student videos before launch:
+ * video → /videos/<file>.mp4, poster → a still from that video, captions → a .vtt file (needed for deaf and muted viewers).
+ * company is a COMPANIES slug from content/site.ts.
+ */
+export type VideoStory = { name: string; college: string; company: string; headline: string; sub: string; video: string; poster: string; pos: string; captions?: string };
+const MOCK_VIDEO = '/videos/testimonial-mock.mp4';
+export const VIDEO_STORIES: VideoStory[] = [
+  { name: 'Ananya R.', college: 'ECE, 2026 batch', company: 'infosys', headline: '“I’d already sat that test.”', sub: 'The timer and the proctoring felt the same as the mocks.', video: MOCK_VIDEO, poster: '/images/art/students.webp', pos: '31% 50%' },
+  { name: 'Karthik S.', college: 'CSE, 2026 batch', company: 'wipro', headline: '3 offers', sub: 'From one placement season, after six weeks of mocks.', video: MOCK_VIDEO, poster: '/images/art/stories.webp', pos: '39% 50%' },
+  { name: 'Rahul M.', college: 'IT, 2025 batch', company: 'capgemini', headline: '“My score told me when.”', sub: 'He waited for a CTC Score of 8 before applying.', video: MOCK_VIDEO, poster: '/images/art/students.webp', pos: '57% 50%' },
+  { name: 'Divya K.', college: 'EEE, 2026 batch', company: 'ltimindtree', headline: '“No surprises in the interview.”', sub: 'The AI mock interviews covered the HR round she faced.', video: MOCK_VIDEO, poster: '/images/art/stories.webp', pos: '80% 50%' },
+  { name: 'Arjun P.', college: 'Mech, 2026 batch', company: 'hcl', headline: '“Coding was my weak round.”', sub: 'Daily practice sets got him through the HCL coding test.', video: MOCK_VIDEO, poster: '/images/art/students.webp', pos: '45% 50%' },
+  { name: 'Sneha V.', college: 'CSE, 2026 batch', company: 'oracle', headline: '“The aptitude round felt easy.”', sub: 'She had already solved the same patterns in the mocks.', video: MOCK_VIDEO, poster: '/images/art/stories.webp', pos: '62% 50%' },
+  { name: 'Vikram N.', college: 'ECE, 2025 batch', company: 'infosys', headline: '42 practice sets', sub: 'Finished before his Infosys drive, one section at a time.', video: MOCK_VIDEO, poster: '/images/art/students.webp', pos: '90% 50%' },
+  { name: 'Meera J.', college: 'IT, 2026 batch', company: 'wipro', headline: '“I stopped freezing.”', sub: 'Proctored mocks took the fear out of the camera and timer.', video: MOCK_VIDEO, poster: '/images/art/stories.webp', pos: '72% 50%' },
+];
+
 
 
 
@@ -76,3 +95,28 @@ export const CONTESTS: Contest[] = [
       ['3', 'NEH****RI', '[College]', '7.2'],
     ] },
 ];
+
+/**
+ * DUMMY copy for the "Companies" (recruiters) tab of the dev-only /home-v2/ draft. No hiring product or recruiter page exists yet:
+ * every claim below is a placeholder for the owner to confirm or rewrite before any of it reaches a real page.
+ */
+export const HIRING_DRAFT = {
+  cards: [
+    ['Readiness you can verify', 'Every candidate has a CTC Score built from proctored mock tests, not self-reported skills.'],
+    ['Your test, our platform', 'Run your own aptitude and coding rounds in the proctored desktop app, with AI monitoring.'],
+    ['Campuses in one place', 'Reach students across partner colleges without arranging a separate drive at each one.'],
+  ] as [string, string][],
+  checks: ['Shortlist by CTC Score, skills, branch and batch', 'Proctoring reports with every assessment', 'Candidates opt in before you see their profile', 'Results exported to your ATS as CSV'],
+  steps: [
+    ['Share the role', 'Tell us the role, skills and how many freshers you need.', 'Day 1'],
+    ['Get a shortlist', 'We match opted-in students by CTC Score and skills.', 'Week 1'],
+    ['Run your assessment', 'Candidates sit your test in the proctored desktop app.', 'Week 2'],
+    ['Interview and hire', 'Interview the top scorers and make offers.'],
+  ] as ([string, string] | [string, string, string])[],
+  faqs: [
+    ['How is a candidate’s CTC Score calculated?', 'It combines completed prep, practice consistency and verified results from proctored mock tests, on a scale of 0 to 10.'],
+    ['Can we use our own questions?', 'Yes. Upload your aptitude, coding or technical questions and run them under proctoring.'],
+    ['Do students agree to share their data?', 'Yes. Students opt in before recruiters can see their profile or scores.'],
+    ['What does it cost?', 'Pricing depends on the number of roles and assessments. Talk to our team for a quote.'],
+  ] as [string, string][],
+};

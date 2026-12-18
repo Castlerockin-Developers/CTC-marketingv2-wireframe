@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { cache } from 'react';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import { sanityList } from './sanity';
-import { SIGNUP_URL, FAQS, GUIDES, type Faq, type Guide } from '@/content/site';
+import { SIGNUP_URL, FAQS, type Faq, type Guide } from '@/content/site';
 import { CONTESTS, NOVA, RELEASES, type Contest, type Release } from '@/content/dummy';
-import { POSTS, type Post } from '@/content/guides';
+import { CtaBox, type ArticleProps, type Author } from '@/components/Article';
+import { tw } from '@/components/tw';
 
 // Content from Sanity (guides, contests, release notes, FAQs), mapped into the shapes the pages already use.
-// Each getter falls back to content/ when Sanity is not configured or has no documents of that type.
+// Contests, releases and FAQs fall back to content/ when Sanity is not configured; guides live only in Sanity.
 
 /* ---------- Dates: everything is shown in IST ---------- */
 const IST = { timeZone: 'Asia/Kolkata' } as const;
@@ -74,11 +75,13 @@ export async function contestState() {
 }
 
 /* ---------- Guides ---------- */
+export type Post = Omit<ArticleProps, 'children'> & { seoTitle: string; body: React.ReactNode };
 type Span = { _type: string; text?: string };
 type Block = { _type: string; style?: string; children?: Span[] };
+type Cta = { heading?: string; text?: string; buttonLabel?: string; buttonUrl?: string };
 type GuideDoc = {
   slug: string; title: string; seoTitle?: string; summary?: string; category?: string; readMinutes?: number; cover?: string; alt: string;
-  updated: string; comingSoon?: boolean; body?: Block[]; cta?: { heading?: string; text?: string; buttonLabel?: string; buttonUrl?: string }; faq: { question: string; answer: string }[];
+  updated: string; comingSoon?: boolean; featured?: boolean; author?: Author; body?: Block[]; cta?: Cta; faq: { question: string; answer: string }[];
 };
 
 const text = (b: Block) => (b.children ?? []).map((c) => c.text ?? '').join('');
@@ -98,17 +101,27 @@ const pt: PortableTextComponents = {
   types: {
     // eslint-disable-next-line @next/next/no-img-element -- static export; Sanity's CDN sizes the image
     image: ({ value }) => (value?.url ? <img src={`${value.url}?w=1400&auto=format`} alt={value.alt ?? ''} loading="lazy" decoding="async" /> : null),
+    table: ({ value }: { value: { caption?: string; rows?: { _key: string; label: string; text: string }[] } }) => (
+      <div className={tw.tablebox}><table className={tw.dtable}>{value.caption && <caption className={tw.sr}>{value.caption}</caption>}<tbody>
+        {(value.rows ?? []).map((r) => <tr key={r._key}><th scope="row" className={tw.mono} style={{ color: 'var(--act-h)' }}>{r.label}</th><td>{r.text}</td></tr>)}
+      </tbody></table></div>
+    ),
   },
 };
+
+/** Guide CTA fields with the site defaults filled in. */
+const ctaOf = (c: Cta = {}): ArticleProps['cta'] => ({ h: c.heading || 'Start practicing free', p: c.text || 'Free to start, no credit card.', btn: [c.buttonLabel || 'Start practicing free', safeHref(c.buttonUrl || SIGNUP_URL)] });
 
 /** Sanity guide document → the card shown in lists and, if written, the full article. Exported for tests. */
 export function fromGuideDoc(d: GuideDoc): { card: Guide; post?: Post } {
   const read = `${d.readMinutes ?? 5} min read`, cat = d.category ?? 'Guides', desc = d.summary ?? '';
-  const card: Guide = { slug: d.slug, title: d.title, summary: desc, cat, read, alt: d.alt, planned: d.comingSoon || !d.body?.length, cover: d.cover && `${d.cover}?w=800&auto=format` };
+  const card: Guide = { slug: d.slug, title: d.title, summary: desc, cat, read, alt: d.alt, planned: d.comingSoon || !d.body?.length, featured: d.featured, cover: d.cover && `${d.cover}?w=800&auto=format` };
   if (card.planned) return { card };
   const body = d.body!;
   const toc: [string, string][] = body.filter((b) => b._type === 'block' && b.style === 'h2').map((b) => [anchor(text(b)), text(b)]);
-  const c = d.cta ?? {};
+  const cta = ctaOf(d.cta);
+  // an in-body CTA box falls back field by field to this guide's own CTA
+  const ctaBox = ({ value }: { value: Cta }) => <CtaBox h={value.heading || cta.h} p={value.text || cta.p} btn={[value.buttonLabel || cta.btn[0], value.buttonUrl ? safeHref(value.buttonUrl) : cta.btn[1]]} />;
   return {
     card,
     post: {
@@ -116,26 +129,20 @@ export function fromGuideDoc(d: GuideDoc): { card: Guide; post?: Post } {
       cover: d.cover ? { src: `${d.cover}?w=1600&auto=format`, alt: d.alt } : undefined,
       toc: [...toc, ['faq', 'Frequently asked questions']],
       faq: d.faq.map((f): Faq => [f.question, f.answer]),
-      cta: { h: c.heading || 'Start practicing free', p: c.text || 'Free to start, no credit card.', btn: [c.buttonLabel || 'Start practicing free', safeHref(c.buttonUrl || SIGNUP_URL)] },
-      body: <PortableText value={body as never} components={pt} />,
+      cta, author: d.author ?? undefined,
+      body: <PortableText value={body as never} components={{ ...pt, types: { ...pt.types, ctaBox } }} />,
     },
   };
 }
 
-/**
- * Guide cards and written articles. Sanity guides come first (newest first); a local guide stays listed
- * until Sanity has a guide with the same slug, so the articles written in content/guides.tsx are not lost.
- */
+/** Guide cards and written articles from Sanity, newest first. Fails the build when there are none, rather than shipping an empty /guides/. */
 export const getGuides = cache(async (): Promise<{ cards: Guide[]; posts: Post[] }> => {
   const docs = (await sanityList(`*[_type == "guide" && defined(slug.current) && defined(title)] | order(coalesce(updatedAt, _updatedAt) desc) {
     "slug": slug.current, title, seoTitle, summary, category, readMinutes, "cover": cover.asset->url, "alt": coalesce(cover.alt, title),
-    "updated": coalesce(updatedAt, _updatedAt), comingSoon, cta, "faq": coalesce(faq[defined(question) && defined(answer)]{ question, answer }, []),
+    "updated": coalesce(updatedAt, _updatedAt), comingSoon, featured, "author": author->{ name, role, bio, linkedin, "photo": photo.asset->url }, cta, "faq": coalesce(faq[defined(question) && defined(answer)]{ question, answer }, []),
     body[]{ ..., _type == "image" => { "url": asset->url, alt } }
   }`)) as GuideDoc[] | null;
-  const cms = (docs ?? []).map(fromGuideDoc);
-  const has = new Set(cms.map((g) => g.card.slug));
-  return {
-    cards: [...cms.map((g) => g.card), ...GUIDES.filter((g) => !has.has(g.slug))],
-    posts: [...cms.flatMap((g) => (g.post ? [g.post] : [])), ...POSTS.filter((p) => !has.has(p.slug))],
-  };
+  if (!docs) throw new Error('Sanity has no guides (or SANITY_PROJECT_ID is not set). Run scripts/sanity-import-guides.ts or add guides in the Studio.');
+  const all = docs.map(fromGuideDoc);
+  return { cards: all.map((g) => g.card), posts: all.flatMap((g) => (g.post ? [g.post] : [])) };
 });

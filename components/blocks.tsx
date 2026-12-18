@@ -14,7 +14,7 @@ import { SIGNUP_URL, type Faq } from '@/content/site';
 export type Link2 = [label: string, href: string];
 
 /** Page frame: header, main, footer, the doc's mobile sticky CTA, extra JSON-LD and the closing band. */
-export function Page({ children, sticky = ['Free forever plan', 'No credit card', 'Start practicing free', SIGNUP_URL], band, faq, schema, disclaim }: {
+export function Page({ children, sticky = ['', '', 'Start practicing free', SIGNUP_URL], band, faq, schema, disclaim }: {
   children: ReactNode; sticky?: [string, string, string, string] | null; schema?: object | object[]; disclaim?: string;
   band?: { h: string; p?: string; cta: Link2; link?: Link2; micro?: string };
   faq?: { h: string; items: Faq[]; link?: Link2 };
