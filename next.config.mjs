@@ -18,8 +18,8 @@ const staticExport = !process.env.NEXT_PRIVATE_STANDALONE;
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(staticExport ? { output: 'export' } : {}),
-  // page.dev.tsx routes (e.g. /home-v2/) exist only in `next dev`; production builds never see them
-  pageExtensions: process.env.NODE_ENV === 'production' ? ['tsx', 'ts', 'jsx', 'js'] : ['dev.tsx', 'tsx', 'ts', 'jsx', 'js'],
+  // page.dev.tsx drafts (/home-v2/ … /home-v5/, all noindex) build in `next dev` and on Vercel (production and previews, VERCEL=1), never on Cloudflare staging
+  pageExtensions: process.env.NODE_ENV === 'production' && !process.env.VERCEL ? ['tsx', 'ts', 'jsx', 'js'] : ['dev.tsx', 'tsx', 'ts', 'jsx', 'js'],
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
