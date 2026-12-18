@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { cache } from 'react';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
-import { sanityList } from './sanity';
+import { sanityList, strictCms } from './sanity';
 import { SIGNUP_URL, FAQS, type Faq, type Guide } from '@/content/site';
 import { CONTESTS, NOVA, RELEASES, type Contest, type Release } from '@/content/dummy';
 import { CtaBox, type ArticleProps, type Author } from '@/components/Article';
@@ -142,7 +142,12 @@ export const getGuides = cache(async (): Promise<{ cards: Guide[]; posts: Post[]
     "updated": coalesce(updatedAt, _updatedAt), comingSoon, featured, "author": author->{ name, role, bio, linkedin, "photo": photo.asset->url }, cta, "faq": coalesce(faq[defined(question) && defined(answer)]{ question, answer }, []),
     body[]{ ..., _type == "image" => { "url": asset->url, alt } }
   }`)) as GuideDoc[] | null;
-  if (!docs) throw new Error('Sanity has no guides (or SANITY_PROJECT_ID is not set). Run scripts/sanity-import-guides.ts or add guides in the Studio.');
+  if (!docs) {
+    const msg = 'Sanity has no guides or could not be reached. Run scripts/sanity-import-guides.ts or add guides in the Studio.';
+    if (strictCms) throw new Error(msg);
+    console.warn(`[sanity] ${msg} Showing an empty guide list.`);
+    return { cards: [], posts: [] };
+  }
   const all = docs.map(fromGuideDoc);
   return { cards: all.map((g) => g.card), posts: all.flatMap((g) => (g.post ? [g.post] : [])) };
 });

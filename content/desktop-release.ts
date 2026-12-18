@@ -60,9 +60,10 @@ export function fallbackRelease(): DesktopRelease {
 
 async function readFeed(name: string): Promise<Feed | null> {
   try {
-    // Bypass Next/OpenNext data cache: ISR on Cloudflare can stay STALE for days
-    // (s-maxage=2 + SWR) while the R2 feed already has a newer version.
-    const response = await fetch(`${UPDATE_FEED_URL}/${name}`, { cache: 'no-store' });
+    // Cloudflare (OpenNext sets NEXT_PRIVATE_STANDALONE): no-store bypasses the data cache, whose ISR stayed STALE for days,
+    // and makes the page render per request. Static export (Vercel) can't render per request, so it reads the feed once at build.
+    const live = !!process.env.NEXT_PRIVATE_STANDALONE;
+    const response = await fetch(`${UPDATE_FEED_URL}/${name}`, live ? { cache: 'no-store' } : {});
     if (!response.ok) return null;
     return parseFeed(await response.text());
   } catch (error) {

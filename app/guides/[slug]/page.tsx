@@ -5,7 +5,11 @@ import { getGuides } from '@/lib/cms';
 
 // Guide articles, all from Sanity.
 export const dynamicParams = false;
-export const generateStaticParams = async () => (await getGuides()).posts.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const slugs = (await getGuides()).posts.map((p) => ({ slug: p.slug }));
+  // static export refuses an empty list; when the CMS fallback has no guides, one placeholder path renders the 404 page
+  return slugs.length ? slugs : [{ slug: 'none' }];
+}
 
 type P = { params: Promise<{ slug: string }> };
 const find = async (slug: string) => (await getGuides()).posts.find((p) => p.slug === slug);

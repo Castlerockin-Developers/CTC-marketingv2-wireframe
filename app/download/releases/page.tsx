@@ -5,8 +5,6 @@ import { RELEASES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 import { loadDesktopRelease } from '@/content/desktop-release';
 
-export const dynamic = 'force-dynamic';
-
 export const metadata = {
   title: { absolute: 'CTC Desktop App Release Notes' },
   description: 'What changed in each version of the Crack The Campus desktop app, for students and colleges.',
