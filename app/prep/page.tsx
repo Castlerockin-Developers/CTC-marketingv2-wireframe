@@ -4,7 +4,7 @@ import { CompanyGrid } from './CompanyGrid';
 import { SIGNUP_URL, NOT_AFFILIATED } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
-// Content doc §3.3 Company prep hub. The doc asks for company names as text here, not logos.
+// Content doc §3.3 Company prep hub. Each card shows the company's mark beside its name.
 // The featured card is random per visit and follows hover (CompanyGrid); its round tags show only while featured.
 // Only Capgemini's rounds come from the content doc; the other tags are placeholders to verify against it.
 const COS: [name: string, body: string, href: string, link: string, tags?: string[]][] = [

@@ -67,12 +67,12 @@ export const GLASS = 'rounded-[24px] border border-white/15 bg-white/[.08] p-8 t
 export function PageBanner({ art, pos, eyebrow, h1, sub, cta, link, crumb }: { art: string; pos?: string; eyebrow?: string; h1: string; sub: string; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {
   return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
-      <Art src={art} pos={pos} eager className="flex min-h-[520px] flex-col justify-end m:min-h-[460px]" shade="bg-[linear-gradient(180deg,rgba(8,16,48,.25),rgba(8,16,48,.15)_35%,rgba(8,16,48,.7))]">
+      <Art src={art} pos={pos} eager className="flex min-h-[520px] flex-col justify-end m:min-h-[460px]" shade="bg-[linear-gradient(90deg,rgba(8,16,48,.55),rgba(8,16,48,0)_70%),linear-gradient(180deg,rgba(8,16,48,.25),rgba(8,16,48,.15)_35%,rgba(8,16,48,.75))]">
         <div className={`${tw.wrap} w-full pb-14 pt-24 m:pb-10`}>
           {crumb && <div className="mb-5 text-white/80 [&_a]:!text-white/85 [&_li]:text-white/70">{crumb}</div>}
           {eyebrow && <p className="text-[15px] font-medium text-white/85">{eyebrow}</p>}
           <h1 className="mt-3 max-w-[820px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.3)]">{h1}</h1>
-          <p className="mt-5 max-w-[640px] text-lead text-white/90">{sub}</p>
+          <p className="mt-5 max-w-[640px] text-lead text-white [text-shadow:0_1px_12px_rgba(0,10,40,.6)]">{sub}</p>
           {(cta || link) && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">{cta && <Pill href={cta[1]} kind="white">{cta[0]}</Pill>}{link && <TextLink href={link[1]} dark className="rounded-full bg-[rgba(10,24,70,.32)] px-4 backdrop-blur-md">{link[0]}</TextLink>}</div>}
         </div>
       </Art>

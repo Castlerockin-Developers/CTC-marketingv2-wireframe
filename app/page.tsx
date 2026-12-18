@@ -80,7 +80,7 @@ export default async function Home() {
         <section className="px-4 pt-2 m:px-2" data-hide-sticky>
           <Art src="/images/art/hero.webp" pos="50% 70%" eager className="flex min-h-[min(88vh,860px)] items-start justify-center m:min-h-[680px]"
             shade="bg-[linear-gradient(180deg,rgba(10,24,70,.5)_0%,rgba(10,24,70,.34)_55%,rgba(10,24,70,0)_85%)]">
-            <div className="max-w-[1120px] px-6 pt-[104px] text-center text-white m:pt-14">
+            <div className="max-w-[1120px] px-6 pt-[clamp(120px,18vh,180px)] text-center text-white m:pt-20">
               {/* sized to break into two lines from tablet up; phones wrap more */}
               <h1 data-blur className="mt-5 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]"><span className="block">Prepare for placements.</span> <span className="block">Get hired with confidence.</span></h1>
               <p className="mx-auto mt-6 max-w-4xl text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.</p>

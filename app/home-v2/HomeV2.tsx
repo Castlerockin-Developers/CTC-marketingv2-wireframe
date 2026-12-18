@@ -151,7 +151,7 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
     </section>
   );
   const body = (
-    <div className="mx-auto max-w-[1120px] px-6 pt-[88px] text-center text-white m:pt-10">
+    <div className="mx-auto max-w-[1120px] px-6 pt-[clamp(104px,16vh,164px)] text-center text-white m:pt-16">
       <DragInHero id={variant}><Tabs aud={aud} variant={variant} /></DragInHero>
       <Editable as="h1" id={aud + '-h1'} data-blur className="mt-8 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]">
         {h1[0] + '\n' + h1[1]}

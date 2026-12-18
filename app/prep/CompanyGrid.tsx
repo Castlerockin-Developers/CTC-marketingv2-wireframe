@@ -28,6 +28,8 @@ export function CompanyGrid({ cos }: { cos: Co[] }) {
         return (
           <li key={name} data-i={k} className={lead ? 'col-span-2 row-span-2 m:col-span-1' : more ? 'col-span-2 m:col-span-1' : ''}>
             <Link href={href} className={`group relative flex h-full flex-col rounded-[24px] p-7 !no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 hover:-translate-y-0.5 ${lead ? 'bg-ink p-10 text-white hover:shadow-[0_24px_60px_rgba(29,29,31,.25)] m:p-7' : more ? 'border-[1.5px] border-dashed border-line-2 bg-transparent hover:border-ink' : 'border border-line bg-s1 hover:border-line-2 hover:shadow-2'}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export; slug = lowercased name, marks exist for every listed company */}
+              {!more && <span className={`mb-5 flex flex-none items-center justify-center rounded-xl border border-line bg-white ${lead ? 'h-16 w-16 p-3' : 'h-12 w-12 p-2'}`}><img src={`/images/logos/marks/${name.toLowerCase()}.svg`} alt={`${name} logo`} className="h-full w-full object-contain" loading="lazy" /></span>}
               <span className={`font-head font-extrabold tracking-[-.025em] ${lead ? 'text-[56px] leading-[60px] text-white m:text-[40px] m:leading-[44px]' : 'text-[28px] leading-9 text-ink'}`}>{name}</span>
               {lead && tags && <span className="mt-6 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[14px] font-medium text-white">{t}</span>)}</span>}
               <span className={`mt-4 block ${lead ? 'max-w-[440px] text-[18px] leading-[30px] text-white/75' : 'text-[15px] leading-6 text-body'}`}>{body}</span>
