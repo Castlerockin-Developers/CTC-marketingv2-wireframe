@@ -64,7 +64,7 @@ export const GLOW = 'rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5F
 export const GLASS = 'rounded-[24px] border border-white/15 bg-white/[.08] p-8 text-white backdrop-blur-xl m:p-6';
 
 /** Painted page banner for hub pages: eyebrow, H1, one line, one filled button, optional text link. */
-export function PageBanner({ art, pos, eyebrow, h1, sub, cta, link, crumb }: { art: string; pos?: string; eyebrow?: string; h1: string; sub: string; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {
+export function PageBanner({ art, pos, eyebrow, h1, sub, cta, link, crumb }: { art: string; pos?: string; eyebrow?: string; h1: string; sub: ReactNode; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {
   return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
       <Art src={art} pos={pos} eager className="flex min-h-[520px] flex-col justify-end m:min-h-[460px]" shade="bg-[linear-gradient(90deg,rgba(8,16,48,.55),rgba(8,16,48,0)_70%),linear-gradient(180deg,rgba(8,16,48,.25),rgba(8,16,48,.15)_35%,rgba(8,16,48,.75))]">

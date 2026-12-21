@@ -35,7 +35,7 @@ export default function Colleges() {
             <div>
               <span className={tw.eyebrow}>For colleges and placement cells</span>
               <h1 className={`${tw.h1} ${tw.heroH1}`}>Placement management and assessments for colleges</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Run placement-grade proctored exams and see every student’s readiness in one dashboard. Built for placement officers, HODs and faculty.</p>
+              <p className={`${tw.lead} ${tw.heroLead}`}>Run placement-grade proctored exams and see every student’s readiness in one dashboard.<span className="m:hidden"> Built for placement officers, HODs and faculty.</span></p>
               <div className={`${tw.ctaRow} ${tw.heroCta} !hidden m:!flex`} data-hide-sticky=""><Btn blk href="#demo">Book a 20-minute demo</Btn></div>
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><ArrowLink href="#demo">Ask for a sample readiness report</ArrowLink></div>
               <Checks className={tw.dOnly} style={{ marginTop: 28 }} items={['Proctored internal exams in a secure desktop app', 'Readiness by student, batch and department', 'Curriculum-linked practice with a 24/7 AI tutor']} />

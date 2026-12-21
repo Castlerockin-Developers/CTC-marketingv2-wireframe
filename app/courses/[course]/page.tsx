@@ -31,7 +31,7 @@ export default async function CoursePage({ params }: P) {
       faq={{ h: `${c.name} course FAQs`, items: c.faq }}
       band={{ h: `Start ${c.name} today`, p: 'Short lessons, practice after every module and placement-style problems at the end.', cta: ['Start this course free', SIGNUP_URL], link: ['All courses', ROUTES.courses] }}
       sticky={[h1, 'First modules free', 'Start free', SIGNUP_URL]}>
-      <Hero crumb={[['Home', ROUTES.home], ['Courses', ROUTES.courses], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={c.sub}
+      <Hero crumb={[['Home', ROUTES.home], ['Courses', ROUTES.courses], [c.name]]} eyebrow="CTC Skill Track" h1={h1} sub={<>{c.sub}<span className="m:hidden"> {c.more}</span></>}
         chips={<Chips items={['Beginner', 'Practice after every module', 'First modules free']} />}
         cta={['Start this course free', SIGNUP_URL]} link={['Practice what you learn', '#practice']}
         visual={<PracticeWin shot="skills" label={c.sample.label} tags={c.sample.tags} q={c.sample.q} opts={c.sample.opts} sel={0} />} />

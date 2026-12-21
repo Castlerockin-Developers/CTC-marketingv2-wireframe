@@ -38,7 +38,7 @@ export default async function Contest() {
               <Crumb items={[['Home', ROUTES.home], ['Contests', ROUTES.codeNova3], ['Code Nova 3']]} />
               <span className={tw.eyebrow} style={{ color: 'var(--act-h)' }}><span className={tw.dot} style={{ display: 'inline-block', marginRight: 10, verticalAlign: 'middle' }} />Upcoming, registration open</span>
               <h1 className={`${tw.display} ${tw.heroH1}`}>Code Nova 3</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>A monthly Crack The Campus coding contest. Compete with students from other colleges, climb the leaderboard and win rewards that show on your CTC Score profile.</p>
+              <p className={`${tw.lead} ${tw.heroLead}`}>A monthly Crack The Campus coding contest. Compete with students from other colleges<span className="m:hidden">, climb the leaderboard</span> and win rewards<span className="m:hidden"> that show on your CTC Score profile</span>.</p>
               <div style={{ marginTop: 28 }}><Countdown iso={CONTEST.iso} seconds label="Time until Code Nova 3 starts" /></div>
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Register free</Btn>{cal}</div>
               <Micro className={tw.heroMicro} icon="monitor" style={{ marginTop: 16 }}>{CONTEST.date}, {CONTEST.time} IST, {CONTEST.duration}. Desktop app on Windows, macOS or Linux.</Micro>

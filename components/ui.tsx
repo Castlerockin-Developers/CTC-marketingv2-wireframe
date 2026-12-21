@@ -155,7 +155,7 @@ export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: s
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,40,.5),rgba(8,12,40,.3)_50%,rgba(8,12,40,.6))]" />
         <div className="max-w-[960px] px-6 text-center text-white">
           <h2 className="text-balance font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>
-          {p && <p className="mx-auto mt-5 max-w-[580px] text-[18px] leading-7 text-white/85">{p}</p>}
+          {p && <p className="mx-auto mt-5 max-w-[580px] text-[18px] leading-7 text-white/85 m:text-lead">{p}</p>}
           <div className={`${tw.ctaRow} mt-9 justify-center gap-x-6 m:flex-col ${BAND_LINKS} ${BAND_BTNS}`}>{cta}{cta2}</div>
           {micro && <p className="mt-4 inline-block rounded-full bg-[rgba(10,24,70,.6)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">{micro}</p>}
         </div>

@@ -21,7 +21,7 @@ export default function Students() {
       ] }}
       band={{ h: 'Your next placement test is closer than you think', p: 'Start with a free account. Practice company tests, take a proctored mock and see your CTC Score.', cta: ['Start practicing free', SIGNUP_URL], link: ['Talk to us', ROUTES.contact], micro: 'Free forever plan · No credit card' }}>
       <PageBanner art="/images/art/students.webp" pos="50% 35%" eyebrow="For students" h1="Placement preparation for engineering students"
-        sub="Whether your first drive is next month or next year, prepare in the order recruiters test you: aptitude, coding, company patterns, then interviews."
+        sub={<>Whether your first drive is next month or next year, prepare in the order recruiters test you<span className="m:hidden">: aptitude, coding, company patterns, then interviews</span>.</>}
         cta={['Start practicing free', SIGNUP_URL]} link={['Find your company', '#companies']} />
 
       <Cards h="Start from where you are" cols={4} items={[

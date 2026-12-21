@@ -23,7 +23,7 @@ export default function AiInterviewer() {
       band={{ h: 'Walk into your next interview having done it before', p: 'Run a mock interview for the role you want, then work through your report.', cta: ['Try a free AI mock interview', SIGNUP_URL] }}
       sticky={['AI Interviewer', 'New', 'Try it free', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['AI Interviewer']]} eyebrow="AI Interviewer · New" h1="Practice your interview with an AI interviewer"
-        sub="Clearing the test is only half the drive. The AI Interviewer runs a realistic mock interview for the role you’re applying for, asks follow-up questions based on your answers, and gives you a structured report on what to improve."
+        sub={<><span className="m:hidden">Clearing the test is only half the drive. </span>The AI Interviewer runs a realistic mock interview<span className="m:hidden"> for the role you’re applying for</span>, asks follow-up questions<span className="m:hidden"> based on your answers,</span> and gives you a <span className="m:hidden">structured </span>report<span className="m:hidden"> on what to improve</span>.</>}
         cta={['Try a free AI mock interview', SIGNUP_URL]} link={['See how it works', '#how']} micro="AI feedback helps you prepare. It doesn’t replace a human interviewer or guarantee a selection." visual={<InterviewWin />} />
 
       <Cards h="Both rounds after the test" p="Most drives end with a technical interview and an HR interview. Practice both until they feel familiar."

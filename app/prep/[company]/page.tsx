@@ -53,7 +53,7 @@ export default async function CompanyPrep({ params }: P) {
               <Crumb items={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], [name]]} />
               <span className={tw.eyebrow}>Company prep, updated {INFOSYS.updated}</span>
               <h1 className={`${tw.h1} ${tw.heroH1}`}>{name} mock test and placement preparation</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Practice the rounds {name} uses in campus hiring: a free 10-question sample now, full proctored mocks in the desktop app.</p>
+              <p className={`${tw.lead} ${tw.heroLead}`}>Practice the rounds {name} uses<span className="m:hidden"> in campus hiring</span>: a free 10-question sample now, full proctored mocks in the desktop app.</p>
               <Chips items={[`${INFOSYS.practiceSets} practice sets`, `${INFOSYS.mocks} full mocks`, ...(isInfosys ? ['SE, SP and DSE tracks'] : [])]} />
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href="#sample">Take the free {name} sample test</Btn><a className={btn('g')} data-btn="g" href="#syllabus">See the syllabus</a></div>
               <Micro className={tw.heroMicro}>No sign-up needed to start the sample</Micro>
@@ -64,7 +64,7 @@ export default async function CompanyPrep({ params }: P) {
 
         {isInfosys && (
           <Sec className={tw.light}>
-            <Head h="Which Infosys role are you preparing for?" p="Infosys hires freshers into different tracks: the Systems Engineer (SE) role and coding-heavy tracks such as Specialist Programmer (SP) and Digital Specialist Engineer (DSE). The online test is the same starting point, but coding difficulty rises for SP and DSE." />
+            <Head h="Which Infosys role are you preparing for?" p={<><span className="m:hidden">Infosys hires freshers into different tracks: the Systems Engineer (SE) role and coding-heavy tracks such as Specialist Programmer (SP) and Digital Specialist Engineer (DSE). </span>The online test is the same starting point, but coding difficulty rises for SP and DSE.</>} />
             <div className="grid grid-cols-[1fr_1fr] gap-6 m:grid-cols-[minmax(0,1fr)] m:gap-4">
               {[['SE', 'Systems Engineer', 'Focus on reasoning, maths and verbal, plus basic coding.'], ['SP / DSE', 'Specialist Programmer, Digital Specialist Engineer', 'Add advanced coding problems and timed coding mocks.']].map(([t, s, d], k) => (
                 <label className={card({ i: true })} style={{ cursor: 'pointer', flexDirection: 'row', gap: 16, alignItems: 'flex-start' }} key={t}>
@@ -87,7 +87,7 @@ export default async function CompanyPrep({ params }: P) {
             <div>
               <span className={tw.eyebrow}>Free sample test</span>
               <h2 className={tw.h2} style={{ margin: '12px 0 16px' }}>Try 10 {name}-style questions now</h2>
-              <p className={tw.lead}>See your score and section breakdown at the end. Create a free account only if you want to save the result and go on to full mocks.</p>
+              <p className={tw.lead}>See your score and section breakdown at the end.<span className="m:hidden"> Create a free account only if you want to save the result and go on to full mocks.</span></p>
               <Checks style={{ marginTop: 24 }} items={['10 questions', `${INFOSYS.minutes} minutes`, 'Instant result with explanations']} />
             </div>
             <SampleQuiz company={name} minutes={INFOSYS.minutes} />

@@ -4,7 +4,7 @@
 const head = 'font-head text-tx text-balance';
 
 /** page root (body, and the overlay layer): base type and colour */
-export const SITE = 'm-0 font-body text-copy text-tx2 bg-bg antialiased [text-rendering:optimizeLegibility] min-h-screen relative';
+export const SITE = 'm-0 font-body text-copy text-tx2 bg-bg antialiased [text-rendering:optimizeLegibility] relative';
 
 export const tw = {
   // type

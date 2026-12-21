@@ -35,7 +35,7 @@ export default function PrepHub() {
       ] }}
       band={{ h: 'Your next placement test is closer than you think', p: 'Pick your company, try 10 free questions and see where you stand.', cta: ['Take a free sample test', ROUTES.mockTests], link: ['Start practicing free', SIGNUP_URL] }}>
       <PageBanner art="/images/art/prep.webp" pos="50% 50%" eyebrow="Company prep" h1="Company-wise placement preparation"
-        sub="Each company tests a little differently. Pick yours to see the pattern, try 10 free questions and practice full mocks in test conditions."
+        sub={<>Each company tests a little differently. Pick yours<span className="m:hidden"> to see the pattern</span>, try 10 free questions and practice full mocks<span className="m:hidden"> in test conditions</span>.</>}
         cta={['Take a free sample test', ROUTES.mockTests]} link={['Choose your company', '#companies']} crumb={<Crumb items={[['Home', ROUTES.home], ['Company prep']]} />} />
 
       <Sec id="companies">

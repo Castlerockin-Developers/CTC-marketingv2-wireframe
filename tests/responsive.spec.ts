@@ -56,12 +56,27 @@ for (const path of paths) {
       expect(small, 'tap targets under 44px').toEqual([]);
     }
 
+    if (w >= 360 && w <= 414 && !path.startsWith('/guides/')) { // owner rule: hero title and description stay within 3 lines on phones (guide text comes from the CMS)
+      const long = await page.locator('main h1, main h1 + p').evaluateAll((els) => els.map((el) => {
+        const lines = Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+        return { t: el.textContent, lines };
+      }).filter((x) => x.lines > 3));
+      expect(long, 'hero text over 3 lines').toEqual([]);
+    }
+
     if (w <= 1023) { // mobile menu opens and closes
       await page.getByRole('button', { name: 'Open menu' }).click();
       const dlg = page.getByRole('dialog');
       await expect(dlg).toBeVisible();
       const box = await dlg.boundingBox();
       expect(box!.x + box!.width).toBeLessThanOrEqual(w + 1);
+      // a phone toolbar makes the visible area shorter than 100vh; Playwright has no toolbar, so shrink the overlay instead
+      const gap = await dlg.evaluate((d) => {
+        const layer = d.closest<HTMLElement>('.layer')!;
+        layer.style.bottom = '56px';
+        return layer.getBoundingClientRect().bottom - d.querySelector('a[data-btn=p]')!.getBoundingClientRect().bottom;
+      });
+      expect(gap, 'menu button hidden behind the browser toolbar').toBeGreaterThanOrEqual(0);
       await page.getByRole('button', { name: 'Close menu' }).click();
       await expect(dlg).toBeHidden();
     }

@@ -40,7 +40,9 @@
   :root, .site, .light { --mar:32px; --sec:80px }
 }
 @media (max-width:767px) {
-  :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px;
+  :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:16px; --lh-lead:26px; --fs-body:16px; --lh-body:26px;
+    /* phones: smaller titles so they stay within 2-3 lines; both meet the fluid size above at 767px */
+    --fs-h1:clamp(25px,11.9px + 3.93vw,42px); --fs-h2:clamp(23px,13.6px + 3vw,37px);
     --sec:56px; --gut:16px; --mar:20px }
 }
 

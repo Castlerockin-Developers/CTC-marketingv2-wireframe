@@ -29,11 +29,11 @@ type Aud = (typeof AUD)[number][0];
 type Variant = 'home' | 'wave' | 'stage' | 'window' | 'flow';
 
 /** Hero title and description per page and audience: home = the live home page, wave = v2, stage = v3, window = v4, flow = v5. */
-const HERO_COPY: Record<Variant, Record<Aud, [h1: string, lead: string]>> = {
+const HERO_COPY: Record<Variant, Record<Aud, [h1: string, lead: ReactNode]>> = {
   home: {
-    students: ['Prepare for placements.\nGet hired with confidence.', 'Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.'],
+    students: ['Prepare for placements.\nGet hired with confidence.', <>Company-wise mock tests under real exam conditions, plus a <span className="m:hidden">Crack The Campus Score (CTC Score), your </span>placement-readiness score out of 10<span className="m:hidden">, that tells you when you’re ready</span>.</>],
     institutions: ['See every student’s readiness\nbefore the recruiter does.', 'Run proctored placement exams and track readiness by student, batch and department in one dashboard.'],
-    companies: ['Hire freshers\nwho are ready on day one.', 'Meet students who’ve cleared proctored, company-pattern mocks. Shortlist by CTC Score and skills, then run your own assessment.'],
+    companies: ['Hire freshers\nwho are ready on day one.', <>Meet students who’ve cleared proctored, company-pattern mocks.<span className="m:hidden"> Shortlist by CTC Score and skills, then run your own assessment.</span></>],
   },
   wave: {
     students: ['Campus placements are stuck in 2015.', 'IndiaBix PDFs, attendance-only CRT and resume piles. Meet the proctored CTC Score.'],
@@ -147,7 +147,7 @@ const CTA_ROW = 'mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 m:flex-col m:i
 
 /** Same props as Editable, but fixed text: the live home page must not be click-to-edit. */
 function Fixed({ as: As = 'p', className = '', ...rest }: { as?: 'h1' | 'p' } & HTMLAttributes<HTMLElement>) {
-  return <As className={`${className} whitespace-pre-line`} {...rest} />;
+  return <As className={`${className} whitespace-pre-line m:whitespace-normal`} {...rest} />;
 }
 
 /** Hero shared by every audience: tabs, h1, lead, one filled button and one text link. home / wave / flow (looping video) paint a background behind centred copy, like the home page;
@@ -193,7 +193,7 @@ export function Hero({ aud, art, pos, cta, link, screen, url, variant }: { aud: 
   const body = (
     <div className={`mx-auto max-w-[1120px] px-6 pt-[clamp(104px,16vh,164px)] text-center m:pt-16 ${light ? 'flex w-full flex-col items-center' : ''}`}>
       {variant === 'home' ? <Tabs aud={aud} variant={variant} /> : <DragInHero id={variant}><Tabs aud={aud} variant={variant} /></DragInHero>}
-      <Text as="h1" id={editId + '-h1'} data-blur className={`mt-8 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] ${light ? 'text-ink' : 'text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]'}`}>
+      <Text as="h1" id={editId + '-h1'} data-blur className={`mt-8 text-balance font-head text-[clamp(27px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] ${light ? 'text-ink' : 'text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]'}`}>
         {h1}
       </Text>
       <Text id={editId + '-lead'} className={`mx-auto mt-6 max-w-4xl text-balance text-lead ${light ? 'text-body' : 'text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]'}`}>{lead}</Text>

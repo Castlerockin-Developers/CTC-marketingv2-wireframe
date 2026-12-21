@@ -122,7 +122,7 @@ export function ExitIntent() {
       <div className={`site ${SITE}`} style={{ position: 'absolute', inset: 0, background: 'transparent' }}>
         <div className={`${tw.scrim} opacity-100`} onClick={() => setOpen(false)} />
         <div className="absolute inset-0 flex items-center justify-center p-5" style={{ pointerEvents: 'none' }}>
-          <div className="relative bg-s1 border border-l200 rounded-2xl shadow-3 w-full max-w-[480px] p-8 transition-[transform,opacity] duration-med ease-site overscroll-contain m:py-7 m:px-5" role="dialog" aria-modal="true" aria-labelledby="mh" style={{ pointerEvents: 'auto' }}>
+          <div className="relative bg-s1 border border-l200 rounded-2xl shadow-3 w-full max-w-[480px] max-h-full overflow-y-auto p-8 transition-[transform,opacity] duration-med ease-site overscroll-contain m:py-7 m:px-5" role="dialog" aria-modal="true" aria-labelledby="mh" style={{ pointerEvents: 'auto' }}>
             <button ref={closeRef} className={`${tw.iconBtn} absolute top-3 right-3`} type="button" aria-label="Close" onClick={() => setOpen(false)}><Icon name="x" /></button>
             <span className={`${tw.ic} ${tw.icGold}`}><Icon name="target" /></span>
             <h2 className={tw.h3s} id="mh">Try 10 free company-style questions</h2>

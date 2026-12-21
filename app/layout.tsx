@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: '#FFFFFF' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${head.variable} ${inter.variable} ${mono.variable}`}>
-      <body className={`site ${SITE}`}>
+      <body className={`site ${SITE} min-h-screen`}>
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'Crack The Campus', url: SITE_URL, email: EMAIL, logo: `${SITE_URL}/ctc-icon.png`,
           address: { '@type': 'PostalAddress', streetAddress: 'Ground Floor, ThiDiff Tech Park, Singasandra', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560068', addressCountry: 'IN' } }} />
         {children}

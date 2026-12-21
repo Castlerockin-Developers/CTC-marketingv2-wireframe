@@ -34,7 +34,7 @@ function ChapterHead({ n, title, art, pos = '50% 25%' }: { n: string; title: str
 }
 
 /** Section intro for the bento sections (#25, #26): pill, heading, then copy in one column, so nothing floats beside an empty gap. */
-function SectionHead({ pill, h, p, link }: { pill: ReactNode; h: string; p: string; link: [string, string] }) {
+function SectionHead({ pill, h, p, link }: { pill: ReactNode; h: string; p: ReactNode; link: [string, string] }) {
   return (
     <div>
       {pill}
@@ -94,7 +94,7 @@ function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] 
         <section className="pb-[86px] pt-2 m:pb-14" id="top-companies">
           <div className={tw.wrap}>
             <h2 data-blur className={`mx-auto max-w-[720px] text-center ${H2}`}>Mock tests for every company</h2>
-            <p className="mx-auto mt-4 max-w-[600px] text-center text-body">Each recruiter has its own rounds, timings and question styles. Pick a company, practice its exact pattern and finish every path with a timed placement mock test.</p>
+            <p className="mx-auto mt-4 max-w-[600px] text-center text-body">Each recruiter has its own rounds, timings and question styles. Pick a company<span className="m:hidden">, practice its exact pattern</span> and finish <span className="m:hidden">every path </span>with a timed <span className="m:hidden">placement </span>mock test.</p>
             <div className="mx-auto mt-10 max-w-[920px]"><CompanySwap items={COMPANIES} /></div>
             <p className="mt-8 text-center text-[15px] text-muted">Don’t see your company? <Link href={ROUTES.contact}>Request it</Link></p>
           </div>
@@ -146,7 +146,7 @@ function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] 
           <div className={tw.wrap}>
             <div className="mx-auto max-w-[700px] pt-[86px] text-center">
               <h2 data-blur className={H2}>Campus placement prep in four steps</h2>
-              <p className="mt-5 text-body">Learn, take proctored mock tests under real conditions, get one clear placement readiness score, then walk into your campus drive ready.</p>
+              <p className="mt-5 text-body">Learn, take proctored mock tests<span className="m:hidden"> under real conditions</span>, get one clear<span className="m:hidden"> placement</span> readiness score, then walk into your campus drive ready.</p>
             </div>
             <section id="practice" className="scroll-mt-36 pt-14">
               <ChapterHead n="01" art="/images/art/practice.webp" pos="50% 12%" title="Practice like it’s the real test" />
@@ -207,7 +207,7 @@ function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] 
         <section className="py-16 m:py-12">
           <div className={tw.wrap}>
             <SectionHead pill={<p className={SOON}><Icon name="spark" />AI Interviewer</p>} h="Practice interviews with AI"
-              p="The aptitude test is only half the drive. The AI Interviewer runs a mock interview for your role, asks follow-ups and tells you what to improve." link={['See how it works', ROUTES.aiInterviewer]} />
+              p={<><span className="m:hidden">The aptitude test is only half the drive. </span>The AI Interviewer runs a mock interview for your role<span className="m:hidden">, asks follow-ups</span> and tells you what to improve.</>} link={['See how it works', ROUTES.aiInterviewer]} />
             <div className="mt-8 grid grid-cols-[7fr_5fr] gap-6 m:grid-cols-1" data-reveal="">
               <div className={`row-span-2 flex flex-col overflow-hidden p-8 m:row-span-1 m:p-6 ${GLOW}`}>
                 <h3 className={BENTO_H}>Technical interview</h3>
@@ -269,7 +269,7 @@ function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] 
               <div className="relative">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[14px] font-medium text-white"><Icon name="building" />For placement officers and HODs</p>
                 <h2 data-blur className="mt-6 font-head text-h2 font-bold tracking-[-.015em] text-white">Training for colleges</h2>
-                <p className="mt-5 text-[18px] leading-[30px] text-white/75">One online proctored exam platform for colleges: run internal exams, track readiness by batch and see who needs help weeks before a recruiter arrives.</p>
+                <p className="mt-5 text-[18px] leading-[30px] m:text-[16px] m:leading-[26px] text-white/75">One <span className="m:hidden">online </span>proctored exam platform for colleges: run<span className="m:hidden"> internal</span> exams, track readiness<span className="m:hidden"> by batch</span> and see who needs help<span className="m:hidden"> weeks before a recruiter arrives</span>.</p>
                 <ul className={`${CHECKS} mt-7 text-white/90 [&_svg]:!text-lav`}>
                   {['AI-proctored internal exams, run on your schedule', 'Placement readiness reports by batch, department and student', 'Curriculum-linked practice from your own syllabus', 'Contest and mock test results across your whole campus'].map((t) => <li className={CHECK_LI} key={t}><Icon name="checkc" /><span>{t}</span></li>)}
                 </ul>

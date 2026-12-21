@@ -23,7 +23,7 @@ export default function ProctoredExams() {
       ] }}
       band={collegeBand('See a proctored exam from both sides')}>
       <Hero crumb={collegeCrumb('Proctored exams')} eyebrow="For colleges" h1="Proctored online exams for colleges"
-        sub="Give every internal test the same integrity as a company hiring test. Students sit exams in a locked, AI-monitored desktop app; you get clean results and flagged sessions to review."
+        sub={<>Give every internal test the same integrity as a company hiring test.<span className="m:hidden"> Students sit exams in a locked, AI-monitored desktop app; you get clean results and flagged sessions to review.</span></>}
         cta={['Book a demo', DEMO]} link={['How AI proctoring works', '#how']} visual={<ProctorWin />} />
 
       <Prose h="What you can run">

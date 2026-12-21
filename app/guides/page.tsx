@@ -24,7 +24,7 @@ export default async function Guides() {
         <section className={`${tw.hero} ${tw.heroCompact} text-center`} style={{ paddingBottom: 40 }}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${tw.enter}`}>
             <h1 className={`${tw.h1} ${tw.heroH1}`}>Placement guides</h1>
-            <p className={`${tw.lead} ${tw.heroLead} mx-auto`} style={{ maxWidth: 720, margin: '16px auto 0' }}>Practical guides for every stage of placement prep: what each company tests, how to practice it and how to walk into test day ready. Updated every hiring season.</p>
+            <p className={`${tw.lead} ${tw.heroLead} mx-auto`} style={{ maxWidth: 720, margin: '16px auto 0' }}>Practical guides for every stage of placement prep<span className="m:hidden">: what each company tests, how to practice it and how to walk into test day ready</span>. Updated every hiring season.</p>
           </div>
         </section>
         <section className={tw.sec} style={{ paddingTop: 8 }}><div className={tw.wrap}><GuideList guides={(await getGuides()).cards} /></div></section>
