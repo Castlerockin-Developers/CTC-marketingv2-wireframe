@@ -217,6 +217,13 @@ export function CalmSvg(props: React.SVGProps<SVGSVGElement>) {
   return <svg ref={ref} {...props} />;
 }
 
+/** Decorative looping background video. Started from script, not autoPlay, so visitors with reduced motion keep the still poster. */
+export function CalmVideo(props: React.VideoHTMLAttributes<HTMLVideoElement>) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.play().catch(() => { /* blocked (e.g. low-power mode): the poster stays */ }); }, []);
+  return <video ref={ref} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} {...props} />;
+}
+
 /** Lets its child (the hero audience switcher) be dragged anywhere inside the hero box (the <section>'s child), never past its edges.
  *  Mouse or pen: drag straight away. Touch: press and hold ~0.3s, then drag; a quick swipe still scrolls the page. A drag never counts as a click on a tab.
  *  Position is cosmetic, so there is no keyboard equivalent: the tabs themselves work by click, tap and keyboard wherever they sit.

@@ -149,12 +149,12 @@ const BAND_BTNS = '[&_[data-btn=p]]:bg-s1 [&_[data-btn=p]]:!text-ink [&_[data-bt
 export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: string; cta: ReactNode; cta2?: ReactNode; micro?: string; hide?: boolean }) {
   return (
     <section className="px-4 py-4 m:px-2" data-hide-sticky={hide ? '' : undefined}>
-      <div className="relative isolate flex min-h-[520px] items-center justify-center overflow-hidden rounded-[32px] py-24 m:min-h-[440px] m:rounded-[20px]" data-reveal="">
+      <div className="relative isolate flex min-h-[560px] items-end justify-center overflow-hidden rounded-[32px] pb-14 pt-24 m:min-h-[480px] m:pb-10 m:rounded-[20px]" data-reveal="">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export; art is pre-compressed */}
-        <img src="/images/art/metro.webp" alt="" data-parallax loading="lazy" decoding="async" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: '50% 60%' }} />
+        <img src="/images/art/metro.webp" alt="" data-parallax loading="lazy" decoding="async" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: '50% 0%' }} />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,40,.5),rgba(8,12,40,.3)_50%,rgba(8,12,40,.6))]" />
-        <div className="max-w-[760px] px-6 text-center text-white">
-          <h2 className="font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>
+        <div className="max-w-[960px] px-6 text-center text-white">
+          <h2 className="text-balance font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>
           {p && <p className="mx-auto mt-5 max-w-[580px] text-[18px] leading-7 text-white/85">{p}</p>}
           <div className={`${tw.ctaRow} mt-9 justify-center gap-x-6 m:flex-col ${BAND_LINKS} ${BAND_BTNS}`}>{cta}{cta2}</div>
           {micro && <p className="mt-4 inline-block rounded-full bg-[rgba(10,24,70,.6)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">{micro}</p>}
@@ -345,13 +345,16 @@ export function Composite() {
 }
 
 /** Card: optional mono kicker (e.g. "01") instead of a decorative icon; the link sits on the bottom edge so a row of cards lines up. */
+const FILE = /\.[a-z0-9]+$/i;
 export function Card({ kicker, title, children, href, link, className = '' }: { kicker?: string; icon?: string; title: string; children?: ReactNode; href?: string; link?: string; className?: string; iconClass?: string }) {
   return (
     <article className={`${card({ i: !!href })} flex flex-col ${className}`}>
       {kicker && <span className="mb-6 flex items-center gap-3 font-mono text-[13px] font-medium tracking-[.06em] text-act after:h-px after:w-8 after:bg-tint2 after:content-['']">{kicker}</span>}
       <h3 className={tw.h3s}>{title}</h3>
       {children && <p>{children}</p>}
-      {href && link && <Link className={`${ARROW} ${tw.stretch} mt-auto pt-6`} href={href}>{link}<Icon name="arrow" /></Link>}
+      {href && link && (FILE.test(href) // files (.ics) are not pages: a <Link> would prefetch an RSC payload that 404s
+        ? <a className={`${ARROW} ${tw.stretch} mt-auto pt-6`} href={href} download>{link}<Icon name="arrow" /></a>
+        : <Link className={`${ARROW} ${tw.stretch} mt-auto pt-6`} href={href}>{link}<Icon name="arrow" /></Link>)}
     </article>
   );
 }

@@ -46,12 +46,23 @@ test('home-v2 audience tabs switch the page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1);
   await page.getByRole('navigation', { name: 'Who are you?' }).getByRole('link', { name: 'Companies' }).click();
   await expect(page).toHaveURL(/#companies$/);
-  await expect(page.locator('h1')).toContainText('Hire freshers');
+  await expect(page.locator('h1')).toContainText('Campus hiring is stuck');
   await page.getByRole('navigation', { name: 'Who are you?' }).getByRole('link', { name: 'Institutions' }).click();
-  await expect(page.locator('h1')).toContainText('readiness');
+  await expect(page.locator('h1')).toContainText('Placement training is stuck');
   await page.goBack();
-  await expect(page.locator('h1')).toContainText('Hire freshers');
+  await expect(page.locator('h1')).toContainText('Campus hiring is stuck');
   await page.goto('/home-v2/#institutions', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('h1')).toContainText('readiness');
+  await expect(page.locator('h1')).toContainText('Placement training is stuck');
   await expect(page.locator('h1')).toHaveCount(1);
+});
+
+test('home audience tabs switch the page, with fixed text', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const tabs = page.getByRole('navigation', { name: 'Who are you?' });
+  for (const [tab, h1] of [['Companies', 'Hire freshers'], ['Institutions', 'readiness'], ['Students', 'Prepare for placements']]) {
+    await tabs.getByRole('link', { name: tab }).click();
+    await expect(page.locator('h1')).toContainText(h1);
+    await expect(page.locator('h1')).toHaveCount(1);
+  }
+  await expect(page.locator('main [contenteditable]')).toHaveCount(0);
 });

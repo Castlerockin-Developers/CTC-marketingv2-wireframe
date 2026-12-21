@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { AudienceSwitch, CalmSvg, DragInHero, Editable, StickyCta } from '@/components/interactive';
+import { AudienceSwitch, CalmSvg, CalmVideo, DragInHero, Editable, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { Steps } from '@/components/blocks';
 import { AppShot, Band, Bar, Btn, Card, CHECK_LI, CHECKS, DashWin, Head, Icon, InterviewWin, MentorWin, PracticeWin, PrepDeskWin, ProctorWin, ScoreCard, Sec, Shot, VaultWin } from '@/components/ui';
@@ -15,25 +15,56 @@ import { getFaqs } from '@/lib/cms';
 import { HIRING_DRAFT, STATS, VIDEO_STORIES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 
+// Hero, Institutions and Companies are also used by the live home page (app/page.tsx, variant "home"). The rest is a
 // DEV-ONLY draft of the home page with audience tabs in the hero (Students / Institutions / Companies), switched by URL hash.
-// Rendered by app/home-v2..v5/page.dev.tsx, one hero variant each (art, wave, stage, window) (see HomeV2 at the bottom); production builds skip
-// page.dev.tsx (next.config.mjs pageExtensions), so nothing imports this file there.
+// Rendered by app/home-v2..v5/page.dev.tsx, one hero variant each (wave, stage, window, flow) (see HomeV2 at the bottom); production builds skip
+// page.dev.tsx (next.config.mjs pageExtensions), so the draft pages are absent there.
 // Students = the current home page body; Institutions = sections from /colleges; Companies = placeholder copy (HIRING_DRAFT in content/dummy.ts).
 export const DRAFT_META = { robots: { index: false } };
 
-// [hash key, label, icon: the v5 window tabs show it like a favicon]
+// [hash key, label, icon: the v4 window tabs show it like a favicon]
 const AUD = [['students', 'Students', 'book'], ['institutions', 'Institutions', 'building'], ['companies', 'Companies', 'users']] as const;
 
-type Variant = 'art' | 'wave' | 'stage' | 'window';
+type Aud = (typeof AUD)[number][0];
+type Variant = 'home' | 'wave' | 'stage' | 'window' | 'flow';
+
+/** Hero title and description per page and audience: home = the live home page, wave = v2, stage = v3, window = v4, flow = v5. */
+const HERO_COPY: Record<Variant, Record<Aud, [h1: string, lead: string]>> = {
+  home: {
+    students: ['Prepare for placements.\nGet hired with confidence.', 'Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.'],
+    institutions: ['See every student’s readiness\nbefore the recruiter does.', 'Run proctored placement exams and track readiness by student, batch and department in one dashboard.'],
+    companies: ['Hire freshers\nwho are ready on day one.', 'Meet students who’ve cleared proctored, company-pattern mocks. Shortlist by CTC Score and skills, then run your own assessment.'],
+  },
+  wave: {
+    students: ['Campus placements are stuck in 2015.', 'IndiaBix PDFs, attendance-only CRT and resume piles. Meet the proctored CTC Score.'],
+    institutions: ['Placement training is stuck on attendance.', 'A sign-in sheet can’t tell you who will clear the drive. Proctored mocks and a CTC Score show readiness by student, batch and department.'],
+    companies: ['Campus hiring is stuck in the resume pile.', 'Every fresher’s resume reads the same. Shortlist by proctored CTC Score and skills, then run your own assessment.'],
+  },
+  stage: {
+    students: ['Bookmarks don’t get you placed.', 'IndiaBix, PrepInsta, GFG tabs open? Close them. Take a real proctored mock.'],
+    institutions: ['Attendance doesn’t get them placed.', 'CRT register full? Now find out who is ready. Run a real proctored mock and track the CTC Score of every batch.'],
+    companies: ['Resumes don’t prove they’re ready.', 'Hundreds of PDFs in the inbox? Close them. Shortlist on a proctored CTC Score, then run your own test.'],
+  },
+  window: {
+    students: ['Campus placements for the AI era', 'Freshers now build with AI, but HackerRank puzzles and IndiaBix question banks still test them like it’s 2015.'],
+    institutions: ['Placement training for the AI era', 'Your students already build with AI, but CRT still drills old question banks and counts attendance. Track a proctored CTC Score instead.'],
+    companies: ['Campus hiring for the AI era', 'AI writes the code now, but HackerRank and LeetCode still grade freshers on reversing a linked list.'],
+  },
+  flow: {
+    students: ['The AI-native placement platform', 'Students, colleges and recruiters all work with AI now, but placement prep is still stuck on question banks and coding puzzles.'],
+    institutions: ['The AI-native platform for placement cells', 'Students practise, colleges track and recruiters hire on one proctored CTC Score, while everyone else is still on question banks and coding puzzles.'],
+    companies: ['Talent is everywhere. Proof isn’t.', 'LeetCode streaks and HackerRank badges are easy to fake. A proctored CTC Score isn’t, so students prove it, colleges track it and recruiters hire on it.'],
+  },
+};
 const BOX = 'relative isolate flex overflow-hidden rounded-[32px] m:rounded-[20px]';
 const TALL = 'min-h-[min(88vh,860px)] m:min-h-[680px]';
 
 /** Audience switcher, styled per hero so it never reads as another button next to the violet CTA. Plain <a> links (hash change; AudienceSwitch
  *  also catches the click, see there); aria-current marks the selected one; every target is 44px+ on phones.
- *  art / wave: underline text tabs. stage (v4): neutral segmented control, white thumb on a grey track, like an app's view toggle.
- *  window (v5): the browser window's own tabs, so picking an audience opens that tab's screen. */
+ *  home / wave: underline text tabs. stage (v3) / flow (v5): neutral segmented control, white thumb on a grey track, like an app's view toggle.
+ *  window (v4): the browser window's own tabs, so picking an audience opens that tab's screen. */
 function Tabs({ aud, variant }: { aud: string; variant: Variant }) {
-  if (variant === 'stage') return (
+  if (variant === 'stage' || variant === 'flow') return (
     <nav aria-label="Who are you?" className="inline-flex rounded-xl bg-[#EEECF7] p-1">
       {AUD.map(([k, t]) => (
         <a key={k} href={`#${k}`} aria-current={k === aud ? 'true' : undefined} draggable={false}
@@ -84,7 +115,7 @@ function WaveLayer({ id, y, frames, dur, top, bottom }: { id: string; y: number;
 
 const GLOW_BLOB = 'absolute rounded-full will-change-transform motion-safe:animate-drift';
 
-/** v3: violet gradient that slowly pans, two drifting glows, three wave curves morphing at different speeds. */
+/** v2: violet gradient that slowly pans, two drifting glows, three wave curves morphing at different speeds. */
 function WaveBg() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(165deg,#1B1260_0%,#3A2AB0_30%,#5B44E3_55%,#8F7FF5_78%,#9FD3FF_100%)] bg-[length:170%_170%] motion-safe:animate-pan">
@@ -99,7 +130,7 @@ function WaveBg() {
   );
 }
 
-/** Browser chrome around a real app screen: three window dots, then either an address bar (v4) or the audience tabs (v5). */
+/** Browser chrome around a real app screen: three window dots, then either an address bar (v3) or the audience tabs (v4). */
 function AppWindow({ bar, children, className = '' }: { bar: ReactNode; children: ReactNode; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-t-2xl border border-b-0 border-line bg-[#EEECF7] shadow-[0_1px_0_rgba(28,22,65,.04),0_40px_80px_-30px_rgba(73,56,178,.38)] ${className}`}>
@@ -114,16 +145,24 @@ function AppWindow({ bar, children, className = '' }: { bar: ReactNode; children
 
 const CTA_ROW = 'mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 m:flex-col m:items-stretch';
 
-/** Hero shared by every audience: tabs, h1, lead, one filled button and one text link. art / wave paint a background behind centred copy;
- *  stage (v4) and window (v5) lead with the audience's real app screen instead of decoration. */
-function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art' }: { aud: (typeof AUD)[number][0]; art: string; pos: string; h1: [string, string]; lead: string; cta: [string, string]; link: [string, string]; screen: ReactNode; url: string; variant?: Variant }) {
+/** Same props as Editable, but fixed text: the live home page must not be click-to-edit. */
+function Fixed({ as: As = 'p', className = '', ...rest }: { as?: 'h1' | 'p' } & HTMLAttributes<HTMLElement>) {
+  return <As className={`${className} whitespace-pre-line`} {...rest} />;
+}
+
+/** Hero shared by every audience: tabs, h1, lead, one filled button and one text link. home / wave / flow (looping video) paint a background behind centred copy, like the home page;
+ *  stage (v3) and window (v4) lead with the audience's real app screen instead of decoration. */
+export function Hero({ aud, art, pos, cta, link, screen, url, variant }: { aud: Aud; art: string; pos: string; cta: [string, string]; link: [string, string]; screen?: ReactNode; url?: string; variant: Variant }) {
+  const [h1, lead] = HERO_COPY[variant][aud];
+  const editId = `${variant}-${aud}`; // per page: click-to-edit text saved on one draft must not replace the copy on another
+  const light = variant === 'flow'; // the flow video is pale, so its copy is dark
   if (variant === 'stage') return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
       <div className={`${BOX} flex-col items-center bg-[#FBFAFF] ring-1 ring-inset ring-tint`}>
         <div className="flex w-full max-w-[1100px] flex-col items-center px-6 pt-16 text-center m:px-5 m:pt-8">
-          <DragInHero id="stage"><Tabs aud={aud} variant={variant} /></DragInHero>
-          <Editable as="h1" id={aud + '-h1'} data-blur className="mt-8 text-balance font-head text-[clamp(38px,5.4vw,72px)] font-bold leading-[1.02] tracking-[-.035em] text-ink">{h1[0]} {h1[1]}</Editable>
-          <Editable id={aud + '-lead'} className="mt-6 max-w-[760px] text-balance text-lead text-body">{lead}</Editable>
+          <DragInHero id={variant}><Tabs aud={aud} variant={variant} /></DragInHero>
+          <Editable as="h1" id={editId + '-h1'} data-blur className="mt-8 text-balance font-head text-[clamp(38px,5.4vw,72px)] font-bold leading-[1.02] tracking-[-.035em] text-ink">{h1}</Editable>
+          <Editable id={editId + '-lead'} className="mt-6 max-w-[760px] text-balance text-lead text-body">{lead}</Editable>
           <div className={`${CTA_ROW} justify-center m:w-full`}><Pill href={cta[1]}>{cta[0]}</Pill><TextLink href={link[1]}>{link[0]}</TextLink></div>
         </div>
         {/* the screen rises from the bottom edge: the box crops it, so the hero ends on product, not on padding */}
@@ -137,8 +176,8 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
       <div className={`${BOX} min-h-[min(84vh,780px)] bg-[#F4F2FC] ring-1 ring-inset ring-tint m:flex-col`}>
         <div className="relative z-[1] flex w-[58%] flex-none flex-col justify-center py-16 pl-12 pr-8 t:pl-8 m:w-full m:px-5 m:py-8">
-          <Editable as="h1" id={aud + '-h1'} data-blur className="text-balance font-head text-[clamp(30px,3.1vw,48px)] font-bold leading-[1.03] tracking-[-.03em] text-ink">{h1[0]} {h1[1]}</Editable>
-          <Editable id={aud + '-lead'} className="mt-6 text-balance text-[18px] leading-[28px] text-body t:text-[16px] t:leading-[26px]">{lead}</Editable>
+          <Editable as="h1" id={editId + '-h1'} data-blur className="text-balance font-head text-[clamp(30px,3.1vw,48px)] font-bold leading-[1.03] tracking-[-.03em] text-ink">{h1}</Editable>
+          <Editable id={editId + '-lead'} className="mt-6 text-balance text-[18px] leading-[28px] text-body t:text-[16px] t:leading-[26px]">{lead}</Editable>
           <div className={CTA_ROW}><Pill href={cta[1]}>{cta[0]}</Pill><TextLink href={link[1]}>{link[0]}</TextLink></div>
         </div>
         {/* the window runs off the right and bottom edges: it reads as the product itself, not a picture of it */}
@@ -150,27 +189,29 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
       </div>
     </section>
   );
+  const Text = variant === 'home' ? Fixed : Editable;
   const body = (
-    <div className="mx-auto max-w-[1120px] px-6 pt-[clamp(104px,16vh,164px)] text-center text-white m:pt-16">
-      <DragInHero id={variant}><Tabs aud={aud} variant={variant} /></DragInHero>
-      <Editable as="h1" id={aud + '-h1'} data-blur className="mt-8 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]">
-        {h1[0] + '\n' + h1[1]}
-      </Editable>
-      <Editable id={aud + '-lead'} className="mx-auto mt-6 max-w-4xl text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">{lead}</Editable>
+    <div className={`mx-auto max-w-[1120px] px-6 pt-[clamp(104px,16vh,164px)] text-center m:pt-16 ${light ? 'flex w-full flex-col items-center' : ''}`}>
+      {variant === 'home' ? <Tabs aud={aud} variant={variant} /> : <DragInHero id={variant}><Tabs aud={aud} variant={variant} /></DragInHero>}
+      <Text as="h1" id={editId + '-h1'} data-blur className={`mt-8 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] ${light ? 'text-ink' : 'text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]'}`}>
+        {h1}
+      </Text>
+      <Text id={editId + '-lead'} className={`mx-auto mt-6 max-w-4xl text-balance text-lead ${light ? 'text-body' : 'text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]'}`}>{lead}</Text>
       <div className="mt-9 flex items-center justify-center gap-6 m:flex-col m:gap-3">
-        <Pill href={cta[1]} kind="white">{cta[0]}</Pill>
-        <TextLink href={link[1]} dark>{link[0]}</TextLink>
+        <Pill href={cta[1]} kind={light ? undefined : 'white'}>{cta[0]}</Pill>
+        <TextLink href={link[1]} dark={!light}>{link[0]}</TextLink>
       </div>
     </div>
   );
   return (
     <section className="px-4 pt-2 m:px-2" data-hide-sticky>
-      {variant === 'art' ? (
+      {variant === 'home' ? (
         <Art src={art} pos={pos} eager className={`flex items-start justify-center ${TALL}`}
           shade="bg-[linear-gradient(180deg,rgba(10,24,70,.5)_0%,rgba(10,24,70,.34)_55%,rgba(10,24,70,0)_85%)]">{body}</Art>
       ) : (
         <div className={`${BOX} ${TALL} flex-col items-center`}>
-          <WaveBg />
+          {/* slightly oversized: at exact size the video frame edge shows as a dark line on the right and bottom while scrolling */}
+          {light ? <CalmVideo src="/videos/hero-flow.mp4" poster="/images/art/flow.webp" className="pointer-events-none absolute inset-0 -z-10 h-full w-full scale-[1.02] object-cover" /> : <WaveBg />}
           {body}
         </div>
       )}
@@ -179,9 +220,9 @@ function Hero({ aud, art, pos, h1, lead, cta, link, screen, url, variant = 'art'
 }
 
 // banner height follows screen height so small laptops keep room for the content below; focal point sits high so heads stay in frame when it is short
-function ChapterHead({ n, title, art }: { n: string; title: string; art: string }) {
+function ChapterHead({ n, title, art, pos = '50% 25%' }: { n: string; title: string; art: string; pos?: string }) {
   return (
-    <Art src={art} pos="50% 25%" className="flex min-h-[clamp(220px,30vh,300px)] flex-col justify-end p-10 t:p-8 m:min-h-[240px] m:p-6">
+    <Art src={art} pos={pos} className="flex min-h-[clamp(220px,30vh,300px)] flex-col justify-end p-10 t:p-8 m:min-h-[240px] m:p-6">
       <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,10,40,.6)]">Step {n}</p>
       <h3 data-blur className="mt-2 max-w-[760px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.25)]">{title}</h3>
     </Art>
@@ -226,11 +267,10 @@ const BENTO_H = 'font-head text-[22px] font-bold tracking-[-.01em] text-ink';
 const VERDICT = { yes: ['check', 'bg-black/[.06] text-muted'], part: ['minus', 'bg-black/[.06] text-muted'], no: ['x', 'bg-err-bg text-err'] } as const;
 
 /** Students: the current home page body, unchanged below the hero. */
-function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home']; variant?: Variant }) {
+function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home']; variant: Variant }) {
   return (
     <>
-        <Hero aud="students" variant={variant} url="app.crackthecampus.com/dashboard" screen={<AppShot shot="dashboard" className="!rounded-none !border-0" />} art="/images/art/hero.webp" pos="50% 70%" h1={['Prepare for placements.', 'Get hired with confidence.']}
-          lead="Company-wise mock tests under real exam conditions, plus a CTC Score out of 10 that tells you when you’re placement-ready."
+        <Hero aud="students" variant={variant} url="app.crackthecampus.com/dashboard" screen={<AppShot shot="dashboard" className="!rounded-none !border-0" />} art="/images/art/hero.webp" pos="50% 70%"
           cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />
 
         {/* 2 ---------- trust bar (placeholder numbers: content/dummy.ts) ---------- */}
@@ -304,7 +344,7 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
               <p className="mt-5 text-body">Learn, take proctored mock tests under real conditions, get one clear placement readiness score, then walk into your campus drive ready.</p>
             </div>
             <section id="practice" className="scroll-mt-36 pt-14">
-              <ChapterHead n="01" art="/images/art/practice.webp" title="Practice like it’s the real test" />
+              <ChapterHead n="01" art="/images/art/practice.webp" pos="50% 12%" title="Practice like it’s the real test" />
               <Feature p="Courses, aptitude and coding drills, and company-specific mock tests that follow each recruiter’s real pattern. Works in any browser." link={['See company prep', ROUTES.prep]}>
                 <FeatureTabs tabs={[
                   { title: 'Company patterns', body: 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample on its page and full mock tests in the app.', visual: <PrepDeskWin /> },
@@ -315,7 +355,7 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
             </section>
 
             <section id="prove" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="02" art="/images/art/proctored.webp" title="Sit the test before the test" />
+              <ChapterHead n="02" art="/images/art/proctored.webp" pos="50% 68%" title="Sit the test before the test" />
               <Feature p="Timed, AI-proctored mock tests in the free desktop app, so the real test feels familiar. Every mock ends with a section-by-section report on accuracy and time." cta={['Get the desktop app', ROUTES.download]}>
                 <FeatureTabs tabs={[
                   { title: 'Proctored mock tests', body: 'Full timed placement mocks with AI monitoring in a secure window.', visual: <PracticeWin shot="question" /> },
@@ -325,7 +365,7 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
             </section>
 
             <section id="ctc-score" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="03" art="/images/art/ready.webp" title="Know when you’re ready" />
+              <ChapterHead n="03" art="/images/art/ready.webp" pos="50% 8%" title="Know when you’re ready" />
               <div className="mt-10 grid grid-cols-[6fr_5fr] items-center gap-14 m:grid-cols-1 m:gap-10">
                 <div>
                   <p className="text-[18px] leading-[30px] text-body">Your CTC Score is a placement readiness score from 0 to 10. It combines three things:</p>
@@ -343,7 +383,7 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
             </section>
 
             <section id="get-placed" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="04" art="/images/art/stories.webp" title="Get placed" />
+              <ChapterHead n="04" art="/images/art/placed.webp" pos="50% 24%" title="Get placed" />
               <div className="mt-10 max-w-[760px] text-[18px] leading-[30px] text-body">Walk into your campus drive having already sat the test, under the same timer and the same pressure. Your CTC Score tells you when you’re ready for the aptitude round and the interview that follows.</div>
               <div className="mt-6"><Pill href={SIGNUP_URL}>Start preparing free</Pill></div>
             </section>
@@ -453,7 +493,7 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
 
         {/* 12 ---------- closing: painted dusk, one clear action ---------- */}
         <section className="px-4 py-4 m:px-2" data-hide-sticky>
-          <Art src="/images/art/metro.webp" pos="50% 60%" className="flex min-h-[560px] items-center justify-center py-24 m:min-h-[480px]" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
+          <Art src="/images/art/metro.webp" pos="50% 0%" className="flex min-h-[560px] items-end justify-center pb-14 pt-24 m:min-h-[480px] m:pb-10" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
             <div className="max-w-[760px] px-6 text-center text-white">
               <h2 data-blur className="font-head text-h1 font-bold tracking-[-.02em] text-white">Start preparing today</h2>
               <p className="mx-auto mt-5 max-w-[560px] text-[18px] leading-7 text-white/85">Create a free account and take your first company mock test in a minute.</p>
@@ -470,11 +510,10 @@ function Students({ faqs, variant }: { faqs: Awaited<ReturnType<typeof getFaqs>>
 }
 
 /** Institutions: sections reused from /colleges (copy kept in step by hand while this is a draft). */
-function Institutions({ variant }: { variant?: Variant }) {
+export function Institutions({ variant }: { variant: Variant }) {
   return (
     <>
-      <Hero aud="institutions" variant={variant} url="admin.crackthecampus.com/readiness" screen={<div className="bg-alt p-8 m:p-4"><DashWin /></div>} art="/images/art/students.webp" pos="50% 50%" h1={['See every student’s readiness', 'before the recruiter does.']}
-        lead="Run proctored placement exams and track readiness by student, batch and department in one dashboard."
+      <Hero aud="institutions" variant={variant} url="admin.crackthecampus.com/readiness" screen={<div className="bg-alt p-8 m:p-4"><DashWin /></div>} art="/images/art/students.webp" pos="50% 50%"
         cta={['Book a 20-minute demo', ROUTES.demo]} link={['See the admin suite', '#suite']} />
 
       <Sec>
@@ -523,11 +562,10 @@ function Institutions({ variant }: { variant?: Variant }) {
 }
 
 /** Companies (recruiters): placeholder copy from HIRING_DRAFT; no recruiter product page exists yet. */
-function Companies({ variant }: { variant?: Variant }) {
+export function Companies({ variant }: { variant: Variant }) {
   return (
     <>
-      <Hero aud="companies" variant={variant} url="app.crackthecampus.com/assessment" screen={<AppShot shot="question" className="!rounded-none !border-0" />} art="/images/art/metro.webp" pos="50% 60%" h1={['Hire freshers', 'who are ready on day one.']}
-        lead="Meet students who’ve cleared proctored, company-pattern mocks. Shortlist by CTC Score and skills, then run your own assessment."
+      <Hero aud="companies" variant={variant} url="app.crackthecampus.com/assessment" screen={<AppShot shot="question" className="!rounded-none !border-0" />} art="/images/art/metro.webp" pos="50% 60%"
         cta={['Talk to our hiring team', ROUTES.contact]} link={['See how hiring works', '#how-hiring-works']} />
 
       <Sec>
@@ -562,8 +600,8 @@ function Companies({ variant }: { variant?: Variant }) {
   );
 }
 
-/** One draft, several hero looks: art (v2), wave (v3), stage (v4), window (v5). */
-export default async function HomeV2({ variant }: { variant?: Variant }) {
+/** One draft, several hero looks: wave (v2), stage (v3), window (v4), flow (v5). */
+export default async function HomeV2({ variant }: { variant: Variant }) {
   const faqs = await getFaqs();
   return (
     <>

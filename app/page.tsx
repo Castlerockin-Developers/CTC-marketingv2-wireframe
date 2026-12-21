@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { StickyCta } from '@/components/interactive';
+import { AudienceSwitch, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { Bar, CHECK_LI, CHECKS, DashWin, Icon, InterviewWin, MentorWin, PracticeWin, PrepDeskWin, ScoreCard } from '@/components/ui';
 import { BrandLogo } from '@/components/Logo';
@@ -13,6 +13,7 @@ import { SIGNUP_URL, COMPANIES, NOT_AFFILIATED } from '@/content/site';
 import { getFaqs } from '@/lib/cms';
 import { STATS, VIDEO_STORIES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
+import { Companies, Hero, Institutions } from './home-v2/HomeV2';
 
 // Copy follows "CTC Homepage Copy — SEO Version (Same Layout)", H1 replaced by owner (prep + jobs, no company names); one filled button per screen, the rest are text links.
 export const metadata = {
@@ -23,9 +24,9 @@ export const metadata = {
 };
 
 // banner height follows screen height so small laptops keep room for the content below; focal point sits high so heads stay in frame when it is short
-function ChapterHead({ n, title, art }: { n: string; title: string; art: string }) {
+function ChapterHead({ n, title, art, pos = '50% 25%' }: { n: string; title: string; art: string; pos?: string }) {
   return (
-    <Art src={art} pos="50% 25%" className="flex min-h-[clamp(220px,30vh,300px)] flex-col justify-end p-10 t:p-8 m:min-h-[240px] m:p-6">
+    <Art src={art} pos={pos} className="flex min-h-[clamp(220px,30vh,300px)] flex-col justify-end p-10 t:p-8 m:min-h-[240px] m:p-6">
       <p className="text-[15px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,10,40,.6)]">Step {n}</p>
       <h3 data-blur className="mt-2 max-w-[760px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.25)]">{title}</h3>
     </Art>
@@ -70,27 +71,12 @@ const SOON = 'inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1.5 
 const BENTO_H = 'font-head text-[22px] font-bold tracking-[-.01em] text-ink';
 const VERDICT = { yes: ['check', 'bg-black/[.06] text-muted'], part: ['minus', 'bg-black/[.06] text-muted'], no: ['x', 'bg-err-bg text-err'] } as const;
 
-export default async function Home() {
-  const faqs = await getFaqs();
+/** Default tab: the home page body. */
+function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] }) {
   return (
     <>
-      <Header />
-      <Main>
-        {/* 1 ---------- hero: painted campus, one filled button ---------- */}
-        <section className="px-4 pt-2 m:px-2" data-hide-sticky>
-          <Art src="/images/art/hero.webp" pos="50% 70%" eager className="flex min-h-[min(88vh,860px)] items-start justify-center m:min-h-[680px]"
-            shade="bg-[linear-gradient(180deg,rgba(10,24,70,.5)_0%,rgba(10,24,70,.34)_55%,rgba(10,24,70,0)_85%)]">
-            <div className="max-w-[1120px] px-6 pt-[clamp(120px,18vh,180px)] text-center text-white m:pt-20">
-              {/* sized to break into two lines from tablet up; phones wrap more */}
-              <h1 data-blur className="mt-5 text-balance font-head text-[clamp(34px,5vw,56px)] leading-[1.1] font-bold tracking-[-.02em] text-white [text-shadow:0_2px_30px_rgba(0,20,80,.25)]"><span className="block">Prepare for placements.</span> <span className="block">Get hired with confidence.</span></h1>
-              <p className="mx-auto mt-6 max-w-4xl text-balance text-lead text-white/90 [text-shadow:0_1px_16px_rgba(0,20,80,.35)]">Company-wise mock tests under real exam conditions, plus a Crack The Campus Score (CTC Score), your placement-readiness score out of 10, that tells you when you’re ready.</p>
-              <div className="mt-9 flex items-center justify-center gap-6 m:flex-col m:gap-3">
-                <Pill href={SIGNUP_URL} kind="white">Start practicing free</Pill>
-                <TextLink href="#how-it-works" dark>See how it works</TextLink>
-              </div>
-            </div>
-          </Art>
-        </section>
+        {/* 1 ---------- hero: painted wave, audience tabs, one filled button (copy: HERO_COPY.home in home-v2/HomeV2.tsx) ---------- */}
+        <Hero aud="students" variant="home" art="/images/art/hero.webp" pos="50% 70%" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />
 
         {/* 2 ---------- trust bar (placeholder numbers: content/dummy.ts) ---------- */}
         <section className="py-14 m:py-12">
@@ -105,7 +91,7 @@ export default async function Home() {
         </section>
 
         {/* 3 ---------- companies: rolling logo grid ---------- */}
-        <section className="pb-[86px] pt-2 m:pb-14" id="companies">
+        <section className="pb-[86px] pt-2 m:pb-14" id="top-companies">
           <div className={tw.wrap}>
             <h2 data-blur className={`mx-auto max-w-[720px] text-center ${H2}`}>Mock tests for every company</h2>
             <p className="mx-auto mt-4 max-w-[600px] text-center text-body">Each recruiter has its own rounds, timings and question styles. Pick a company, practice its exact pattern and finish every path with a timed placement mock test.</p>
@@ -163,7 +149,7 @@ export default async function Home() {
               <p className="mt-5 text-body">Learn, take proctored mock tests under real conditions, get one clear placement readiness score, then walk into your campus drive ready.</p>
             </div>
             <section id="practice" className="scroll-mt-36 pt-14">
-              <ChapterHead n="01" art="/images/art/practice.webp" title="Practice like it’s the real test" />
+              <ChapterHead n="01" art="/images/art/practice.webp" pos="50% 12%" title="Practice like it’s the real test" />
               <Feature p="Courses, aptitude and coding drills, and company-specific mock tests that follow each recruiter’s real pattern. Works in any browser." link={['See company prep', ROUTES.prep]}>
                 <FeatureTabs tabs={[
                   { title: 'Company patterns', body: 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample on its page and full mock tests in the app.', visual: <PrepDeskWin /> },
@@ -174,7 +160,7 @@ export default async function Home() {
             </section>
 
             <section id="prove" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="02" art="/images/art/proctored.webp" title="Sit the test before the test" />
+              <ChapterHead n="02" art="/images/art/proctored.webp" pos="50% 68%" title="Sit the test before the test" />
               <Feature p="Timed, AI-proctored mock tests in the free desktop app, so the real test feels familiar. Every mock ends with a section-by-section report on accuracy and time." cta={['Get the desktop app', ROUTES.download]}>
                 <FeatureTabs tabs={[
                   { title: 'Proctored mock tests', body: 'Full timed placement mocks with AI monitoring in a secure window.', visual: <PracticeWin shot="question" /> },
@@ -184,7 +170,7 @@ export default async function Home() {
             </section>
 
             <section id="ctc-score" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="03" art="/images/art/ready.webp" title="Know when you’re ready" />
+              <ChapterHead n="03" art="/images/art/ready.webp" pos="50% 8%" title="Know when you’re ready" />
               <div className="mt-10 grid grid-cols-[6fr_5fr] items-center gap-14 m:grid-cols-1 m:gap-10">
                 <div>
                   <p className="text-[18px] leading-[30px] text-body">Your CTC Score is a placement readiness score from 0 to 10. It combines three things:</p>
@@ -202,7 +188,7 @@ export default async function Home() {
             </section>
 
             <section id="get-placed" className="scroll-mt-36 pt-sec">
-              <ChapterHead n="04" art="/images/art/stories.webp" title="Get placed" />
+              <ChapterHead n="04" art="/images/art/placed.webp" pos="50% 24%" title="Get placed" />
               <div className="mt-10 max-w-[760px] text-[18px] leading-[30px] text-body">Walk into your campus drive having already sat the test, under the same timer and the same pressure. Your CTC Score tells you when you’re ready for the aptitude round and the interview that follows.</div>
               <div className="mt-6"><Pill href={SIGNUP_URL}>Start preparing free</Pill></div>
             </section>
@@ -294,11 +280,11 @@ export default async function Home() {
           </div>
         </section>
 
-        <FaqSec h="Questions students ask" items={faqs.home} />
+        <FaqSec h="Questions students ask" items={faqs} />
 
         {/* 12 ---------- closing: painted dusk, one clear action ---------- */}
         <section className="px-4 py-4 m:px-2" data-hide-sticky>
-          <Art src="/images/art/metro.webp" pos="50% 60%" className="flex min-h-[560px] items-center justify-center py-24 m:min-h-[480px]" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
+          <Art src="/images/art/metro.webp" pos="50% 0%" className="flex min-h-[560px] items-end justify-center pb-14 pt-24 m:min-h-[480px] m:pb-10" shade="bg-[linear-gradient(180deg,rgba(8,12,40,.45),rgba(8,12,40,.25)_50%,rgba(8,12,40,.55))]">
             <div className="max-w-[760px] px-6 text-center text-white">
               <h2 data-blur className="font-head text-h1 font-bold tracking-[-.02em] text-white">Start preparing today</h2>
               <p className="mx-auto mt-5 max-w-[560px] text-[18px] leading-7 text-white/85">Create a free account and take your first company mock test in a minute.</p>
@@ -309,9 +295,20 @@ export default async function Home() {
             </div>
           </Art>
         </section>
+      <StickyCta cta="Start practicing free" href={SIGNUP_URL} />
+    </>
+  );
+}
+
+export default async function Home() {
+  const faqs = await getFaqs();
+  return (
+    <>
+      <Header />
+      <Main>
+        <AudienceSwitch panels={{ students: <Students faqs={faqs.home} />, institutions: <Institutions variant="home" />, companies: <Companies variant="home" /> }} />
       </Main>
       <Footer disclaim={NOT_AFFILIATED} />
-      <StickyCta cta="Start practicing free" href={SIGNUP_URL} />
     </>
   );
 }
