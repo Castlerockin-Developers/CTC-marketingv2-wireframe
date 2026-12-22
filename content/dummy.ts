@@ -97,7 +97,7 @@ export const CONTESTS: Contest[] = [
 ];
 
 /**
- * DUMMY copy for the "Companies" (recruiters) tab of the dev-only /home-v2/ draft. No hiring product or recruiter page exists yet:
+ * DUMMY copy for the "Companies" (recruiters) tab of the home page. No hiring product or recruiter page exists yet:
  * every claim below is a placeholder for the owner to confirm or rewrite before any of it reaches a real page.
  */
 export const HIRING_DRAFT = {

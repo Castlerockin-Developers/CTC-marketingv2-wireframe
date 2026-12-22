@@ -7,7 +7,7 @@ import { ROUTES } from '../content/routes';
 test.use({ baseURL: process.env.BASE_URL || 'http://localhost:3191' });
 
 const REG = ROUTES.codeNova3Registered;
-const SKIP = new Set<string>([ROUTES.homeV2, ROUTES.homeV3, ROUTES.homeV4, ROUTES.homeV5, ROUTES.styleguide]);
+const SKIP = new Set<string>([ROUTES.styleguide]);
 const paths = [
   ...Object.values(ROUTES).flatMap((v) => (typeof v === 'string' && !SKIP.has(v) ? [v] : [])),
   ROUTES.company('infosys'), ROUTES.companyGame('capgemini'), ROUTES.companyPseudocode('capgemini'), ROUTES.course('java'), ROUTES.product('jobs'),

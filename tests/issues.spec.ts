@@ -71,8 +71,8 @@ test('#20 empty case-studies page is hidden from nav, footer and sitemap', async
 
 test('#27 photo CTAs: secondary button and caption have a solid backing', async ({ page }) => {
   await visit(page, '/');
-  const alphas = await page.locator('main section').first().evaluate((s) =>
-    [...s.querySelectorAll('a:not([data-btn]), p.rounded-full')].map((el) => Number((getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [])[3] ?? 1)));
+  const alphas = await page.locator('main section[data-hide-sticky]').last().evaluate((s) =>
+    [...s.querySelectorAll('a:not([data-btn]):not(nav a), p.rounded-full')].map((el) => Number((getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [])[3] ?? 1)));
   expect(alphas.length).toBeGreaterThan(0);
   for (const a of alphas) expect(a).toBeGreaterThanOrEqual(0.5);
 });
@@ -90,7 +90,7 @@ test('page still renders when localStorage is blocked', async ({ page }) => {
 });
 
 test('student promo banner stays off college pages and the Infosys page', async ({ page }) => {
-  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free Infosys mock test' });
+  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free company-specific mock test' });
   await visit(page, '/');
   await expect(promo).toHaveCount(1);
   for (const p of ['/colleges/', '/colleges/demo/', '/prep/infosys/']) { await visit(page, p); await expect(promo).toHaveCount(0); }

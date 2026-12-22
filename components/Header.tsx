@@ -7,7 +7,6 @@ import { Icon } from './ui';
 import { btn, SITE, tw } from './tw';
 import { BrandLogo } from './Logo';
 import { SIGNUP_URL, LOGIN_URL, COLLEGE_LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_NAV, STUDENT_NAV, type NavItem } from '@/content/site';
-import { INFOSYS } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
 
 
@@ -91,11 +90,11 @@ export default function Header({ progress }: { progress?: boolean }) {
   return (
     <>
       {promo && !isCol && !path.startsWith(ROUTES.company('infosys')) && (
-        <div className="relative flex min-h-11 items-center justify-center bg-act px-12">
-          <Link className="inline-flex min-h-11 items-center gap-2 text-center text-[14px] font-medium !text-white !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
-            <span>Try a free Infosys mock test<span className="m:hidden">: 10 questions, {INFOSYS.minutes} minutes, no sign-up</span></span><Icon name="arrow" />
+        <div className="relative flex min-h-11 items-center justify-center border-b border-line bg-tint px-12">
+          <Link className="inline-flex min-h-11 items-center gap-2 text-center text-[14px] font-medium !text-act !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
+            <span>Try a free company-specific mock test<span className="m:hidden">: 10 questions, done in minutes, no sign-up</span></span><Icon name="arrow" />
           </Link>
-          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-white opacity-80 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
+          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-act opacity-70 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
             <Icon name="x" />
           </button>
         </div>

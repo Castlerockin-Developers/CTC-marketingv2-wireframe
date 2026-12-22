@@ -13,7 +13,7 @@ import { SIGNUP_URL, COMPANIES, NOT_AFFILIATED } from '@/content/site';
 import { getFaqs } from '@/lib/cms';
 import { STATS, VIDEO_STORIES } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
-import { Companies, Hero, Institutions } from './home-v2/HomeV2';
+import { Companies, Hero, Institutions } from '@/components/HomeAudiences';
 
 // Copy follows "CTC Homepage Copy — SEO Version (Same Layout)", H1 replaced by owner (prep + jobs, no company names); one filled button per screen, the rest are text links.
 export const metadata = {
@@ -75,8 +75,8 @@ const VERDICT = { yes: ['check', 'bg-black/[.06] text-muted'], part: ['minus', '
 function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] }) {
   return (
     <>
-        {/* 1 ---------- hero: painted wave, audience tabs, one filled button (copy: HERO_COPY.home in home-v2/HomeV2.tsx) ---------- */}
-        <Hero aud="students" variant="home" art="/images/art/hero.webp" pos="50% 70%" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />
+        {/* 1 ---------- hero: AI backdrop, audience tabs, one filled button (copy: HERO_COPY in components/HomeAudiences.tsx) ---------- */}
+        <Hero aud="students" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />
 
         {/* 2 ---------- trust bar (placeholder numbers: content/dummy.ts) ---------- */}
         <section className="py-14 m:py-12">
@@ -306,7 +306,7 @@ export default async function Home() {
     <>
       <Header />
       <Main>
-        <AudienceSwitch panels={{ students: <Students faqs={faqs.home} />, institutions: <Institutions variant="home" />, companies: <Companies variant="home" /> }} />
+        <AudienceSwitch panels={{ students: <Students faqs={faqs.home} />, institutions: <Institutions />, companies: <Companies /> }} />
       </Main>
       <Footer disclaim={NOT_AFFILIATED} />
     </>

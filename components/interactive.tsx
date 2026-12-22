@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { createElement, Fragment, useEffect, useId, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './ui';
 import { btn, FORM_NOTE, INP, tw } from './tw';
 import type { Faq as FaqT } from '@/content/site';
@@ -188,7 +188,7 @@ export function AudienceSwitch({ panels }: { panels: Record<string, ReactNode> }
   useEffect(() => {
     const read = () => { const h = location.hash.slice(1); if (keys.includes(h)) setK(h); else if (!h) setK(keys[0]); };
     // Lenis (smooth scroll) takes over #links and changes the URL without a hashchange event, so also act on the click itself.
-    // Bubble phase on document: a click DragInHero cancels after a drag stops at React's root and never gets here.
+    // Bubble phase on document, so in-page handlers that stop a click still win.
     const click = (e: MouseEvent) => {
       const h = (e.target as Element).closest?.('a[href^="#"]')?.getAttribute('href')?.slice(1);
       if (!h || !keys.includes(h)) return;
@@ -208,125 +208,4 @@ export function AudienceSwitch({ panels }: { panels: Record<string, ReactNode> }
   // keyed so a switch mounts a fresh panel: the panels are server-rendered markup, and patching one into another in place breaks wherever
   // Motion.tsx has already split a heading into word spans (the h1 kept the old audience's text)
   return <Fragment key={k}>{panels[k]}</Fragment>;
-}
-
-/** <svg> whose SMIL animations (<animate>) pause for reduced-motion users: CSS media queries can't stop SMIL. */
-export function CalmSvg(props: React.SVGProps<SVGSVGElement>) {
-  const ref = useRef<SVGSVGElement>(null);
-  useEffect(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.pauseAnimations(); }, []);
-  return <svg ref={ref} {...props} />;
-}
-
-/** Decorative looping background video. Started from script, not autoPlay, so visitors with reduced motion keep the still poster. */
-export function CalmVideo(props: React.VideoHTMLAttributes<HTMLVideoElement>) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.play().catch(() => { /* blocked (e.g. low-power mode): the poster stays */ }); }, []);
-  return <video ref={ref} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} {...props} />;
-}
-
-/** Lets its child (the hero audience switcher) be dragged anywhere inside the hero box (the <section>'s child), never past its edges.
- *  Mouse or pen: drag straight away. Touch: press and hold ~0.3s, then drag; a quick swipe still scrolls the page. A drag never counts as a click on a tab.
- *  Position is cosmetic, so there is no keyboard equivalent: the tabs themselves work by click, tap and keyboard wherever they sit.
- *  The offset is kept per hero for the session, so it stays put when the audience panel (and this component) remounts. */
-export function DragInHero({ id, className = 'inline-flex', children }: { id: string; className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [drag, setDrag] = useState(false);
-  const [vert, setVert] = useState(false); // tabs stacked in a column instead of a row
-  const live = useRef(pos), moved = useRef(false), held = useRef(false);
-  const key = `ctc-switcher-${id}`;
-  // keep the switcher inside the hero: limits are worked out from where it would sit with no offset
-  const place = (x: number, y: number) => {
-    const el = ref.current, box = el?.closest('section > div'); // the rounded hero box, not the padded <section> around it
-    if (el && box) {
-      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), nx = r.left - live.current.x, ny = r.top - live.current.y;
-      x = Math.min(Math.max(x, b.left - nx), b.right - r.width - nx);
-      y = Math.min(Math.max(y, b.top - ny), b.bottom - r.height - ny);
-    }
-    live.current = { x, y };
-    setPos(live.current);
-    try { localStorage.setItem(key, JSON.stringify(live.current)); } catch { /* private mode: position just isn't remembered */ }
-  };
-  useEffect(() => {
-    // no clamping here: on a fresh mount the hero is still sizing (screens loading), and clamping then pulls the switcher back home
-    try { const s = JSON.parse(localStorage.getItem(key) || 'null'); if (s) setPos((live.current = { x: +s.x || 0, y: +s.y || 0 })); } catch { /* bad or missing value: start at home */ }
-    setVert(localStorage.getItem(key + '-vert') === '1');
-    const el = ref.current;
-    if (!el) return;
-    // links and images inside would otherwise start the browser's own drag-and-drop (a ghost link), which swallows the pointer
-    el.querySelectorAll('a, img').forEach((n) => ((n as HTMLElement).draggable = false));
-    // once a touch hold has armed the drag, stop the page from scrolling under the finger (needs a non-passive listener)
-    const tm = (e: TouchEvent) => { if (held.current) e.preventDefault(); };
-    const cm = (e: Event) => { if (held.current || moved.current) e.preventDefault(); }; // long-press menu on links
-    el.addEventListener('touchmove', tm, { passive: false }); el.addEventListener('contextmenu', cm);
-    return () => { el.removeEventListener('touchmove', tm); el.removeEventListener('contextmenu', cm); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- restore once on mount
-  // the switcher changes shape when it flips, so pull it back inside the hero
-  const flipped = useRef(false);
-  useEffect(() => { if (flipped.current) place(live.current.x, live.current.y); flipped.current = true; }, [vert]); // eslint-disable-line react-hooks/exhaustive-deps
-  const flip = () => setVert((v) => { try { localStorage.setItem(key + '-vert', v ? '0' : '1'); } catch { /* not remembered */ } return !v; });
-  const start = (e: React.PointerEvent) => {
-    if (e.button !== 0) return;
-    const sx = e.clientX, sy = e.clientY, o = live.current, touch = e.pointerType === 'touch';
-    moved.current = false; held.current = false;
-    // touch: arm only after a still hold, so a swipe that starts here scrolls the page as usual
-    const timer = touch ? setTimeout(() => { held.current = true; setDrag(true); navigator.vibrate?.(10); }, 300) : 0;
-    const move = (ev: PointerEvent) => {
-      const far = Math.hypot(ev.clientX - sx, ev.clientY - sy);
-      if (touch && !held.current) { if (far > 8) up(); return; } // finger moved before the hold: it's a scroll
-      if (!moved.current && far < 5) return; // small wobble is still a click
-      moved.current = true; setDrag(true);
-      place(o.x + ev.clientX - sx, o.y + ev.clientY - sy);
-    };
-    const up = () => {
-      clearTimeout(timer); held.current = false; setDrag(false);
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
-    };
-    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  };
-  return (
-    <div ref={ref} data-vert={vert || undefined} onPointerDown={start} onDragStart={(e) => e.preventDefault()}
-      onClickCapture={(e) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; } }}
-      className={`group/sw relative z-10 items-center gap-1 select-none [-webkit-touch-callout:none] transition-[filter] ${vert ? '[&_nav]:flex-col [&_nav]:items-stretch [&_nav]:gap-1 [&_nav_a]:justify-start' : ''} ${drag ? 'cursor-grabbing drop-shadow-[0_8px_16px_rgba(28,22,65,.18)]' : 'cursor-grab'} ${className}`}
-      style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}>
-      {children}
-      {/* shown on hover or keyboard focus; always shown on touch screens, which have no hover */}
-      <button type="button" onClick={flip} onPointerDown={(e) => e.stopPropagation()} aria-pressed={vert}
-        aria-label={vert ? 'Show tabs in a row' : 'Stack tabs in a column'} title={vert ? 'Show tabs in a row' : 'Stack tabs in a column'}
-        className="grid h-8 w-8 flex-none cursor-pointer place-items-center rounded-lg border border-line bg-white text-body opacity-0 shadow-sm transition-opacity hover:text-ink focus-visible:opacity-100 group-hover/sw:opacity-100 m:h-11 m:w-11 [@media(hover:none)]:opacity-100">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className={`transition-transform ${vert ? 'rotate-90' : ''}`}>
-          <path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
-/** Draft-page copy you can click and type over to try wording. Kept in localStorage under `id`; Enter finishes, Escape puts the original back.
- *  Plain text only (no pasted formatting); nothing is written to the code or the CMS. */
-export function Editable({ id, as = 'p', className = '', children, ...rest }: { id: string; as?: 'h1' | 'p' } & HTMLAttributes<HTMLElement>) {
-  const ref = useRef<HTMLElement>(null), orig = useRef('');
-  const key = 'ctc-edit-' + id;
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    orig.current = el.textContent || ''; // not innerText: that reads '' while the heading is still hidden for its entrance
-    const saved = localStorage.getItem(key);
-    if (saved !== null) el.textContent = saved; // flattens any SplitText word spans; the is-split class stays on the element
-  }, [key]);
-  const save = () => {
-    const el = ref.current;
-    if (!el) return;
-    const t = (el.textContent || '').trim();
-    if (!t || t === orig.current) { localStorage.removeItem(key); el.textContent = orig.current; } else localStorage.setItem(key, t);
-  };
-  return createElement(as, {
-    ...rest, ref, contentEditable: 'plaintext-only', suppressContentEditableWarning: true, spellCheck: false, title: 'Click to edit',
-    className: `${className} whitespace-pre-line cursor-text rounded-lg outline-dashed outline-2 outline-offset-4 outline-transparent hover:outline-current/25 focus:outline-current/50`,
-    onBlur: save,
-    onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
-      if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
-      if (e.key === 'Escape') { e.currentTarget.textContent = orig.current; e.currentTarget.blur(); }
-    },
-  }, children);
 }

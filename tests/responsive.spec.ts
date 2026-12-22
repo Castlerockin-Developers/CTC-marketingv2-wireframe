@@ -2,8 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { ROUTES } from '../content/routes';
 
 // Every page in ROUTES at every project width: layout, one h1, header row, console errors, alt text, accessible names, links, mobile menu.
-// Dev-only drafts and the styleguide are skipped. Dynamic routes get sample slugs.
-const SKIP = new Set<string>([ROUTES.homeV2, ROUTES.homeV3, ROUTES.homeV4, ROUTES.homeV5, ROUTES.styleguide]);
+// The styleguide is skipped. Dynamic routes get sample slugs.
+const SKIP = new Set<string>([ROUTES.styleguide]);
 const paths = [
   ...Object.values(ROUTES).flatMap((v) => (typeof v === 'string' && !SKIP.has(v) ? [v] : [])),
   ROUTES.company('infosys'), ROUTES.companyGame('capgemini'), ROUTES.companyPseudocode('capgemini'),
