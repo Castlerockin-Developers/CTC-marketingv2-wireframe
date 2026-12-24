@@ -6,14 +6,14 @@ import { AudienceSwitch, StickyCta } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { Bar, CHECK_LI, CHECKS, DashWin, Icon, InterviewWin, MentorWin, PracticeWin, PrepDeskWin, ScoreCard } from '@/components/ui';
 import { BrandLogo } from '@/components/Logo';
-import { CompanySwap, FeatureTabs, JourneyBar, VideoStories } from '@/components/home';
+import { CompanySwap, FeatureTabs, JourneyBar } from '@/components/home';
 import { tw } from '@/components/tw';
 import { Art, GLOW, H2, Pill, TextLink } from '@/components/brand';
 import { SIGNUP_URL, COMPANIES, NOT_AFFILIATED } from '@/content/site';
 import { getFaqs } from '@/lib/cms';
-import { STATS, VIDEO_STORIES } from '@/content/dummy';
+import { STATS } from '@/content/dummy';
 import { ROUTES } from '@/content/routes';
-import { Companies, Hero, Institutions } from '@/components/HomeAudiences';
+import { Hero } from '@/components/HomeAudiences';
 
 // Copy follows "CTC Homepage Copy — SEO Version (Same Layout)", H1 replaced by owner (prep + jobs, no company names); one filled button per screen, the rest are text links.
 export const metadata = {
@@ -71,13 +71,10 @@ const SOON = 'inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1.5 
 const BENTO_H = 'font-head text-[22px] font-bold tracking-[-.01em] text-ink';
 const VERDICT = { yes: ['check', 'bg-black/[.06] text-muted'], part: ['minus', 'bg-black/[.06] text-muted'], no: ['x', 'bg-err-bg text-err'] } as const;
 
-/** Default tab: the home page body. */
+/** Home page body below the hero; the same for every audience tab. */
 function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] }) {
   return (
     <>
-        {/* 1 ---------- hero: AI backdrop, audience tabs, one filled button (copy: HERO_COPY in components/HomeAudiences.tsx) ---------- */}
-        <Hero aud="students" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />
-
         {/* 2 ---------- trust bar (placeholder numbers: content/dummy.ts) ---------- */}
         <section className="py-14 m:py-12">
           <div className={tw.wrap}>
@@ -195,14 +192,6 @@ function Students({ faqs }: { faqs: Awaited<ReturnType<typeof getFaqs>>['home'] 
           </div>
         </div>
 
-        {/* 6a ---------- student video testimonials (DUMMY data in content/dummy.ts until real videos exist) ---------- */}
-        <section className="pb-sec">
-          <div className={tw.wrap}>
-            <h2 data-blur className={`mx-auto max-w-[720px] text-balance text-center ${H2}`}>Hear it from students who got placed</h2>
-            <VideoStories items={VIDEO_STORIES} companies={COMPANIES} />
-          </div>
-        </section>
-
         {/* 6b ---------- AI interviews (copy doc §6): bento of product snippets ---------- */}
         <section className="py-16 m:py-12">
           <div className={tw.wrap}>
@@ -306,7 +295,13 @@ export default async function Home() {
     <>
       <Header />
       <Main>
-        <AudienceSwitch panels={{ students: <Students faqs={faqs.home} />, institutions: <Institutions />, companies: <Companies /> }} />
+        {/* 1 ---------- hero: the audience tabs swap only this (copy: HERO_COPY in components/HomeAudiences.tsx) ---------- */}
+        <AudienceSwitch panels={{
+          students: <Hero aud="students" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />,
+          institutions: <Hero aud="institutions" cta={['Book a 20-minute demo', ROUTES.demo]} link={['See training for colleges', ROUTES.colleges]} />,
+          companies: <Hero aud="companies" cta={['Talk to our hiring team', ROUTES.contact]} />,
+        }} />
+        <Students faqs={faqs.home} />
       </Main>
       <Footer disclaim={NOT_AFFILIATED} />
     </>

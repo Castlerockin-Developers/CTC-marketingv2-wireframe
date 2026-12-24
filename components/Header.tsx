@@ -70,9 +70,9 @@ export default function Header({ progress }: { progress?: boolean }) {
 
   // shortcut: dismissal is read after mount, so a returning visitor sees the banner for one frame; move to a cookie read on the server if that flash matters.
   const [promo, setPromo] = useState(true);
-  // localStorage throws when storage is blocked; then the banner just shows, and closing it lasts for this page view
-  useEffect(() => { try { if (localStorage.getItem('ctc-promo-hidden')) setPromo(false); } catch {} }, []);
-  const hidePromo = () => { try { localStorage.setItem('ctc-promo-hidden', '1'); } catch {} setPromo(false); };
+  // closing lasts for this browser session, so the banner returns on the next visit; storage throws when blocked, then closing lasts for this page view
+  useEffect(() => { try { if (sessionStorage.getItem('ctc-promo-hidden')) setPromo(false); } catch {} }, []);
+  const hidePromo = () => { try { sessionStorage.setItem('ctc-promo-hidden', '1'); } catch {} setPromo(false); };
 
   const close = () => setOpen(null);
   const navBtn = (label: string, key: string, items: NavItem[], cls = '', foot?: React.ReactNode) => (
@@ -90,11 +90,11 @@ export default function Header({ progress }: { progress?: boolean }) {
   return (
     <>
       {promo && !isCol && !path.startsWith(ROUTES.company('infosys')) && (
-        <div className="relative flex min-h-11 items-center justify-center border-b border-line bg-tint px-12">
-          <Link className="inline-flex min-h-11 items-center gap-2 text-center text-[14px] font-medium !text-act !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
-            <span>Try a free company-specific mock test<span className="m:hidden">: 10 questions, done in minutes, no sign-up</span></span><Icon name="arrow" />
+        <div className="relative flex min-h-9 items-center justify-center bg-[#FFD43B] px-12">
+          <Link className="relative inline-flex min-h-9 items-center gap-2 text-center text-[14px] font-semibold after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] !text-ink !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
+            <span>Try a free mock test<span className="m:hidden">, in a few minutes</span>, no sign-up</span><Icon name="arrow" />
           </Link>
-          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-act opacity-70 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
+          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-ink opacity-70 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
             <Icon name="x" />
           </button>
         </div>

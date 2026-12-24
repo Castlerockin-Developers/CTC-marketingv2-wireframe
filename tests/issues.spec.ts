@@ -78,10 +78,12 @@ test('#27 photo CTAs: secondary button and caption have a solid backing', async 
 });
 
 // Code review fixes
-test('page still renders when localStorage is blocked', async ({ page }) => {
+test('page still renders when storage is blocked', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
+  await page.addInitScript(() => {
+    for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('blocked', 'SecurityError'); } });
+  });
   await visit(page, '/');
   await expect(page.locator('h1')).toBeVisible();
   await page.getByRole('button', { name: 'Close banner' }).click();
@@ -89,8 +91,18 @@ test('page still renders when localStorage is blocked', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('closed promo banner stays closed this session, then returns', async ({ page, context }) => {
+  await visit(page, '/');
+  await page.getByRole('button', { name: 'Close banner' }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Close banner' })).toHaveCount(0);
+  const fresh = await context.newPage(); // new tab = new session storage
+  await fresh.goto('/');
+  await expect(fresh.getByRole('button', { name: 'Close banner' })).toBeVisible();
+});
+
 test('student promo banner stays off college pages and the Infosys page', async ({ page }) => {
-  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free company-specific mock test' });
+  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free mock test' });
   await visit(page, '/');
   await expect(promo).toHaveCount(1);
   for (const p of ['/colleges/', '/colleges/demo/', '/prep/infosys/']) { await visit(page, p); await expect(promo).toHaveCount(0); }

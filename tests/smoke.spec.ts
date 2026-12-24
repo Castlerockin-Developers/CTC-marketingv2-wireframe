@@ -40,7 +40,7 @@ test('home h2 headings fit in two lines', async ({ page }) => {
   expect(long).toEqual([]);
 });
 
-// the hero tabs swap the whole page by URL hash, and Back returns to the previous audience
+// the hero tabs swap only the hero by URL hash (the body below stays), and Back returns to the previous audience
 test('home audience tabs switch the page', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const tabs = page.getByRole('navigation', { name: 'Who are you?' });
@@ -48,6 +48,7 @@ test('home audience tabs switch the page', async ({ page }) => {
     await tabs.getByRole('link', { name: tab }).click();
     await expect(page.locator('h1')).toContainText(h1);
     await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Mock tests for every company' })).toBeVisible();
   }
   await page.goBack();
   await expect(page.locator('h1')).toContainText('Placement training for the AI era');
