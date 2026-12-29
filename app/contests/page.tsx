@@ -26,7 +26,7 @@ export default async function Contests() {
       ] }}
       band={{ h: 'The next contest is open', p: `Code Nova 3 runs on ${CONTEST.date}. Registration is free.`, cta: ['Register free', ROUTES.codeNova3], link: ['Download the app', ROUTES.download] }}
       sticky={['Code Nova 3', 'Free to enter', 'Register free', ROUTES.codeNova3]}>
-      <PageBanner art="/images/art/contests.webp" pos="50% 60%" eyebrow="Contests" h1="Monthly coding contests for college students"
+      <PageBanner scene="laptop" eyebrow="Contests" h1="Monthly coding contests for college students"
         sub={<>Every month, test your skills against students from other colleges in a proctored contest.<span className="m:hidden"> Top performers win rewards, and every finisher earns recognition on their CTC Score profile.</span></>}
         cta={['Register for Code Nova 3', ROUTES.codeNova3]} link={['Past results', '#results']} crumb={<Crumb items={[['Home', ROUTES.home], ['Contests']]} />} />
 

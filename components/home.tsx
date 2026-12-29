@@ -95,7 +95,7 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
           </button>
         ))}
       </div>
-      <div className="relative overflow-hidden rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5FF_0%,transparent_55%),radial-gradient(80%_110%_at_100%_100%,#BFE3FF_0%,transparent_60%),linear-gradient(135deg,#EEF0FF,#F4F8FF)]">
+      <div className="relative overflow-hidden rounded-[24px] [background:var(--glow)]">
         <div className="grid grid-cols-[minmax(0,1fr)] aspect-[4/3] has-[[data-shot]]:aspect-auto nav:aspect-[16/10] m:aspect-auto m:min-h-[320px] m:has-[[data-shot]]:min-h-0">
           {tabs.map((t, i) => (
             <div key={t.title} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`}
@@ -120,7 +120,7 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
       const sec = document.getElementById(id);
       if (!fill || !sec || !link) return;
       ScrollTrigger.create({
-        // fixed line just below the sticky bars (a tab click lands a section's top at ~224px: scroll-mt-36 + Lenis offset 80),
+        // fixed line just below the sticky bars (a tab click lands a section's top at ~224px: scroll-mt-36 + scroll-padding 80),
         // so the lit tab is the section being read, at any viewport height
         trigger: sec, start: 'top 240px', end: 'bottom 240px',
         onUpdate: (s) => { fill.style.transform = `scaleX(${s.progress})`; },
@@ -134,7 +134,7 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
     });
   }, { scope: root });
   return (
-    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-white/[.97] m:top-16">
+    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-[color-mix(in_srgb,var(--bg)_97%,transparent)] m:top-16">
       <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none gap-8 px-mar nav:gap-6 nav:overflow-x-auto nav:[scrollbar-width:none] nav:[&::-webkit-scrollbar]:hidden m:gap-5">
         {items.map(([t, id], i) => (
           <li key={id} className="flex-1 m:flex-none">

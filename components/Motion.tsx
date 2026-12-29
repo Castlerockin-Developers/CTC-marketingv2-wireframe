@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
-import Lenis from 'lenis';
+import { watchFrames } from './lite';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -14,34 +14,35 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 const REVEAL = '[data-reveal]';
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let lenis: Lenis | null = null;
-
 export default function Motion() {
   const path = usePathname();
 
-  // One Lenis for the whole session, driven by GSAP's ticker so ScrollTrigger and Lenis share a frame.
+  // Scrolling is the browser's own (globals.css): it stays smooth while scripts are busy, which a scripted scroll cannot on a slow laptop.
   useEffect(() => {
     if (calm()) return;
-    // Frame-based smoothing: follows trackpads and wheels without restarting an animation per tick; 0.12 glides briefly and settles fast.
-    lenis = new Lenis({ autoRaf: false, anchors: { offset: -80 }, lerp: 0.12 });
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = (t: number) => lenis?.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(tick); lenis?.destroy(); lenis = null; };
+    // Glide only after a click on a same-page link: always-on smooth scrolling breaks the Back button's return to where the reader was.
+    let t = 0;
+    const glide = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');
+      if (!a || a.pathname !== location.pathname || a.host !== location.host) return;
+      const { style } = document.documentElement; style.scrollBehavior = 'smooth';
+      clearTimeout(t); t = window.setTimeout(() => { style.scrollBehavior = ''; }, 1500);
+    };
+    document.addEventListener('click', glide, true);
+    const stop = watchFrames();
+    return () => { stop(); clearTimeout(t); document.removeEventListener('click', glide, true); };
   }, []);
 
   useGSAP(() => {
-    lenis?.scrollTo(0, { immediate: true });
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Signature: headings resolve word by word out of a blur.
-      // every page heading gets it, except inside article text and forms (same selector as globals.css)
-      gsap.utils.toArray<HTMLElement>('[data-blur], main h1, main h2').filter((el) => !el.closest('article, form')).forEach((el) => {
+      // Signature: headings resolve word by word (no blur: it is redrawn every frame and stalls slow laptops).
+      // every page heading gets it, except inside article text and forms, and [data-now] headings that must show at once (same selector as globals.css)
+      gsap.utils.toArray<HTMLElement>('[data-blur], main h1, main h2').filter((el) => !el.closest('article, form, [data-now]')).forEach((el) => {
         const split = SplitText.create(el, { type: 'words', aria: 'auto' });
         el.classList.add('is-split');
         gsap.from(split.words, {
-          opacity: 0, y: 18, filter: 'blur(10px)', duration: 1, ease: 'power3.out', stagger: 0.07,
+          opacity: 0, y: 18, duration: 1, ease: 'power3.out', stagger: 0.07,
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         });
       });

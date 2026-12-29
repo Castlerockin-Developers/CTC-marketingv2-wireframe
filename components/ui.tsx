@@ -1,3 +1,4 @@
+import { Desk } from './scenes';
 import Link from 'next/link';
 import type { ReactElement, ReactNode, CSSProperties } from 'react';
 import {
@@ -141,24 +142,18 @@ export function Proof({ label, stats }: { label: string; stats: [string, string]
   );
 }
 
-const BAND_LINKS = '[&_a:not([data-btn])]:!text-white [&_a:not([data-btn]):hover]:underline [&_a:not([data-btn])]:underline-offset-4 [&_a:not([data-btn])]:min-h-11 [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:items-center [&_a:not([data-btn])]:rounded-xl [&_a:not([data-btn])]:bg-[rgba(10,24,70,.6)] [&_a:not([data-btn])]:px-4 [&_a:not([data-btn])]:backdrop-blur-md';
-// on the painting the filled button turns white with a violet chip
-const BAND_BTNS = '[&_[data-btn=p]]:bg-s1 [&_[data-btn=p]]:!text-ink [&_[data-btn=p]:hover]:bg-alt [&_[data-btn=s]]:bg-[rgba(10,24,70,.6)] [&_[data-btn=s]]:border-white/40 [&_[data-btn=s]]:!text-white [&_[data-btn=s]]:backdrop-blur-md [&_[data-btn=s]:hover]:bg-[rgba(10,24,70,.72)] [&_[data-btn=s]:hover]:border-white/70 [&_[data-btn=s]:active]:bg-[rgba(10,24,70,.8)]';
-
-/** Closing call to action: the painted dusk scene (same look as the homepage's last section). */
+/** Closing call to action on every page: the desk on day one. */
 export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: string; cta: ReactNode; cta2?: ReactNode; micro?: string; hide?: boolean }) {
   return (
-    <section className="px-4 py-4 m:px-2" data-hide-sticky={hide ? '' : undefined}>
-      <div className="relative isolate flex min-h-[560px] items-end justify-center overflow-hidden rounded-[32px] pb-14 pt-24 m:min-h-[480px] m:pb-10 m:rounded-[20px]" data-reveal="">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export; art is pre-compressed */}
-        <img src="/images/art/metro.webp" alt="" data-parallax loading="lazy" decoding="async" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: '50% 0%' }} />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,40,.5),rgba(8,12,40,.3)_50%,rgba(8,12,40,.6))]" />
-        <div className="max-w-[960px] px-6 text-center text-white">
-          <h2 className="text-balance font-head text-h1 font-bold tracking-[-.02em] text-white">{h}</h2>
-          {p && <p className="mx-auto mt-5 max-w-[580px] text-[18px] leading-7 text-white/85 m:text-lead">{p}</p>}
-          <div className={`${tw.ctaRow} mt-9 justify-center gap-x-6 m:flex-col ${BAND_LINKS} ${BAND_BTNS}`}>{cta}{cta2}</div>
-          {micro && <p className="mt-4 inline-block rounded-full bg-[rgba(10,24,70,.6)] px-3.5 py-1 text-[14px] font-medium text-white backdrop-blur-md">{micro}</p>}
+    <section className="overflow-hidden bg-[#CDC1FF] text-ink" data-hide-sticky={hide ? '' : undefined}>
+      <div className={`${tw.wrap} grid grid-cols-2 items-end gap-10 pt-20 nav:grid-cols-1 m:pt-14`}>
+        <div className="self-center pb-20 nav:pb-0">
+          <h2 className="text-balance font-head text-[clamp(38px,4.6vw,66px)] font-bold leading-[1.04] tracking-[-.045em] text-ink">{h}</h2>
+          {p && <p className="mt-5 max-w-[460px] text-pretty text-[18px] leading-7 text-ink">{p}</p>}
+          <div className={`${tw.ctaRow} mt-8 gap-x-2 [&_a:not([data-btn])]:!text-ink [&_a:not([data-btn])]:!no-underline [&_a:not([data-btn])]:rounded-xl [&_a:not([data-btn])]:bg-white/70 hover:[&_a:not([data-btn])]:bg-white [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:min-h-12 [&_a:not([data-btn])]:items-center [&_a:not([data-btn])]:px-4 [&_a:not([data-btn])]:font-medium`}>{cta}{cta2}</div>
+          {micro && <p className="mt-4 text-[14px] font-medium text-ink">{micro}</p>}
         </div>
+        <div className="-mr-10 m:-mx-3"><Desk /></div>
       </div>
     </section>
   );
@@ -206,7 +201,7 @@ export function ProctorWin() {
     <div className={WIN} data-win="" aria-hidden="true">
       <div className={WIN_BAR}><span>Desktop app, proctored</span></div>
       <div className="p-4">
-        <div className={UI_ROW}><span className="inline-flex items-center gap-1.5 text-[12px] text-err before:content-[''] before:w-[7px] before:h-[7px] before:rounded-full before:bg-err">Proctoring on</span><span className="font-mono font-medium text-l800 text-[13px] inline-flex gap-1.5 items-center"><Icon name="clock" />42:18</span></div>
+        <div className={UI_ROW}><span className="inline-flex items-center gap-1.5 text-[12px] text-act before:content-[''] before:w-[7px] before:h-[7px] before:rounded-full before:bg-act">Proctoring on</span><span className="font-mono font-medium text-l800 text-[13px] inline-flex gap-1.5 items-center"><Icon name="clock" />42:18</span></div>
         <div className="relative h-[120px] rounded-[10px] bg-[linear-gradient(160deg,#2A2550,var(--ink))] flex items-end p-2.5 overflow-hidden"><span className="absolute left-1/2 top-[22px] w-[54px] h-[54px] -ml-[27px] rounded-full border-2 border-lav shadow-[0_0_0_6px_rgba(162,148,249,.18)]" /><span className="relative inline-flex gap-1.5 items-center text-[12px] text-white bg-[rgba(255,255,255,.12)] py-1 px-2 rounded-full [&_svg]:w-3.5 [&_svg]:h-3.5"><Icon name="camera" />Camera check passed</span></div>
         <div className={UI_ROW}><span className={BADGE_N}>Q 14 / 40</span><span className={BADGE_V}>Screen locked</span></div>
       </div>
@@ -273,7 +268,7 @@ export function InterviewWin() {
   const bub = 'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-5';
   return (
     <div className={WIN} data-win="" aria-hidden="true">
-      <div className={`${WIN_BAR} justify-between`}><span>AI Interviewer · Technical round</span><span className="inline-flex items-center gap-1.5 text-err before:h-[7px] before:w-[7px] before:rounded-full before:bg-err before:content-['']">Live</span></div>
+      <div className={`${WIN_BAR} justify-between`}><span>AI Interviewer · Technical round</span><span className="inline-flex items-center gap-1.5 text-act before:h-[7px] before:w-[7px] before:rounded-full before:bg-act before:content-['']">Live</span></div>
       <div className="flex flex-col gap-3 p-4">
         <div className={`${bub} self-start bg-alt text-ink`}>Walk me through how you’d find duplicate rows in a table.</div>
         <div className={`${bub} self-end bg-act text-white`}>I’d GROUP BY the columns that define a duplicate and keep groups with COUNT(*) &gt; 1.</div>
@@ -305,8 +300,7 @@ export function MentorWin() {
       <div className={`${WIN_BAR} justify-between`}><span>SME Network · Mentor profile</span></div>
       <div className="p-4">
         <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export; shortcut: stock placeholder portrait (Pexels photo 7580821, Pexels licence), replace with a real, consented mentor photo before launch */}
-          <img src="/images/people/mentor-example.jpg" alt="" width={44} height={44} loading="lazy" className="h-11 w-11 flex-none rounded-full object-cover" />
+          <svg viewBox="0 0 48 48" aria-hidden="true" className="!h-12 !w-12 flex-none rounded-full bg-[#FFD43B]"><path d="M12 50V22a12 13 0 0 1 24 0v28Z" fill="#2B1B3D" /><path d="M6 50a18 15 0 0 1 36 0Z" fill="#4938B2" /><path d="M20 26h8v10a4 4 0 0 1-8 0Z" fill="#B9714A" /><ellipse cx="24" cy="21" rx="7.500" ry="9" fill="#C98258" /><path d="M16 21c0-9 5-11 8-11s8 2 8 11c-3-1-6-4-7-7-2 4-5 6-9 7Z" fill="#2B1B3D" /></svg>
           <span className="min-w-0 flex-1"><b className="flex items-center gap-1 text-[14px] leading-5 text-ink [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act">Ananya R.<Icon name="checkc" /></b><span className="block text-[12px] leading-4 text-muted">Senior software engineer · Google</span></span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">{['Backend', 'System design', 'Mock interviews'].map((t) => <span key={t} className="rounded-full bg-alt px-2.5 py-1 text-[12px] leading-4 text-body">{t}</span>)}</div>

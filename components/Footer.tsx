@@ -40,7 +40,7 @@ function Newsletter() {
 export default function Footer({ disclaim }: { disclaim?: string }) {
   return (
     <>
-      <footer className="bg-l50 border-t border-l200 pt-[72px] pb-8 text-l700 text-[15px] leading-6 m:pt-10 m:pb-6">
+      <footer className="foot bg-l50 border-t border-l200 pt-[72px] pb-8 text-l700 text-[15px] leading-6 m:pt-10 m:pb-6">
         <div className={tw.wrap}>
           <div className="grid grid-cols-[4fr_8fr] gap-16 pb-12 border-b !border-l200 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:grid-cols-[minmax(0,1fr)] m:gap-8 m:pb-2 m:border-b-0">
             <div>

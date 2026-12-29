@@ -10,15 +10,15 @@
   --ink:#1C1641; --body:#292065; --muted:#3B2E8A;
   --act:#4938B2; --act-h:#3B2E8A; --act-p:#292065; --link-c:#4938B2;
   --lav:#A294F9; --lav-h:#BCB2FA; /* --lav is 2.4:1 on light surfaces: decorative or dark-background text only */
-  --err-bg:#FDECEA; --ok-bg:#E7F6EC; --code:#0B0B0F;
-  --alt:#ECE9FE; --tint:#ECE9FE; --tint2:#D9D4FC; --line:#D9D4FC; --line2:#BCB2FA; --line-ui:#7765EC; /* lavender palette */
-  --l50:#F7F5FE; --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
+  --err-bg:#FDECEA; --ok-bg:#E9E4FF; --code:#0B0B0F;
+  --alt:#ECE7FE; --tint:#ECE7FE; --tint2:#DAD3FB; --line:#DAD3FB; --line2:#BDB1F8; --line-ui:#7765EC; /* lavender palette */
+  --l50:#F8F6FF; --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
   --l500:var(--line-ui); --l700:var(--muted); --l800:var(--act-h); --l900:var(--body); --l950:var(--ink);
   --p300:var(--act); --p600:var(--lav); --p700:var(--lav);
-  --ok:#067647; --err:#B42318;
-  --bg:#F7F5FE; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
+  --ok:#4938B2; --err:#B42318;
+  --bg:#F8F6FF; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
   --tx:var(--ink); --tx2:var(--body); --tx3:var(--muted);
-  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#D9D4FC;
+  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#DAD3FB;
   --f-head:var(--font-head),'Plus Jakarta Sans',system-ui,sans-serif;
   --f-body:var(--font-inter),'Inter',system-ui,sans-serif;
   --f-mono:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;
@@ -35,9 +35,17 @@
   --fs-h3s:22px; --lh-h3s:30px; --fs-h4:20px; --lh-h4:28px;
   --fs-lead:19px; --lh-lead:30px; --fs-body:17px; --lh-body:28px; --fs-sm:15px; --lh-sm:24px;
   --sec:102px; --gut:24px; --mar:40px;
+  /* the hero's look, carried down every page: accent, dark panels, glow behind product shots */
+  --pop:#FFD43B; --panel:#33278F;
+  --glow:radial-gradient(90% 120% at 0% 0%,#CFC4FF 0%,transparent 58%),radial-gradient(80% 110% at 100% 100%,#D5CBFF 0%,transparent 62%),linear-gradient(135deg,#ECE7FE,#F8F6FF);
 }
 @media (max-width:1279px) {
   :root, .site, .light { --mar:32px; --sec:80px }
+}
+/* short windows (Windows laptops at 125% or 150% display scaling): smaller type and gaps, so a section still fits the screen */
+@media (min-width:1024px) and (max-height:760px) {
+  :root, .site, .light { --fs-display:clamp(34px,3.5vw,52px); --fs-h1:clamp(32px,3.1vw,46px); --fs-h2:clamp(28px,2.6vw,38px); --fs-h3:clamp(20px,1.7vw,24px);
+    --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px; --sec:72px }
 }
 @media (max-width:767px) {
   :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:16px; --lh-lead:26px; --fs-body:16px; --lh-body:26px;
@@ -63,19 +71,74 @@
   :where(.site article p a:hover, .site article li a:hover) { text-decoration-thickness:2px }
 }
 
+/* home hero (components/HomeAudiences.tsx): stacked in the centre with the cards below; from 1024px the text stands left, the cards right. Type and gaps follow the window's height too, so a short window (a Windows laptop at 125% or 150% scaling) gets the same picture, only smaller. */
+.hero { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:calc(100svh - var(--bar,36px)); background:linear-gradient(155deg,#FBFAFF,#DDD5FF,#9D8EF7) }
+.hero > h1 { font-weight:800; letter-spacing:-.04em }
+@media (max-width:1023px) { .hero { justify-content:center; padding:125px 5.5% 330px } .hero > h1 { font-size:clamp(44px,5.4vw,100px); max-width:10.5em } .hero > p { max-width:600px } .hero > div { justify-content:center } }
+@media (max-width:767px) { .hero { padding:84px 16px 275px } .hero > h1 { font-size:42px } }
+@media (min-width:1024px) {
+  .hero { align-items:flex-start; text-align:left; padding:clamp(80px,11.5svh,124px) 5.5% 24px; background:linear-gradient(118deg,#FBFAFF,#DDD5FF,#9D8EF7) }
+  .hero > h1 { margin-top:clamp(8px,2.4svh,28px); max-width:6.1em; font-size:clamp(46px,min(6.2vw,11.8svh),132px); line-height:.98 }
+  .hero > p { max-width:33vw; margin-top:clamp(10px,2.8svh,32px); font-size:clamp(14px,min(2.7svh,1.45vw),24px) }
+  .hero > div { max-width:38vw; margin-top:clamp(14px,3.4svh,38px); gap:10px }
+}
+@media (min-width:1024px) and (max-width:1199px) { .hero > div { flex-wrap:nowrap; gap:8px } .hero > div > a { padding-inline:13px; font-size:14px; white-space:nowrap } }
+@media (max-height:720px) { .hero > a { bottom:12px } }
+@media (min-width:1024px) and (max-height:760px) { .hero > div > a { min-height:40px; padding-block:8px; font-size:14px } .hero > a { bottom:12px; gap:6px; font-size:13px } .hero > a > span { width:32px; height:32px } }
+@media (min-width:1024px) and (max-height:560px) { .hero { padding-top:74px } .hero > h1 { font-size:10svh } .hero > :is(p,div) { margin-top:10px } } /* 1366x768 at 125% */
+
+/* ---------- first day at work: the drawings (components/scenes.tsx) and the paper shapes of the home page ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  .dk-draw { animation:dk-draw 6s var(--ease-out) infinite backwards }
+  .dk-fade { animation:dk-fade 6s ease infinite backwards }
+  .dk-pencil { animation:dk-pencil 6s ease-in-out infinite }
+  .dk-pen { animation:dk-pen 6s ease-in-out infinite }
+  .dk-blink { animation:dk-blink 1.6s steps(2,jump-none) infinite }
+  .dk-clock { animation:dk-clock 10s linear infinite }
+  .dk-scan { animation:dk-scan 2.4s ease-in-out infinite alternate }
+  .dk-needle { animation:dk-needle 6s cubic-bezier(.3,1.4,.5,1) infinite backwards }
+  .dk-stamp { transform-box:fill-box; transform-origin:center; animation:dk-stamp 6s var(--ease-out) infinite backwards }
+  .dk-lamp { animation:dk-lamp 7s ease infinite }
+  .dk-steam { animation:dk-steam 2.8s ease-in-out infinite alternate }
+  .dk-leaf { transform-origin:137px 256px; animation:dk-leaf 4s ease-in-out infinite alternate }
+}
+/* light mode (components/lite.ts): a drawing's many moving parts rest in their finished state and the GPU moves the whole picture instead */
+html[data-lite] [class*="dk-"] { animation:none }
+html[data-lite] svg:has([class*="dk-"]) { animation:lite-float 4.5s ease-in-out infinite alternate; will-change:transform }
+@keyframes lite-float { from { transform:translateY(7px) } to { transform:translateY(-7px) } }
+.dk-needle { transform:rotate(36deg) }
+.dk-lamp { opacity:.75 }
+@keyframes dk-draw { 0%,10% { stroke-dashoffset:100 } 38%,94% { stroke-dashoffset:0; opacity:1 } 100% { stroke-dashoffset:0; opacity:0 } }
+@keyframes dk-fade { 0%,10%,100% { opacity:0 } 24%,94% { opacity:1 } }
+@keyframes dk-pencil { 0%,10% { transform:translate(-26px,16px) } 20% { transform:translate(-14px,28px) } 36% { transform:translate(12px,-6px) } 50%,100% { transform:translate(34px,26px) } }
+@keyframes dk-pen { 0%,10% { transform:translate(-152px,30px) } 38% { transform:none } 52%,90% { transform:translate(30px,-14px) } 100% { transform:translate(-152px,30px) } }
+@keyframes dk-blink { to { opacity:.2 } }
+@keyframes dk-clock { to { stroke-dashoffset:100 } }
+@keyframes dk-scan { to { transform:translateY(58px) } }
+@keyframes dk-needle { 0%,6% { transform:rotate(-90deg) } 30%,94% { transform:rotate(36deg) } 100% { transform:rotate(-90deg) } }
+@keyframes dk-stamp { 0%,34% { opacity:0; transform:scale(1.8) } 40%,94% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+@keyframes dk-lamp { 0%,14%,18% { opacity:0 } 16%,20%,92% { opacity:.75 } 100% { opacity:0 } }
+@keyframes dk-steam { from { opacity:.35; transform:translateY(5px) } to { opacity:.9; transform:translateY(-4px) } }
+@keyframes dk-leaf { from { transform:rotate(-2deg) } to { transform:rotate(2.5deg) } }
+
+/* ticket: half circles punched where the stubs tear */
+.dk-ticket { filter:drop-shadow(0 16px 28px rgb(42 31 120 / .14)) }
+.dk-ticket > div { background:radial-gradient(circle 13px at 0 0,transparent 98%,#fff) top left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 0,transparent 98%,#fff) top right / 51% 51% no-repeat,radial-gradient(circle 13px at 0 100%,transparent 98%,#fff) bottom left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 100%,transparent 98%,#fff) bottom right / 51% 51% no-repeat }
+.dk-bars { height:56px; width:120px; background:repeating-linear-gradient(90deg,#1C1641 0 3px,transparent 3px 6px,#1C1641 6px 7px,transparent 7px 11px,#1C1641 11px 16px,transparent 16px 19px) }
+/* index card rules */
+.dk-index { background:linear-gradient(transparent 62px,#A294F9 62px 64px,transparent 64px),repeating-linear-gradient(transparent 0 27px,#E6E0FA 27px 28px) 0 64px,#fff }
+.foot { --l50:var(--alt); --bg:var(--alt) } /* the footer closes the page on the tinted ground */
+
 /* ---------- motion primitives (components/Motion.tsx) ---------- */
 /* Blur headings wait (hidden) for Motion.tsx to split them; reduced-motion users never hide them, and no-JS shows them after 2.5s.
    Pure CSS on purpose: an inline <head> script got swapped for an extension's injected <script> during hydration. */
 @media (prefers-reduced-motion:no-preference) {
-  :is([data-blur], main h1, main h2):not(article *, form *, .is-split) { visibility:hidden; animation:show-anyway 0s 2.5s forwards } /* safety net if JS never runs */
+  :is([data-blur], main h1, main h2):not(article *, form *, .is-split, [data-now]) { visibility:hidden; animation:show-anyway 0s 2.5s forwards } /* safety net if JS never runs */
 }
 @keyframes show-anyway { to { visibility:visible } }
 
-/* Lenis */
-html.lenis, html.lenis body { height:auto }
-.lenis.lenis-smooth { scroll-behavior:auto !important }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain }
-.lenis.lenis-stopped { overflow:clip }
+html { scrollbar-width:thin; scrollbar-color:var(--line2) var(--bg) } /* Windows always shows the scrollbar: slim and in brand colours */
+html { scroll-padding-top:80px } /* anchors land clear of the sticky menu */
 
 /* No backdrop-filter on fixed/sticky layers: re-blurring the page under them every frame caused scroll jank (77 of ~285 frames dropped). */
 
@@ -87,3 +150,32 @@ html.lenis, html.lenis body { height:auto }
 
 /* GSAP leaves not-yet-scrolled reveals hidden inline; print everything in its final state */
 @media print { [data-reveal], [data-reveal] > *, [data-blur], main h1, main h2 { opacity:1 !important; visibility:visible !important; transform:none !important; filter:none !important } }
+
+/* Top menu (components/Header.tsx): .nv menu items, .dd drop-down, .lg the two logins, .st the start button. The white hover button is ::before. */
+.hdr { --nt:var(--body); --ns:#fff; --nx:var(--act); --np:#fff; --npx:var(--ink); --npm:var(--muted); --npi:var(--act); --nib:var(--tint); --nph:#EFEBFF; --st:var(--act); --stx:#fff }
+.hdr :is(.nv,.lg-a,.st) { position:relative; isolation:isolate; display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; font-size:14px; font-weight:500; text-decoration:none!important; cursor:pointer; color:var(--nt)!important; background:none }
+.hdr :is(.nv,.st)::before { content:''; position:absolute; inset:2px 0; z-index:-1; pointer-events:none }
+.hdr .nv { gap:4px; padding-inline:12px; transition:color var(--t-fast) } .hdr .nv svg { width:16px; height:16px; transition:transform var(--t-fast) }
+.hdr .nv::before { background:var(--ns); opacity:0; transition:opacity var(--t-fast),transform var(--t-fast) }
+.hdr :is(.nv:hover,.nv-g:hover > .nv,.nv-g:focus-within > .nv,.nv[aria-expanded=true],nav:not(:hover) .nv[aria-current]) { --on:1; color:var(--nx)!important }
+.hdr :is(.nv:hover,.nv-g:hover > .nv,.nv-g:focus-within > .nv,.nv[aria-expanded=true],nav:not(:hover) .nv[aria-current])::before { opacity:1; transform:none }
+.hdr :is(.nv-g:hover > .nv,.nv[aria-expanded=true]) svg { transform:rotate(180deg) }
+.hdr .dd { position:absolute; top:calc(100% + 10px); left:-8px; z-index:60; display:grid; gap:4px; padding:14px }
+.hdr .dd::before { content:''; position:absolute; inset:-14px 0 auto; height:14px }
+.hdr .dd::after { content:''; position:absolute; inset:0; z-index:-1; background:var(--np); border-radius:16px; box-shadow:0 18px 44px rgb(20 12 60 / .24) }
+.hdr .dd-i { display:flex; gap:12px; align-items:flex-start; min-height:44px; padding:10px; border-radius:10px; text-decoration:none!important; color:inherit!important; transition:background-color var(--t-fast) } .hdr .dd-i:hover { background:var(--nph) }
+.hdr .dd-ic { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:var(--nib); color:var(--npi) } .hdr .dd-ic svg { width:20px; height:20px }
+.hdr .dd-i b { display:block; font-size:15px; line-height:22px; font-weight:600; color:var(--npx) } .hdr .dd-i b + span { display:block; font-size:13px; line-height:19px; color:var(--npm) }
+.hdr .dd-f { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:6px; padding:12px 10px 0; border-top:1px solid color-mix(in srgb,var(--npm) 30%,transparent) } .hdr .dd-f span { color:var(--npm)!important } .hdr .dd-f [data-btn] { background:var(--st)!important; color:var(--stx)!important; border-color:transparent!important }
+.hdr .lg { display:flex; align-items:center; gap:8px } .hdr .lg-a { padding-inline:12px; border-radius:10px; transition:background-color var(--t-fast) } .hdr .lg-a:hover { background:color-mix(in srgb,var(--nt) 12%,transparent) }
+.hdr .st { gap:8px; padding-inline:20px; font-size:15px; font-weight:600; color:var(--stx)!important } .hdr .st::before { background:var(--st); transition:background-color var(--t-fast),transform var(--t-fast),right var(--t-fast) } .hdr .st svg { width:16px; height:16px; transition:transform var(--t-fast) }
+@media (prefers-reduced-motion:no-preference) { .hdr .st:hover svg { transform:translateX(4px) } }
+@media (max-width:1279px) { .hdr .nv { padding-inline:8px } .hdr .lg { gap:4px } .hdr .lg-a { padding-inline:8px } .hdr .st { padding-inline:14px; font-size:14px } .hdr .st svg { display:none } }
+@media (max-width:1023px) { .hdr :is(.lg,.st) { display:none } }
+/* menu items and logins share one hover: a white button with violet text; the row runs the width of the hero */
+@media (min-width:1024px) { .hdr > div:first-of-type { max-width:none; padding-inline:5.5% } }
+.hdr :is(.nv,.lg-a) { padding-top:8px }
+.hdr :is(.nv,.lg-a)::before { content:''; position:absolute; inset:6px 0 -2px; z-index:-1; border-radius:10px; background:var(--ns); box-shadow:0 6px 16px rgb(60 44 130 / .2); opacity:0; transform:scale(.92); transition:opacity var(--t-fast),transform var(--t-fast) }
+.hdr .lg-a { transition:color var(--t-fast) } .hdr .lg-a:is(:hover,:focus-visible) { color:var(--nx)!important; background:none } .hdr .lg-a:is(:hover,:focus-visible)::before { opacity:1; transform:none }
+.hdr .st { translate:0 4px } .hdr .st::before { border-radius:8px; box-shadow:0 6px 16px rgb(60 44 130 / .22) }
+.hdr .dd { padding:18px } .hdr .dd::after { border-radius:18px } .hdr .dd-ic { background:#DDD5FF }

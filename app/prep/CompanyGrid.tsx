@@ -27,7 +27,7 @@ export function CompanyGrid({ cos }: { cos: Co[] }) {
         const lead = k === active, more = href === ROUTES.contact;
         return (
           <li key={name} data-i={k} className={lead ? 'col-span-2 row-span-2 m:col-span-1' : more ? 'col-span-2 m:col-span-1' : ''}>
-            <Link href={href} className={`group relative flex h-full flex-col rounded-[24px] p-7 !no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 hover:-translate-y-0.5 ${lead ? 'bg-ink p-10 text-white hover:shadow-[0_24px_60px_rgba(29,29,31,.25)] m:p-7' : more ? 'border-[1.5px] border-dashed border-line-2 bg-transparent hover:border-ink' : 'border border-line bg-s1 hover:border-line-2 hover:shadow-2'}`}>
+            <Link href={href} className={`group relative flex h-full flex-col rounded-[24px] p-7 !no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 hover:-translate-y-0.5 ${lead ? 'bg-[var(--panel)] p-10 text-white hover:shadow-[0_24px_60px_rgba(29,29,31,.25)] m:p-7' : more ? 'border-[1.5px] border-dashed border-line-2 bg-transparent hover:border-ink' : 'border border-line bg-s1 hover:border-line-2 hover:shadow-2'}`}>
               <span className={`flex items-center ${lead ? 'gap-5 m:gap-3' : 'gap-3'}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export; slug = lowercased name, marks exist for every listed company */}
               {!more && <span className={`flex flex-none items-center justify-center rounded-xl border border-line bg-white ${lead ? 'h-16 w-16 p-3 m:h-12 m:w-12 m:p-2' : 'h-12 w-12 p-2'}`}><img src={`/images/logos/marks/${name.toLowerCase()}.svg`} alt={`${name} logo`} className="h-full w-full object-contain" loading="lazy" /></span>}

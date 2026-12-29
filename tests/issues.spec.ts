@@ -119,3 +119,24 @@ test('buttons keep their shape on keyboard focus', async ({ page }) => {
   const unfocused = await page.locator('a[data-btn]', { hasText: r!.el }).first().evaluate((a) => { (a as HTMLElement).blur(); return getComputedStyle(a).borderRadius; });
   expect(r!.radius).toBe(unfocused);
 });
+
+test('Back returns to where the reader was', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, '/');
+  await page.evaluate(() => scrollTo(0, 2500));
+  await page.waitForTimeout(300);
+  await page.locator('footer a[href="/pricing/"], header a[href="/pricing/"]').first().evaluate((a: HTMLElement) => a.click());
+  await expect(page).toHaveURL(/\/pricing\/$/);
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => Math.abs(scrollY - 2500))).toBeLessThan(60);
+});
+
+test('a slow machine switches to light mode, a remembered one starts in it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // every frame reported 40 ms after the last one
+  await page.addInitScript(() => { let t = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => raf(() => f((t += 40))); });
+  await visit(page, '/');
+  await expect(page.locator('html[data-lite]')).toHaveCount(1, { timeout: 10_000 });
+  await page.goto('/pricing/');
+  await expect(page.locator('html[data-lite]')).toHaveCount(1, { timeout: 900 });
+});

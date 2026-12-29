@@ -9,8 +9,8 @@ export const SITE = 'm-0 font-body text-copy text-tx2 bg-bg antialiased [text-re
 export const tw = {
   // type
   display: `${head} font-extrabold text-display tracking-[-.02em]`,
-  h1: `${head} font-extrabold text-h1 tracking-[-.02em]`,
-  h2: `${head} font-bold text-h2 tracking-[-.015em]`,
+  h1: `${head} font-extrabold text-h1 tracking-[-.035em]`,
+  h2: `${head} font-bold text-h2 tracking-[-.035em]`,
   h3: `${head} font-bold text-h3 tracking-[-.01em]`,
   h3s: `${head} font-bold text-h3s tracking-[-.01em]`,
   h4: 'font-body text-h4 font-semibold text-tx',
@@ -77,7 +77,7 @@ export const tw = {
   numlist: "list-none [counter-reset:n] grid gap-4 [&>li]:[counter-increment:n] [&>li]:flex [&>li]:gap-4 [&>li]:items-start [&>li]:before:content-[counter(n,decimal-leading-zero)] [&>li]:before:font-mono [&>li]:before:font-medium [&>li]:before:text-eyebrow [&>li]:before:text-[15px] [&>li]:before:leading-7 [&>li]:before:min-w-7",
   faqWrap: 'grid grid-cols-[4fr_8fr] gap-16 m:grid-cols-[minmax(0,1fr)] m:gap-6',
 
-  sticky: 'sticky bottom-0 z-[35] hidden items-center gap-3 pt-3 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] bg-[rgba(247,245,254,.98)] border-t border-l200  [transition:transform_var(--t-med)_var(--ease),opacity_var(--t-med)] m:flex',
+  sticky: 'sticky bottom-0 z-[35] hidden items-center gap-3 pt-3 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] bg-[color-mix(in_srgb,var(--bg)_98%,transparent)] border-t border-l200  [transition:transform_var(--t-med)_var(--ease),opacity_var(--t-med)] m:flex',
   stickyText: 'flex-1 text-[13px] leading-[18px] text-l700 [&_b]:block [&_b]:text-l950 [&_b]:text-[14px] [&_b]:leading-5',
 
   // cards
@@ -93,7 +93,7 @@ export const tw = {
   bV: 'bg-l100 text-l800',
   bN: 'bg-l50 text-l900 shadow-[inset_0_0_0_1px_var(--l200)]',
   bOk: 'bg-ok-bg text-ok',
-  bGold: 'bg-ink text-white',
+  bGold: 'bg-[var(--panel)] text-white',
   bInfo: 'bg-l100 text-l800',
   bWarn: 'bg-[#FFF4E5] text-[#93370D]',
   chip: 'inline-flex items-center gap-1.5 min-h-8 py-1 px-3 rounded-full border border-l200 text-[14px] leading-5 font-medium text-l900 bg-s1 [&_svg]:w-4 [&_svg]:h-4',

@@ -187,7 +187,7 @@ export function AudienceSwitch({ panels }: { panels: Record<string, ReactNode> }
   const [k, setK] = useState(keys[0]);
   useEffect(() => {
     const read = () => { const h = location.hash.slice(1); if (keys.includes(h)) setK(h); else if (!h) setK(keys[0]); };
-    // Lenis (smooth scroll) takes over #links and changes the URL without a hashchange event, so also act on the click itself.
+    // Clicking a #link that is already in the URL fires no hashchange, so also act on the click itself.
     // Bubble phase on document, so in-page handlers that stop a click still win.
     const click = (e: MouseEvent) => {
       const h = (e.target as Element).closest?.('a[href^="#"]')?.getAttribute('href')?.slice(1);

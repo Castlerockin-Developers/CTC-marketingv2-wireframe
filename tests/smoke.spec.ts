@@ -55,3 +55,34 @@ test('home audience tabs switch the page', async ({ page }) => {
   await page.goto('/#companies', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('Campus hiring for the AI era');
 });
+
+// Windows laptops at 100%, 125% and 150% display scaling leave these window sizes
+for (const [width, height] of [[1536, 730], [1366, 633], [1280, 585], [1093, 500]]) {
+  test(`home hero fits a ${width}x${height} window`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const bottom = (name: string) => page.locator('[data-hide-sticky]').first().getByRole('link', { name }).evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(await page.locator('[data-hide-sticky]').first().evaluate((e) => Math.round(e.getBoundingClientRect().bottom))).toBe(height);
+    expect(await bottom('Start practicing free')).toBeLessThan(height - 50);
+    expect(await bottom('Scroll to explore')).toBeLessThan(height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
+}
+
+test('home hero fills the screen, its cards flip, and they stay still for reduced motion', async ({ page }) => {
+  const turned = () => page.locator('.hero .plate').evaluateAll((e) => e.map((p) => (p as HTMLElement).style.transform).join());
+  const moves = async () => { const a = await turned(); await page.waitForTimeout(400); return a !== (await turned()); };
+  const bottom = () => page.locator('[data-hide-sticky]').first().evaluate((e) => Math.round(e.getBoundingClientRect().bottom));
+  await page.setViewportSize({ width: 1280, height: 800 }); // the art only runs while it is on screen
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.hero .plate')).toHaveCount(3);
+  await expect.poll(moves, { timeout: 10_000 }).toBe(true); // the first flip comes after 2.4 seconds
+  expect(await bottom()).toBe(800);
+  await page.getByRole('link', { name: 'Scroll to explore' }).click();
+  await expect.poll(bottom).toBeLessThan(80);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.hero .plate')).toHaveCount(3);
+  await page.waitForTimeout(3000); // past the first flip, so a wrongly running animation would show
+  expect(await turned()).toBe('none,none,none');
+});

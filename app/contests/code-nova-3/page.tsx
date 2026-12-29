@@ -62,8 +62,7 @@ export default async function Contest() {
             {[['Elite tier', CONTEST.eliteRanks, 'Premium tech hardware or course scholarships.'], ['Growth tier', CONTEST.growthRanks, 'Exclusive access to premium hiring events.'], ['Participation', 'Everyone who finishes', 'Recognition on your CTC Score profile.']].map(([h, r, p], k) => {
               const ranks = r.startsWith('Ranks ') ? r.slice(6) : '';
               return (
-                <div className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${k === 0 ? 'bg-[#211A4A] text-white' : k === 1 ? 'border border-tint2 bg-tint' : 'border border-line bg-white'}`} key={h}>
-                  {k === 0 && <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(162,148,249,.45),transparent_65%)]" />}
+                <div className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${k === 0 ? 'bg-[var(--panel)] text-white' : k === 1 ? 'border border-tint2 bg-tint' : 'border border-line bg-white'}`} key={h}>
                   <p className={`relative text-[13px] font-medium ${k === 0 ? 'text-lav' : 'text-muted'}`}>{h}</p>
                   <p className={`relative mt-4 font-head font-extrabold leading-none tracking-[-.03em] ${ranks ? 'text-[64px] m:text-[52px]' : 'text-[30px] leading-9'} ${k === 0 ? 'text-white' : 'text-ink'}`}>{ranks || r}</p>
                   {ranks && <p className={`relative mt-2 text-[14px] ${k === 0 ? 'text-white/60' : 'text-muted'}`}>Ranks</p>}
