@@ -52,7 +52,7 @@ export const GLOW = 'rounded-[24px] [background:var(--glow)]';
 export const GLASS = 'rounded-[24px] border border-white/15 bg-white/[.08] p-8 text-white backdrop-blur-xl m:p-6';
 
 /** Each hub page's drawing and its ground colour. */
-const BANNERS = { notebook: [Notebook, '#FFE79A'], laptop: [Laptop, '#CDC1FF'], report: [Report, '#FFDC73'], contract: [Contract, '#DDD5FF'] } as const;
+const BANNERS = { notebook: [Notebook, '#D3C9FF'], laptop: [Laptop, '#CDC1FF'], report: [Report, '#BDB1F8'], contract: [Contract, '#DDD5FF'] } as const;
 
 /** Page banner for hub pages: eyebrow, H1, one line, one filled button and a moving drawing. */
 export function PageBanner({ scene, eyebrow, h1, sub, cta, link, crumb }: { scene: keyof typeof BANNERS; eyebrow?: string; h1: string; sub: ReactNode; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {

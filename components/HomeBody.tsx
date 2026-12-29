@@ -89,7 +89,7 @@ export default function HomeBody({ faqs }: { faqs: Faq[] }) {
           </div>
           <div className="mx-auto mt-20 grid max-w-[1080px] grid-cols-[5fr_7fr] items-start gap-12 m:mt-14 m:grid-cols-1 m:gap-14" data-reveal="">
             <div className="relative mt-10 rotate-[-1.5deg] rounded-[20px] bg-[#BDB1F8] p-4 pt-8 shadow-[0_18px_40px_rgb(42_31_120/.14)] m:order-2 m:mt-0 m:rotate-0 m:p-3 m:pt-8"><Clip />
-              <div className="rounded-[10px] bg-[#FFFDFB] p-7 m:p-5">
+              <div className="rounded-[10px] bg-[#FFFFFF] p-7 m:p-5">
                 <p className="font-head text-[20px] font-bold text-muted">Free practice sites</p>
                 <p className="mt-1 text-[14px] text-muted">Good for questions. That’s about it.</p>
                 <ul className="mt-5 list-none">{WHY.map(([what, v, free]) => (
@@ -122,7 +122,7 @@ export default function HomeBody({ faqs }: { faqs: Faq[] }) {
             <h2 data-blur className={`text-balance ${H2}`}>Campus placement prep in four steps</h2>
             <p className="mt-5 text-body">Learn, take proctored mock tests<span className="m:hidden"> under real conditions</span>, get one clear<span className="m:hidden"> placement</span> readiness score, then walk into your campus drive ready.</p>
           </div>
-          <Folder i={0} id="practice" tone="#FFE79A" art={<Notebook />} title="Practice like it’s the real test" link={['See company prep', ROUTES.prep]}
+          <Folder i={0} id="practice" tone="#E0D9FF" art={<Notebook />} title="Practice like it’s the real test" link={['See company prep', ROUTES.prep]}
             p="Courses, aptitude and coding drills, and company-specific mock tests that follow each recruiter’s real pattern. Works in any browser.">
             <FeatureTabs tabs={[
               { title: 'Company patterns', body: 'Infosys, Wipro, Capgemini, HCL, LTIMindtree, Oracle and Microsoft, each with a free 10-question sample on its page and full mock tests in the app.', visual: <PrepDeskWin /> },
@@ -137,7 +137,7 @@ export default function HomeBody({ faqs }: { faqs: Faq[] }) {
               { title: 'Results you can act on', body: 'See accuracy and timing by section after every mock.', visual: <DashWin shot="results" title="Your last mock, by section" label="Mock test report" unit="accuracy" rows={[['Quant', 72], ['Reasoning', 81], ['Verbal', 64], ['Pseudocode', 58], ['Coding', 70]]} /> },
             ]} />
           </Folder>
-          <Folder i={2} id="ctc-score" tone="#FFDC73" art={<Report />} title="Know when you’re ready" cta={['Get my CTC Score', SIGNUP_URL]} link={['How the score is calculated', ROUTES.ctcScore]}
+          <Folder i={2} id="ctc-score" tone="#B3A6F8" art={<Report />} title="Know when you’re ready" cta={['Get my CTC Score', SIGNUP_URL]} link={['How the score is calculated', ROUTES.ctcScore]}
             p="Your CTC Score is a placement readiness score from 0 to 10. It combines three things:">
             <div className="grid grid-cols-2 items-center gap-12 m:grid-cols-1 m:gap-8 m:p-2">
               <div>
@@ -185,10 +185,10 @@ export default function HomeBody({ faqs }: { faqs: Faq[] }) {
             <div className="mt-12 grid grid-cols-[6fr_7fr] items-center gap-12 nav:grid-cols-1 m:mt-9 m:gap-9">
               <div className="relative -rotate-1 m:rotate-0"><Pin /><MentorWin /></div>
               <div className="grid grid-cols-2 gap-7 m:grid-cols-1">
-                {([['1:1 mentoring', 'Book a session with a verified expert for interview preparation, career choices or a resume review.', '#FFE27F', '1.5deg'], ['Industry projects', 'Build projects designed by working professionals, so your fresher resume shows real work, not just marks.', '#DAD1FF', '-1.5deg']]).map(([h, p, c, r]) => (
+                {([['1:1 mentoring', 'Book a session with a verified expert for interview preparation, career choices or a resume review.', '#BDB1F8', '1.5deg'], ['Industry projects', 'Build projects designed by working professionals, so your fresher resume shows real work, not just marks.', '#DAD1FF', '-1.5deg']]).map(([h, p, c, r]) => (
                   <div key={h} className="relative p-6 pt-8 shadow-[0_14px_24px_rgb(51_39_143/.2)]" style={{ background: c, rotate: r }}><Pin c="#4938B2" /><h3 className={CARD_H}>{h}</h3><p className="mt-2 text-[15px] leading-6 text-ink">{p}</p></div>
                 ))}
-                <div className="relative col-span-2 flex items-center justify-between gap-6 bg-s1 p-6 pt-8 shadow-[0_14px_24px_rgb(51_39_143/.2)] m:col-span-1 m:flex-col m:items-start"><Pin c="#FFC72E" /><div><h3 className={CARD_H}>Are you an industry professional?</h3><p className="mt-2 text-[15px] leading-6 text-body">Turn your expertise into someone else’s career breakthrough.</p></div><Pill href={ROUTES.mentorship} className="flex-none">Become a mentor</Pill></div>
+                <div className="relative col-span-2 flex items-center justify-between gap-6 bg-s1 p-6 pt-8 shadow-[0_14px_24px_rgb(51_39_143/.2)] m:col-span-1 m:flex-col m:items-start"><Pin c="#4938B2" /><div><h3 className={CARD_H}>Are you an industry professional?</h3><p className="mt-2 text-[15px] leading-6 text-body">Turn your expertise into someone else’s career breakthrough.</p></div><Pill href={ROUTES.mentorship} className="flex-none">Become a mentor</Pill></div>
               </div>
             </div>
           </div>
@@ -206,7 +206,7 @@ export default function HomeBody({ faqs }: { faqs: Faq[] }) {
               <ul className={`${CHECKS} mt-7 text-white [&_svg]:!text-[color:var(--pop)]`}>{['AI-proctored internal exams, run on your schedule', 'Placement readiness reports by batch, department and student', 'Curriculum-linked practice from your own syllabus', 'Contest and mock test results across your whole campus'].map((t) => <li className={CHECK_LI} key={t}><Icon name="checkc" /><span>{t}</span></li>)}</ul>
               <Pill href={ROUTES.demo} kind="white" className="mt-9">Book a 20-minute demo</Pill>
             </div>
-            <div className="relative my-9 mr-9 flex items-center rounded-[14px] bg-[#FFFDFB] py-10 pl-20 pr-10 nav:mx-6 nav:mt-0 m:pl-12 m:pr-3">
+            <div className="relative my-9 mr-9 flex items-center rounded-[14px] bg-[#FFFFFF] py-10 pl-20 pr-10 nav:mx-6 nav:mt-0 m:pl-12 m:pr-3">
               <span aria-hidden="true" className="absolute inset-y-10 -left-4 flex flex-col justify-between">{[0, 1, 2, 3].map((k) => <span key={k} className="block h-5 w-[64px] rounded-full bg-[linear-gradient(#F2EFFB,#A79FC8)] shadow-[0_4px_6px_rgb(20_10_60/.35)] m:w-11" />)}</span>
               <div className="w-full" data-reveal=""><DashWin /></div>
             </div>

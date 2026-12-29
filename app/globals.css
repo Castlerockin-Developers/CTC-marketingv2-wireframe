@@ -36,7 +36,7 @@
   --fs-lead:19px; --lh-lead:30px; --fs-body:17px; --lh-body:28px; --fs-sm:15px; --lh-sm:24px;
   --sec:102px; --gut:24px; --mar:40px;
   /* the hero's look, carried down every page: accent, dark panels, glow behind product shots */
-  --pop:#FFD43B; --panel:#33278F;
+  --pop:#CFC5FF; --panel:#33278F;
   --glow:radial-gradient(90% 120% at 0% 0%,#CFC4FF 0%,transparent 58%),radial-gradient(80% 110% at 100% 100%,#D5CBFF 0%,transparent 62%),linear-gradient(135deg,#ECE7FE,#F8F6FF);
 }
 @media (max-width:1279px) {

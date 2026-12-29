@@ -300,7 +300,7 @@ export function MentorWin() {
       <div className={`${WIN_BAR} justify-between`}><span>SME Network · Mentor profile</span></div>
       <div className="p-4">
         <div className="flex items-center gap-3">
-          <svg viewBox="0 0 48 48" aria-hidden="true" className="!h-12 !w-12 flex-none rounded-full bg-[#FFD43B]"><path d="M12 50V22a12 13 0 0 1 24 0v28Z" fill="#2B1B3D" /><path d="M6 50a18 15 0 0 1 36 0Z" fill="#4938B2" /><path d="M20 26h8v10a4 4 0 0 1-8 0Z" fill="#B9714A" /><ellipse cx="24" cy="21" rx="7.500" ry="9" fill="#C98258" /><path d="M16 21c0-9 5-11 8-11s8 2 8 11c-3-1-6-4-7-7-2 4-5 6-9 7Z" fill="#2B1B3D" /></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true" className="!h-12 !w-12 flex-none rounded-full bg-[#CFC5FF]"><path d="M12 50V22a12 13 0 0 1 24 0v28Z" fill="#2B1B3D" /><path d="M6 50a18 15 0 0 1 36 0Z" fill="#4938B2" /><path d="M20 26h8v10a4 4 0 0 1-8 0Z" fill="#B9714A" /><ellipse cx="24" cy="21" rx="7.500" ry="9" fill="#C98258" /><path d="M16 21c0-9 5-11 8-11s8 2 8 11c-3-1-6-4-7-7-2 4-5 6-9 7Z" fill="#2B1B3D" /></svg>
           <span className="min-w-0 flex-1"><b className="flex items-center gap-1 text-[14px] leading-5 text-ink [&_svg]:h-4 [&_svg]:w-4 [&_svg]:text-act">Ananya R.<Icon name="checkc" /></b><span className="block text-[12px] leading-4 text-muted">Senior software engineer · Google</span></span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">{['Backend', 'System design', 'Mock interviews'].map((t) => <span key={t} className="rounded-full bg-alt px-2.5 py-1 text-[12px] leading-4 text-body">{t}</span>)}</div>
