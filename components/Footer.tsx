@@ -37,22 +37,23 @@ function Newsletter() {
   );
 }
 
+/** The page closes on a painted campus that fills the whole footer; the links stand on its dark lawn. .foot-dark flips the colour tokens, so the parts inside need no dark variants. */
 export default function Footer({ disclaim }: { disclaim?: string }) {
   return (
-    <>
-      <footer className="foot bg-l50 border-t border-l200 pt-[72px] pb-8 text-l700 text-[15px] leading-6 m:pt-10 m:pb-6">
+    <footer className="foot">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export; pre-compressed site art */}
+      <img src="/images/art/campus-dusk.webp" alt="" width={2400} height={1500} loading="lazy" decoding="async" />
+      <div className="foot-scene" />
+      <div className="foot-dark pb-3 pt-4 text-[15px] leading-6 text-l700">
         <div className={tw.wrap}>
-          <div className="grid grid-cols-[4fr_8fr] gap-16 pb-12 border-b !border-l200 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:grid-cols-[minmax(0,1fr)] m:gap-8 m:pb-2 m:border-b-0">
+          <div className="grid grid-cols-[4fr_8fr] gap-16 t:grid-cols-[minmax(0,1fr)] t:gap-10 m:gap-8">
             <div>
-              <Link className={`${tw.logo} mr-4 m:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>
-              <p className="mt-4 mb-6 max-w-[340px] text-l900">Placement prep, proctored mock tests and the CTC Score for engineering students and colleges.</p>
-              <div className="[&_p]:mt-1.5 [&_p]:mb-3.5 [&_p]:text-[14px] [&_p]:leading-[22px]">
-                <p className="font-head font-bold text-l950 !text-[18px]">Get drive alerts and new guides</p>
-                <p>One email a week with new company prep pages, contest dates and placement tips. Unsubscribe any time.</p>
-                <Newsletter />
-              </div>
+              <Link className={`${tw.logo} mr-4 m:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo variant="light" /></Link>
+              <p className="mb-2.5 mt-3 font-head text-[18px] font-medium text-l950">Get drive alerts and new guides</p>
+              <Newsletter />
+              <p className="mt-2 text-[13px] leading-5">One email a week. Unsubscribe any time.</p>
             </div>
-            <div className="grid grid-cols-[repeat(4,1fr)] gap-6 !border-l200 m:grid-cols-[minmax(0,1fr)] m:gap-0 m:border-t">
+            <div className="grid grid-cols-4 gap-6 border-l200 m:grid-cols-[minmax(0,1fr)] m:gap-0 m:border-t">
               {FOOTER_COLS.map((c) => (
                 <FooterCol key={c.title} title={c.title}>
                   <ul>{c.links.map(([t, h]) => <li key={t}><Link href={h}>{t}</Link></li>)}</ul>
@@ -60,25 +61,19 @@ export default function Footer({ disclaim }: { disclaim?: string }) {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-[5fr_4fr_3fr] gap-8 py-8 border-b border-l200 m:grid-cols-[minmax(0,1fr)] m:gap-5 [&_b]:text-l950 [&_b]:font-semibold [&_b]:block [&_b]:mb-1.5 [&_b]:text-[14px] [&_a]:!text-linkc">
-            <div><b>Crack The Campus</b>{ADDRESS_LONG}</div>
-            <div className="[&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:w-fit">
-              <b>Email</b><a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <b className="mt-3">Student support</b><a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
-            </div>
-            {SOCIAL.length > 0 && (
-              <div>
-                <b>Follow us</b>
-                <div className="flex gap-2 flex-wrap [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 [&_a]:min-h-11 [&_a]:px-3.5 [&_a]:border [&_a]:border-l200 [&_a]:rounded-[10px] [&_a]:!no-underline [&_a]:text-[14px] [&_a]:bg-s1 [&_a:hover]:border-l400 [&_a:hover]:!text-l950 [&_svg]:w-[18px] [&_svg]:h-[18px]">{SOCIAL.map((x) => <a key={x.label} href={x.href} rel="noopener" aria-label={`Crack The Campus on ${x.label}`}><Icon name={x.icon} />{x.label}</a>)}</div>
-              </div>
-            )}
+          <div className="mt-5 flex items-start justify-between gap-x-12 gap-y-4 border-t border-l200 py-4 text-[14px] t:flex-wrap m:mt-6 m:flex-col m:border-t-0 m:py-0">
+            <p className="max-w-[460px]">{ADDRESS_LONG}</p>
+            {[['Email', EMAIL], ['Student support', SUPPORT]].map(([t, e]) => (
+              <p key={t}>{t}<a className="-mt-1.5 flex min-h-11 w-fit items-center font-medium !text-l950 !no-underline hover:!underline" href={`mailto:${e}`}>{e}</a></p>
+            ))}
+            {SOCIAL.length > 0 && <div className="flex gap-2">{SOCIAL.map((x) => <a key={x.label} className="grid h-11 w-11 place-items-center rounded-full border border-l200 !text-l950 transition-colors hover:bg-white/15" href={x.href} rel="noopener" aria-label={`Crack The Campus on ${x.label}`}><Icon name={x.icon} /></a>)}</div>}
           </div>
-          <div className="flex justify-between gap-4 flex-wrap pt-6 text-[13px] leading-5 m:flex-col-reverse">
-            <span>© 2026 Castlerockin Private Limited (Crack The Campus). All rights reserved.{disclaim && <span className="mt-1 block max-w-[560px]">{disclaim}</span>}</span>
-            <nav className="flex gap-x-5 gap-y-1 flex-wrap [&_a]:!text-l700 [&_a]:!no-underline [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center [&_a:hover]:!text-l950 [&_a:hover]:!underline" aria-label="Legal"><Link href={ROUTES.privacy}>Privacy policy</Link><Link href={ROUTES.terms}>Terms of service</Link><Link href={ROUTES.refund}>Refund &amp; cancellation policy</Link></nav>
+          <div className="flex items-start justify-between gap-x-8 gap-y-2 border-t border-l200 pt-1 text-[13px] leading-5 t:flex-col m:mt-5">
+            <span className="py-3">© 2026 Castlerockin Private Limited (Crack The Campus). All rights reserved.{disclaim && <span className="mt-1 block max-w-[560px]">{disclaim}</span>}</span>
+            <nav className="flex flex-wrap gap-x-5 [&_a:hover]:!underline [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:!text-l900 [&_a]:!no-underline" aria-label="Legal"><Link href={ROUTES.privacy}>Privacy policy</Link><Link href={ROUTES.terms}>Terms of service</Link><Link href={ROUTES.refund}>Refund &amp; cancellation policy</Link></nav>
           </div>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

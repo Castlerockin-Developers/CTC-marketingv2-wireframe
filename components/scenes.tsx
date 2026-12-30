@@ -71,17 +71,3 @@ export function Contract() {
     <g className="dk-pen"><g transform="translate(288 232) rotate(-48)" filter="url(#ct-s)"><path d="M0 0L34 -11V11Z" fill={M} /><path d="M0 0H26" stroke={INK} strokeWidth="2" /><rect x="34" y="-13" width="66" height="26" rx="4" fill={INK} /><rect x="96" y="-14" width="8" height="28" fill={M} /><rect x="104" y="-14" width="86" height="28" rx="10" fill={D} /><rect x="116" y="-20" width="58" height="6" rx="3" fill={M} /></g></g>
   </Svg>;
 }
-
-/** Closing: your desk, waiting; the lamp comes on. */
-export function Desk() {
-  return <Svg id="dk" box="0 0 760 420">
-    <g filter="url(#dk-s)"><rect x="196" y="40" width="190" height="136" rx="10" fill="#fff" /><rect x="208" y="52" width="166" height="112" rx="4" fill="#DDD5FF" /><path d="M208 164V128C236 108 256 132 284 112S346 104 374 126V164Z" fill="#A294F9" /><path d="M291 52V164M208 108H374" stroke="#fff" strokeWidth="7" /></g>
-    <path className="dk-lamp" d="M560 150L460 330H716L640 132Z" fill="#F3F0FF" />
-    <g filter="url(#dk-s)"><path d="M610 326V214L560 120" stroke={INK} strokeWidth="10" /><circle cx="610" cy="214" r="10" fill={M} /><ellipse cx="610" cy="328" rx="48" ry="10" fill={INK} /><path d="M540 154L594 92A14 14 0 0 1 614 92L652 128Z" fill={V} transform="rotate(8 596 124)" /></g>
-    <g filter="url(#dk-s)"><path d="M96 330L106 262H168L178 330Z" fill={P} /><rect x="98" y="254" width="78" height="16" rx="6" fill="#A294F9" /><g className="dk-leaf"><path d="M137 256C126 214 84 210 74 176C116 176 140 206 137 256Z" fill="#4938B2" /><path d="M137 256C140 200 176 184 200 150C212 196 186 234 137 256Z" fill="#5B48D0" /><path d="M137 256C120 208 124 166 140 128C160 170 158 214 137 256Z" fill="#7765EC" /></g></g>
-    <g filter="url(#dk-s)"><path d="M250 270H470L486 332H234Z" fill={D} /><path d="M250 270H470L473 281H247Z" fill={V} /><text x="360" y="315" textAnchor="middle" fontSize="28" fontWeight="700" fill="#fff" className="font-head">Your name</text></g>
-    <g className="dk-steam" stroke="#fff" strokeWidth="6"><path d="M512 262C504 248 520 240 512 224" /><path d="M532 262C524 246 540 238 532 220" /></g>
-    <g filter="url(#dk-s)"><path d="M552 288H562A15 15 0 0 1 562 318H550" stroke={M} strokeWidth="9" /><path d="M496 274H552V320A12 12 0 0 1 540 332H508A12 12 0 0 1 496 320Z" fill={M} /></g>
-    <rect x="0" y="330" width="760" height="22" rx="6" fill="#7765EC" /><rect x="0" y="330" width="760" height="8" rx="4" fill="#A294F9" /><path d="M56 352V420M704 352V420" stroke="#5B48D0" strokeWidth="18" strokeLinecap="butt" />
-  </Svg>;
-}

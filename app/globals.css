@@ -19,7 +19,7 @@
   --bg:#F8F6FF; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
   --tx:var(--ink); --tx2:var(--body); --tx3:var(--muted);
   --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#DAD3FB;
-  --f-head:var(--font-head),'Plus Jakarta Sans',system-ui,sans-serif;
+  --f-head:var(--font-head),'Outfit',system-ui,sans-serif;
   --f-body:var(--font-inter),'Inter',system-ui,sans-serif;
   --f-mono:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;
   --sh-1:0 1px 2px rgba(28,22,65,.04),0 2px 8px rgba(28,22,65,.04);
@@ -71,21 +71,59 @@
   :where(.site article p a:hover, .site article li a:hover) { text-decoration-thickness:2px }
 }
 
+/* fine paper grain for matte surfaces */
+:root { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .25 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E") }
 /* home hero (components/HomeAudiences.tsx): stacked in the centre with the cards below; from 1024px the text stands left, the cards right. Type and gaps follow the window's height too, so a short window (a Windows laptop at 125% or 150% scaling) gets the same picture, only smaller. */
-.hero { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:calc(100svh - var(--bar,36px)); background:linear-gradient(155deg,#FBFAFF,#DDD5FF,#9D8EF7) }
-.hero > h1 { font-weight:800; letter-spacing:-.04em }
-@media (max-width:1023px) { .hero { justify-content:center; padding:125px 5.5% 330px } .hero > h1 { font-size:clamp(44px,5.4vw,100px); max-width:10.5em } .hero > p { max-width:600px } .hero > div { justify-content:center } }
-@media (max-width:767px) { .hero { padding:84px 16px 275px } .hero > h1 { font-size:42px } }
+.hero { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:calc(100svh - var(--bar,36px)); background:linear-gradient(to top,var(--bg) 2px,rgb(248 246 255/0) 60%),var(--grain),#CFC5FF } /* matte: one even violet with a fine grain, fading into the page at the foot */
+.hero > h1 { font-weight:500; letter-spacing:-.035em }
+.hero > div > a { border-radius:99px }
+@keyframes hero-word { from { opacity:0; transform:translateY(18px); filter:blur(10px) } } /* each headline word sharpens out of a blur */
+@media (prefers-reduced-motion:no-preference) { .hero-word { animation:hero-word 1s cubic-bezier(.165,.84,.44,1) backwards } }
+@media (max-width:1023px) { .hero { justify-content:center; padding:125px 5.5% 114px } .hero > h1 { font-size:clamp(44px,8.2vw,84px) } .hero > p { max-width:600px } .hero > div { justify-content:center } }
+@media (max-width:767px) { .hero { padding:84px 16px 114px } .hero > h1 { font-size:min(52px,calc((100vw - 32px)/8.7)) } } /* the first line, two words, runs the width of a phone */
 @media (min-width:1024px) {
-  .hero { align-items:flex-start; text-align:left; padding:clamp(80px,11.5svh,124px) 5.5% 24px; background:linear-gradient(118deg,#FBFAFF,#DDD5FF,#9D8EF7) }
-  .hero > h1 { margin-top:clamp(8px,2.4svh,28px); max-width:6.1em; font-size:clamp(46px,min(6.2vw,11.8svh),132px); line-height:.98 }
-  .hero > p { max-width:33vw; margin-top:clamp(10px,2.8svh,32px); font-size:clamp(14px,min(2.7svh,1.45vw),24px) }
-  .hero > div { max-width:38vw; margin-top:clamp(14px,3.4svh,38px); gap:10px }
+  .hero { justify-content:flex-start; align-items:flex-start; text-align:left; min-height:calc(100svh - var(--bar,36px) - 138px); padding:clamp(82px,12svh,150px) 5.5% clamp(20px,4svh,44px) } /* leaves 138px: the trust line and the top half of the ticket under it, cut just below the figures */
+  .hero > a { bottom:clamp(20px,4svh,44px); flex-direction:row; gap:10px } .hero > a > span { width:28px; height:28px } .hero > a svg { width:16px; height:16px }
+  .trust { padding-top:4px } .trust dl { margin-top:14px } .trust dl > div { padding-block:26px }
+  .hero > h1 { margin-top:clamp(8px,4.8svh,64px); font-size:clamp(46px,min(6.4vw,15svh),150px); line-height:1.02 }
+  .hero > p { max-width:46vw; margin-top:clamp(12px,4.2svh,52px); font-size:clamp(15px,min(3svh,1.7vw),32px) }
+  .hero > div { max-width:46vw; margin-top:clamp(16px,5.2svh,64px); gap:10px }
 }
 @media (min-width:1024px) and (max-width:1199px) { .hero > div { flex-wrap:nowrap; gap:8px } .hero > div > a { padding-inline:13px; font-size:14px; white-space:nowrap } }
-@media (max-height:720px) { .hero > a { bottom:12px } }
-@media (min-width:1024px) and (max-height:760px) { .hero > div > a { min-height:40px; padding-block:8px; font-size:14px } .hero > a { bottom:12px; gap:6px; font-size:13px } .hero > a > span { width:32px; height:32px } }
-@media (min-width:1024px) and (max-height:560px) { .hero { padding-top:74px } .hero > h1 { font-size:10svh } .hero > :is(p,div) { margin-top:10px } } /* 1366x768 at 125% */
+/* a laptop window with the browser's bars: tighter, so the figures under the hero are never cut through */
+@media (min-width:1024px) and (max-height:880px) { .hero { padding-bottom:3.4svh } .hero > a { bottom:3.4svh } .hero > h1 { margin-top:4.4svh } .hero > p { margin-top:3.9svh } .hero > div { margin-top:4.8svh } }
+@media (max-width:1023px) and (max-height:720px) { .hero > a { bottom:12px } }
+@media (min-width:1024px) and (max-height:760px) { .hero > div > a { min-height:40px; padding-block:8px; font-size:14px } }
+@media (min-width:1024px) and (max-height:660px) { .hero { padding-top:82px } .hero > h1 { margin-top:2svh; font-size:min(6.4vw,13.2svh) } .hero > p { margin-top:2.2svh } .hero > div { margin-top:2.6svh } } /* 1366x768 with the browser's bars */
+@media (min-width:1024px) and (max-height:600px) { .trust dl { margin-top:8px } .trust dl > div { padding-block:18px } .trust dd { font-size:40px } }
+@media (min-width:1024px) and (max-height:560px) { .trust dl > div { padding-top:42px } }
+@media (min-width:1024px) and (max-height:560px) { .hero { padding-top:74px } .hero > h1 { margin-top:10px; font-size:min(6.4vw,13svh) } .hero > :is(p,div) { margin-top:10px } } /* 1366x768 at 125% */
+
+/* the three ID cards (components/HeroCards.tsx). --s is the centre card's height; --side, --z and --late are set on each card. In the column under the buttons; from 1024px on the right. */
+.idc { --s:min(132px,42vw); --gap:.66; position:relative; z-index:-1; flex:none; width:0; height:var(--s); margin-top:30px; pointer-events:none }
+@media (min-width:768px) { .idc { --s:clamp(186px,26svh,340px) } }
+@media (min-width:1024px) { .idc { --s:min(18.2vw,52svh); --gap:.64; position:absolute; left:calc(94.5% - var(--s)*.912); top:calc(50% + 6px - var(--s)/2); margin:0 } }
+.idc-c { --h:calc(var(--s)*var(--z)); --w:calc(var(--h)*5/7); position:absolute; width:var(--w); height:var(--h); left:calc(var(--side)*var(--gap)*var(--s) - var(--w)/2); top:calc((var(--s) - var(--h))/2) }
+.idc-c > *, .idc-f { position:absolute; inset:0; display:block; border-radius:calc(var(--w)*.088) }
+.idc-s { inset:8%; box-shadow:calc(var(--h)*.03) calc(var(--h)*.07) calc(var(--h)*.12) calc(var(--h)*.06) rgb(42 31 120/.34) } /* smaller than the card, so its empty middle never shows beside a tilted one */
+.plate { transform-style:preserve-3d; transform:perspective(calc(var(--w)*3.2)) rotateY(180deg) } /* a still picture (reduced motion) shows PLACED */
+.idc-f { overflow:hidden; background:#fff } /* the sides swap by opacity while the card is edge-on: Safari ignores backface-visibility here */
+.idc-f:first-child { opacity:0 }
+.idc-f + .idc-f { transform:rotateY(180deg) }
+.idc-f::after { content:""; position:absolute; inset:0; background:rgb(26 16 80); opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .plate { animation:idc-flip 8.4s cubic-bezier(.83,0,.17,1) var(--late) infinite backwards }
+  .idc-s { animation:idc-thin 8.4s var(--late) infinite backwards }
+  .idc-f { animation:idc-swap 8.4s step-end var(--late) infinite backwards }
+  .idc-f + .idc-f { animation-name:idc-swap2 }
+  .idc-f::after { animation:idc-dim 8.4s var(--late) infinite backwards }
+}
+/* one flip to PLACED (2.4s to 3.8s) and one back (6.4s to 7.8s); the shadow narrows and the face darkens while a card is edge-on */
+@keyframes idc-flip { 0%,28.57% { transform:perspective(calc(var(--w)*3.2)) rotateY(0) } 45.24%,76.19% { transform:perspective(calc(var(--w)*3.2)) rotateY(180deg) } 92.86%,to { transform:perspective(calc(var(--w)*3.2)) rotateY(360deg) } }
+@keyframes idc-swap { 0%,84.52% { opacity:1 } 36.9% { opacity:0 } }
+@keyframes idc-swap2 { 0%,84.52% { opacity:0 } 36.9% { opacity:1 } }
+@keyframes idc-thin { 0%,28.57%,76.19% { transform:none; animation-timing-function:cubic-bezier(.64,0,.78,0) } 36.9%,84.52% { transform:scaleX(.04); animation-timing-function:cubic-bezier(.22,1,.36,1) } 45.24%,92.86%,to { transform:none } }
+@keyframes idc-dim { 0%,28.57%,76.19% { opacity:0; animation-timing-function:cubic-bezier(.64,0,.78,0) } 36.9%,84.52% { opacity:.34; animation-timing-function:cubic-bezier(.22,1,.36,1) } 45.24%,92.86%,to { opacity:0 } }
 
 /* ---------- first day at work: the drawings (components/scenes.tsx) and the paper shapes of the home page ---------- */
 @media (prefers-reduced-motion:no-preference) {
@@ -98,16 +136,12 @@
   .dk-scan { animation:dk-scan 2.4s ease-in-out infinite alternate }
   .dk-needle { animation:dk-needle 6s cubic-bezier(.3,1.4,.5,1) infinite backwards }
   .dk-stamp { transform-box:fill-box; transform-origin:center; animation:dk-stamp 6s var(--ease-out) infinite backwards }
-  .dk-lamp { animation:dk-lamp 7s ease infinite }
-  .dk-steam { animation:dk-steam 2.8s ease-in-out infinite alternate }
-  .dk-leaf { transform-origin:137px 256px; animation:dk-leaf 4s ease-in-out infinite alternate }
 }
 /* light mode (components/lite.ts): a drawing's many moving parts rest in their finished state and the GPU moves the whole picture instead */
 html[data-lite] [class*="dk-"] { animation:none }
 html[data-lite] svg:has([class*="dk-"]) { animation:lite-float 4.5s ease-in-out infinite alternate; will-change:transform }
 @keyframes lite-float { from { transform:translateY(7px) } to { transform:translateY(-7px) } }
 .dk-needle { transform:rotate(36deg) }
-.dk-lamp { opacity:.75 }
 @keyframes dk-draw { 0%,10% { stroke-dashoffset:100 } 38%,94% { stroke-dashoffset:0; opacity:1 } 100% { stroke-dashoffset:0; opacity:0 } }
 @keyframes dk-fade { 0%,10%,100% { opacity:0 } 24%,94% { opacity:1 } }
 @keyframes dk-pencil { 0%,10% { transform:translate(-26px,16px) } 20% { transform:translate(-14px,28px) } 36% { transform:translate(12px,-6px) } 50%,100% { transform:translate(34px,26px) } }
@@ -117,17 +151,24 @@ html[data-lite] svg:has([class*="dk-"]) { animation:lite-float 4.5s ease-in-out 
 @keyframes dk-scan { to { transform:translateY(58px) } }
 @keyframes dk-needle { 0%,6% { transform:rotate(-90deg) } 30%,94% { transform:rotate(36deg) } 100% { transform:rotate(-90deg) } }
 @keyframes dk-stamp { 0%,34% { opacity:0; transform:scale(1.8) } 40%,94% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
-@keyframes dk-lamp { 0%,14%,18% { opacity:0 } 16%,20%,92% { opacity:.75 } 100% { opacity:0 } }
-@keyframes dk-steam { from { opacity:.35; transform:translateY(5px) } to { opacity:.9; transform:translateY(-4px) } }
-@keyframes dk-leaf { from { transform:rotate(-2deg) } to { transform:rotate(2.5deg) } }
 
 /* ticket: half circles punched where the stubs tear */
+/* index card rules */
 .dk-ticket { filter:drop-shadow(0 16px 28px rgb(42 31 120 / .14)) }
 .dk-ticket > div { background:radial-gradient(circle 13px at 0 0,transparent 98%,#fff) top left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 0,transparent 98%,#fff) top right / 51% 51% no-repeat,radial-gradient(circle 13px at 0 100%,transparent 98%,#fff) bottom left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 100%,transparent 98%,#fff) bottom right / 51% 51% no-repeat }
-.dk-bars { height:56px; width:120px; background:repeating-linear-gradient(90deg,#1C1641 0 3px,transparent 3px 6px,#1C1641 6px 7px,transparent 7px 11px,#1C1641 11px 16px,transparent 16px 19px) }
-/* index card rules */
-.dk-index { background:linear-gradient(transparent 62px,#A294F9 62px 64px,transparent 64px),repeating-linear-gradient(transparent 0 27px,#E6E0FA 27px 28px) 0 64px,#fff }
-.foot { --l50:var(--alt); --bg:var(--alt) } /* the footer closes the page on the tinted ground */
+.foot { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(var(--alt) 100px,#2A1F78 300px) }
+.foot > img { position:absolute; z-index:-1; top:0; left:50%; width:max(100%,760px); max-width:none; height:auto; transform:translateX(-50%); mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent) } /* the painting lies behind the whole footer */
+.foot-scene { height:clamp(200px,19.5vw,380px) } /* keeps the campus itself free of text */
+.foot-dark { background:linear-gradient(rgb(42 31 120/0),rgb(42 31 120/.5) 56px); --ink:#fff; --l950:#fff; --l900:#EDE8FF; --l700:#E4DDFF; --l500:#A294F9; --l200:rgb(255 255 255/.18); --line2:rgb(255 255 255/.4); --s1:rgb(255 255 255/.1); --alt:rgb(255 255 255/.2); --tint:rgb(255 255 255/.25); --tx3:#CFC5FF; --act:#CFC5FF; --body:#fff; --focus:#fff; --err:#FFC9C4; --ok:#fff }
+
+main:has(.hero) { --sec:clamp(48px,5.4vw,78px) }
+#faq:has(+ .band) { padding-bottom:36px } #faq + .band > div { padding-top:0 }
+@media (max-width:767px) { body:has(.band + .sticky-cta) .foot { margin-top:-72px } } /* the sticky button is hidden here: the campus takes its empty slot */
+.band { position:relative } .band::after { content:""; position:absolute; inset:100% 0 auto; height:90px; background:var(--alt) } /* phones: tints the sticky bar's empty slot, so band and campus meet */
+
+/* the hero's matte colour, reused by every large panel on the home page: .wash pale, .wash-dark deep */
+.wash { background:var(--grain),#E0D8FF }
+.wash-dark { background:var(--grain),#3D2E9E }
 
 /* ---------- motion primitives (components/Motion.tsx) ---------- */
 /* Blur headings wait (hidden) for Motion.tsx to split them; reduced-motion users never hide them, and no-JS shows them after 2.5s.
@@ -175,7 +216,8 @@ html { scroll-padding-top:80px } /* anchors land clear of the sticky menu */
 /* menu items and logins share one hover: a white button with violet text; the row runs the width of the hero */
 @media (min-width:1024px) { .hdr > div:first-of-type { max-width:none; padding-inline:5.5% } }
 .hdr :is(.nv,.lg-a) { padding-top:8px }
+.hdr .lg-a svg { width:18px; height:18px; margin-right:6px }
 .hdr :is(.nv,.lg-a)::before { content:''; position:absolute; inset:6px 0 -2px; z-index:-1; border-radius:10px; background:var(--ns); box-shadow:0 6px 16px rgb(60 44 130 / .2); opacity:0; transform:scale(.92); transition:opacity var(--t-fast),transform var(--t-fast) }
 .hdr .lg-a { transition:color var(--t-fast) } .hdr .lg-a:is(:hover,:focus-visible) { color:var(--nx)!important; background:none } .hdr .lg-a:is(:hover,:focus-visible)::before { opacity:1; transform:none }
-.hdr .st { translate:0 4px } .hdr .st::before { border-radius:8px; box-shadow:0 6px 16px rgb(60 44 130 / .22) }
+.hdr .st { translate:0 4px } .hdr .st::before { border-radius:99px; box-shadow:0 6px 16px rgb(60 44 130 / .22) }
 .hdr .dd { padding:18px } .hdr .dd::after { border-radius:18px } .hdr .dd-ic { background:#DDD5FF }

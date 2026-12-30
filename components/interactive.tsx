@@ -44,7 +44,7 @@ export function StickyCta({ title, sub, cta, href = '#' }: { title?: string; sub
     return () => io.disconnect();
   }, []);
   return (
-    <div className={`${tw.sticky} ${hide ? 'translate-y-[110%] opacity-0 pointer-events-none' : ''}`} role="region" aria-label="Quick action">
+    <div className={`sticky-cta ${tw.sticky} ${hide ? 'translate-y-[110%] opacity-0 pointer-events-none' : ''}`} role="region" aria-label="Quick action">
       {title && <div className={tw.stickyText}><b>{title}</b>{sub}</div>}
       <a className={`${btn('p', { size: 'min-h-12 px-[18px]' })} ${title ? '' : 'flex-1 justify-center'}`} data-btn="p" href={href}>{cta}</a>
     </div>
@@ -55,7 +55,7 @@ export function StickyCta({ title, sub, cta, href = '#' }: { title?: string; sub
 export function FooterCol({ title, children }: { title: string; children: ReactNode }) {
   const [o, setO] = useState(false);
   return (
-    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-3 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-9 [&_a:hover]:!text-l950 [&_a:hover]:!underline t:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
+    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-2 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-[30px] [&_a:hover]:!text-l950 [&_a:hover]:!underline t:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
       <h2><button className="bg-transparent p-0 text-l950 font-body font-semibold text-[14px] leading-5 tracking-[.02em] cursor-default flex justify-between w-full text-left m:min-h-[52px] m:items-center m:cursor-pointer m:text-[15px] [&_svg]:hidden [&_svg]:w-5 [&_svg]:h-5 m:[&_svg]:block m:[&_svg]:transition-transform m:[&_svg]:duration-fast m:aria-expanded:[&_svg]:rotate-180" type="button" aria-expanded={o} onClick={() => setO(!o)}>{title}<Icon name="down" /></button></h2>
       {children}
     </div>

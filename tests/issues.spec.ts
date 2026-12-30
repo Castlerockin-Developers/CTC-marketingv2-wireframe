@@ -91,14 +91,18 @@ test('page still renders when storage is blocked', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('closed promo banner stays closed this session, then returns', async ({ page, context }) => {
+test('closed promo banner stays closed while browsing, and a refresh brings it back for good', async ({ page }) => {
   await visit(page, '/');
-  await page.getByRole('button', { name: 'Close banner' }).click();
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Close banner' })).toHaveCount(0);
-  const fresh = await context.newPage(); // new tab = new session storage
-  await fresh.goto('/');
-  await expect(fresh.getByRole('button', { name: 'Close banner' })).toBeVisible();
+  const x = page.getByRole('button', { name: 'Close banner' });
+  await x.click();
+  await page.locator('footer').getByRole('link', { name: 'About us' }).evaluate((a: HTMLElement) => a.click());
+  await page.waitForURL('**/about/');
+  await expect(page.locator('h1')).toContainText('About');
+  await expect(x).toHaveCount(0);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(x).toBeVisible();
+  await page.waitForTimeout(1500); // it used to show for a moment and then vanish
+  await expect(x).toBeVisible();
 });
 
 test('student promo banner stays off college pages and the Infosys page', async ({ page }) => {

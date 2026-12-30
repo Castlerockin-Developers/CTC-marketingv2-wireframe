@@ -22,15 +22,31 @@ export default function Motion() {
     if (calm()) return;
     // Glide only after a click on a same-page link: always-on smooth scrolling breaks the Back button's return to where the reader was.
     let t = 0;
+    const rush = () => { document.documentElement.style.scrollBehavior = ''; };
+    const land = () => { clearInterval(t); rush(); };
     const glide = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');
       if (!a || a.pathname !== location.pathname || a.host !== location.host) return;
-      const { style } = document.documentElement; style.scrollBehavior = 'smooth';
-      clearTimeout(t); t = window.setTimeout(() => { style.scrollBehavior = ''; }, 1500);
+      land();
+      document.documentElement.style.scrollBehavior = 'smooth';
+      // A ScrollTrigger refresh (late content, load, resize) can stop the glide halfway: while it lasts, carry on whenever the page stands still.
+      let y = -1, left = 20;
+      t = window.setInterval(() => {
+        if (!left--) return land();
+        if (y === scrollY) document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+        y = scrollY;
+      }, 150);
     };
+    const TAKEOVER = ['wheel', 'pointerdown', 'keydown'] as const; // the reader moves on
     document.addEventListener('click', glide, true);
+    TAKEOVER.forEach((n) => window.addEventListener(n, land, { passive: true }));
+    ScrollTrigger.addEventListener('refreshInit', rush); // it measures at the top of the page: its own jumps must not glide
     const stop = watchFrames();
-    return () => { stop(); clearTimeout(t); document.removeEventListener('click', glide, true); };
+    return () => {
+      stop(); land(); document.removeEventListener('click', glide, true);
+      TAKEOVER.forEach((n) => window.removeEventListener(n, land));
+      ScrollTrigger.removeEventListener('refreshInit', rush);
+    };
   }, []);
 
   useGSAP(() => {

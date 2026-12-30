@@ -87,7 +87,7 @@ export function FeatureTabs({ tabs, ms = 6000 }: { tabs: Tab[]; ms?: number }) {
             className={`relative flex cursor-pointer flex-col items-start justify-start border-l-2 border-line bg-transparent py-5 pl-6 text-left transition-opacity duration-300 ${i === cur ? '' : 'opacity-55 hover:opacity-100'}`}>
             {i === cur && <span key={cur} className="absolute -left-[2px] top-0 h-full w-[2px] origin-top bg-act" style={run ? { animation: `tab-fill-y ${ms}ms linear both`, animationPlayState: paused ? 'paused' : 'running' } : undefined}
               onAnimationEnd={() => setCur((c) => (c + 1) % tabs.length)} />}
-            <span className="block font-head text-[19px] font-bold leading-7 text-ink">{t.title}</span>
+            <span className="block font-head text-[20px] font-medium leading-7 text-ink">{t.title}</span>
             {/* body opens like an accordion under the active tab */}
             <span className={`grid transition-[grid-template-rows] duration-500 ease-snap ${i === cur ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
               <span className="overflow-hidden"><span className="block pt-2 text-[15px] leading-6 text-body">{t.body}</span></span>
@@ -134,16 +134,20 @@ export function JourneyBar({ items }: { items: [string, string][] }) {
     });
   }, { scope: root });
   return (
-    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 border-b border-line bg-[color-mix(in_srgb,var(--bg)_97%,transparent)] m:top-16">
-      <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none gap-8 px-mar nav:gap-6 nav:overflow-x-auto nav:[scrollbar-width:none] nav:[&::-webkit-scrollbar]:hidden m:gap-5">
-        {items.map(([t, id], i) => (
-          <li key={id} className="flex-1 m:flex-none">
-            <a href={`#${id}`} className="group flex h-full flex-col gap-3 pt-3.5 text-[14px] font-medium leading-5 text-muted !no-underline whitespace-nowrap transition-colors hover:text-ink data-[on]:text-ink m:text-[13px]">
-              <span><span className="mr-2 font-mono text-[12px] text-act nav:hidden">0{i + 1}</span>{t}</span>
-              <span className="relative mt-auto block h-[2px] bg-transparent"><span data-fill className="absolute inset-0 origin-left scale-x-0 bg-act" /></span>
-            </a>
-          </li>
-        ))}
+    <nav ref={root} aria-label="How it works" className="sticky top-[72px] z-30 bg-[var(--panel)] shadow-[0_10px_24px_rgb(28_22_65/.22)] m:top-16">
+      <ol className="mx-auto flex max-w-[calc(1200px+var(--mar)*2)] list-none items-center gap-3 px-mar py-2.5 nav:overflow-x-auto nav:[scrollbar-width:none] nav:[&::-webkit-scrollbar]:hidden m:gap-2">
+        {items.map(([t, id], i) => {
+          const end = i === items.length - 1;
+          return (
+            <li key={id} className={`flex items-center gap-3 m:gap-2 ${end ? 'flex-none' : 'flex-auto nav:flex-none'}`}>
+              <a href={`#${id}`} className="group flex h-11 flex-none items-center gap-2.5 whitespace-nowrap rounded-full pl-1.5 pr-4 text-[15px] font-medium !text-white !no-underline transition-colors hover:bg-white/10 data-[on]:bg-white data-[on]:!text-act t:text-[14px]">
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-white/40 font-head text-[14px] font-bold transition-colors group-data-[on]:border-act group-data-[on]:bg-act group-data-[on]:text-white">{i + 1}</span>{t}
+              </a>
+              {/* fills on the way to the next step */}
+              <span aria-hidden="true" className={`relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/20 ${end ? 'hidden' : 'nav:w-6 nav:flex-none'}`}><span data-fill className="absolute inset-0 origin-left scale-x-0 rounded-full bg-lav" /></span>
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );

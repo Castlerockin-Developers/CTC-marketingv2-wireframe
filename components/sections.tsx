@@ -4,7 +4,7 @@ import { tw } from './tw';
 import { Faq } from './interactive';
 import { SUPPORT, type Faq as FaqT } from '@/content/site';
 
-export function FaqSec({ h, items, intro = true, link, id = 'faq' }: { h: string; items: FaqT[]; intro?: boolean; link?: [string, string]; id?: string }) {
+export function FaqSec({ h, items, intro = true, link, id = 'faq' }: { h: ReactNode; items: FaqT[]; intro?: boolean; link?: [string, string]; id?: string }) {
   return (
     <Sec className={tw.light} id={id}>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }} />

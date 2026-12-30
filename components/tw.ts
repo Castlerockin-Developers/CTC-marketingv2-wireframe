@@ -8,9 +8,9 @@ export const SITE = 'm-0 font-body text-copy text-tx2 bg-bg antialiased [text-re
 
 export const tw = {
   // type
-  display: `${head} font-extrabold text-display tracking-[-.02em]`,
-  h1: `${head} font-extrabold text-h1 tracking-[-.035em]`,
-  h2: `${head} font-bold text-h2 tracking-[-.035em]`,
+  display: `${head} font-medium text-display tracking-[-.03em]`,
+  h1: `${head} font-medium text-h1 tracking-[-.03em]`,
+  h2: `${head} font-medium text-h2 tracking-[-.03em]`,
   h3: `${head} font-bold text-h3 tracking-[-.01em]`,
   h3s: `${head} font-bold text-h3s tracking-[-.01em]`,
   h4: 'font-body text-h4 font-semibold text-tx',
@@ -121,7 +121,7 @@ export const card = (o: { i?: boolean; lg?: boolean } = {}) =>
 
 export type BtnKind = 'p' | 's' | 'g';
 const BTN = {
-  base: 'inline-flex items-center justify-center gap-2 rounded-xl font-body font-medium text-[16px] leading-6 border-[1.5px] !no-underline cursor-pointer max-w-full text-center [transition:background-color_160ms_var(--ease-out),border-color_160ms_var(--ease-out),color_160ms,transform_160ms_var(--ease-out),box-shadow_160ms] active:scale-[.97] [&_svg]:w-[18px] [&_svg]:h-[18px] focus-visible:outline-offset-[3px] focus-visible:rounded-xl disabled:!bg-tint disabled:!text-muted disabled:!border-transparent disabled:!shadow-none disabled:cursor-not-allowed disabled:!transform-none',
+  base: 'inline-flex items-center justify-center gap-2 rounded-full font-body font-medium text-[16px] leading-6 border-[1.5px] !no-underline cursor-pointer max-w-full text-center [transition:background-color_160ms_var(--ease-out),border-color_160ms_var(--ease-out),color_160ms,transform_160ms_var(--ease-out),box-shadow_160ms] active:scale-[.97] [&_svg]:w-[18px] [&_svg]:h-[18px] focus-visible:outline-offset-[3px] focus-visible:rounded-full disabled:!bg-tint disabled:!text-muted disabled:!border-transparent disabled:!shadow-none disabled:cursor-not-allowed disabled:!transform-none',
   p: 'bg-act border-transparent !text-white hover:bg-act-h active:bg-act-h',
   s: 'bg-s1 border-line-2 !text-ink hover:border-ink hover:bg-alt active:bg-tint active:border-ink',
   g: 'bg-transparent border-transparent !text-linkc hover:!underline active:opacity-70',

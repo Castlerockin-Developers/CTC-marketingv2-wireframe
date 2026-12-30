@@ -1,9 +1,7 @@
-// Light mode for slow machines: set once per visit, when the page cannot hold a steady frame rate. The hero then draws an even 30 frames a second and rests while the page scrolls; globals.css calms the rest.
+// Light mode for slow machines: set once per visit, when the page cannot hold a steady frame rate. globals.css then calms the drawings.
 const root = () => document.documentElement;
-export const isLite = () => root().hasAttribute('data-lite');
+const isLite = () => root().hasAttribute('data-lite');
 const KEY = 'ctc-lite';
-let scrolled = -1e9;
-export const isScrolling = () => performance.now() - scrolled < 160;
 
 export function goLite() {
   root().setAttribute('data-lite', '');
@@ -22,7 +20,7 @@ export function watchFrames() {
     if (late > 20) goLite();
   };
   const sample = () => { if (running || !left || isLite()) return; running = true; last = n = late = 0; raf = requestAnimationFrame(frame); };
-  const onScroll = () => { scrolled = performance.now(); if (left < 3) sample(); };
+  const onScroll = () => { if (left < 3) sample(); };
   const first = setTimeout(sample, 1000); // the start-up work itself is not a fair sample
   addEventListener('scroll', onScroll, { passive: true });
   return () => { clearTimeout(first); cancelAnimationFrame(raf); removeEventListener('scroll', onScroll); };

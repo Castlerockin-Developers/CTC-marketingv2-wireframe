@@ -19,13 +19,13 @@ export function Pill({ href, kind = 'act', children, className = '' }: { href: s
 /** Secondary action: a text link with a sliding arrow (light or on-dark). */
 export function TextLink({ href, children, dark, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium !no-underline ${dark ? 'rounded-xl bg-[color-mix(in_srgb,var(--panel)_70%,transparent)] px-5 !text-white backdrop-blur-md' : '!text-ink'} ${className}`}>
+    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 rounded-full text-[16px] font-medium !no-underline ${dark ? 'bg-[color-mix(in_srgb,var(--panel)_70%,transparent)] px-5 !text-white backdrop-blur-md' : '!text-ink'} ${className}`}>
       {children}<span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
     </Link>
   );
 }
 
-export const H2 = 'font-head text-h2 font-bold tracking-[-.035em] text-ink';
+export const H2 = 'font-head text-h2 font-medium tracking-[-.03em] text-ink';
 export const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 const placedAt = (q: Quote) => COMPANIES.find((c) => q.meta.includes(`placed at ${c.name}`));
 const scoreIn = (q: Quote) => q.meta.match(/CTC Score ([\d.]+)/)?.[1];

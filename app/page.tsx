@@ -26,7 +26,7 @@ export default async function Home() {
         <AudienceSwitch panels={{
           students: <Hero aud="students" cta={['Start practicing free', SIGNUP_URL]} link={['See how it works', '#how-it-works']} />,
           institutions: <Hero aud="institutions" cta={['Book a 20-minute demo', ROUTES.demo]} link={['See training for colleges', ROUTES.colleges]} />,
-          companies: <Hero aud="companies" cta={['Talk to our hiring team', ROUTES.contact]} />,
+          companies: <Hero aud="companies" cta={['Talk to our hiring team', ROUTES.contact]} link={['See how we score freshers', ROUTES.ctcScore]} />,
         }} />
         <HomeBody faqs={faqs.home} />
       </Main>

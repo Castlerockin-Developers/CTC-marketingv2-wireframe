@@ -10,6 +10,16 @@ import { SIGNUP_URL, LOGIN_URL, COLLEGE_LOGIN_URL, COLLEGE_NAV, EMAIL, RESOURCE_
 import { ROUTES } from '@/content/routes';
 
 
+/** Small firework beside the top bar's message. */
+const Burst = () => (
+  <svg aria-hidden="true" viewBox="-20 -20 40 40" className="!h-9 !w-9 flex-none m:hidden" fill="none" strokeWidth="2.6" strokeLinecap="round">
+    {Array.from({ length: 10 }, (_, i) => <path key={i} d={i % 2 ? 'M0-7V-12' : 'M0-7V-17'} stroke={['#FF7AC6', '#8B7BFF', '#C77DFF'][i % 3]} transform={`rotate(${i * 36})`} />)}
+  </svg>
+);
+
+// The X closes the top bar while the visitor moves around the site; a refresh brings it back.
+let promoClosed = false;
+
 const DD_SHUT = 'opacity-0 invisible -translate-y-1 [transition:opacity_var(--t-fast),transform_var(--t-fast),visibility_0s_linear_var(--t-fast)] group-hover:opacity-100 group-hover:visible group-hover:[transform:none] group-hover:[transition-delay:0s] group-focus-within:opacity-100 group-focus-within:visible group-focus-within:[transform:none] group-focus-within:[transition-delay:0s]';
 const DD_OPEN = 'opacity-100 visible [transform:none] [transition:opacity_var(--t-fast),transform_var(--t-fast),visibility_0s_linear_var(--t-fast)] [transition-delay:0s]';
 const MROW = 'w-full flex items-center justify-between min-h-14 bg-transparent !text-l950 text-[18px] leading-7 font-semibold !no-underline cursor-pointer p-0 text-left';
@@ -66,11 +76,8 @@ export default function Header({ progress }: { progress?: boolean }) {
     return () => { document.removeEventListener('click', onDoc); document.removeEventListener('keydown', onKey); };
   }, []);
 
-  // shortcut: dismissal is read after mount, so a returning visitor sees the banner for one frame; move to a cookie read on the server if that flash matters.
-  const [promo, setPromo] = useState(true);
-  // closing lasts for this browser session, so the banner returns on the next visit; storage throws when blocked, then closing lasts for this page view
-  useEffect(() => { try { if (sessionStorage.getItem('ctc-promo-hidden')) setPromo(false); } catch {} }, []);
-  const hidePromo = () => { try { sessionStorage.setItem('ctc-promo-hidden', '1'); } catch {} setPromo(false); };
+  const [promo, setPromo] = useState(!promoClosed);
+  const hidePromo = () => { promoClosed = true; setPromo(false); };
 
   const close = () => setOpen(null);
   const navBtn = (label: string, key: string, items: NavItem[], cls = '', foot?: React.ReactNode) => (
@@ -88,11 +95,14 @@ export default function Header({ progress }: { progress?: boolean }) {
   return (
     <>
       {promo && !isCol && !path.startsWith(ROUTES.company('infosys')) && (
-        <div className="relative flex min-h-9 items-center justify-center bg-[#FFD43B] px-12">
-          <Link className="relative inline-flex min-h-9 items-center gap-2 text-center text-[14px] font-semibold after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] !text-ink !no-underline hover:!underline [&_svg]:h-4 [&_svg]:w-4 [&_svg]:flex-none" href={`${ROUTES.company('infosys')}#sample`}>
-            <span>Try a free mock test<span className="m:hidden">, in a few minutes</span>, no sign-up</span><Icon name="arrow" />
+        <div className="relative flex min-h-9 items-center justify-center overflow-hidden bg-black px-12">
+          <Link className="group relative inline-flex min-h-9 items-center gap-4 text-center text-[14px] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] !text-white !no-underline" href={`${ROUTES.company('infosys')}#sample`}>
+            <Burst />
+            <span><b className="font-bold">Try a free mock test</b><span className="m:hidden">, in a few minutes</span>, <b className="bg-gradient-to-r from-[#FF9BD2] to-[#B9A5FF] bg-clip-text font-bold text-transparent">no sign-up</b></span>
+            <span className="rounded-full bg-gradient-to-r from-[#8B7BFF] to-[#FF7AC6] p-[1.5px] m:hidden"><span className="block rounded-full bg-black px-3.5 text-[13px] leading-[23px] transition-colors group-hover:bg-[#2A1F78]">Start test</span></span>
+            <Burst />
           </Link>
-          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-ink opacity-70 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
+          <button type="button" aria-label="Close banner" onClick={hidePromo} className="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center border-0 !bg-transparent p-0 !text-white opacity-80 hover:opacity-100 [&_svg]:h-4 [&_svg]:w-4">
             <Icon name="x" />
           </button>
         </div>
@@ -112,8 +122,8 @@ export default function Header({ progress }: { progress?: boolean }) {
           </nav>
           <div className="ml-auto flex items-center gap-2 t:gap-1">
             <div className="lg">
-              <a className="lg-a" href={COLLEGE_LOGIN_URL}>College login</a>
-              <a className="lg-a" href={LOGIN_URL}>Student login</a>
+              <a className="lg-a" href={COLLEGE_LOGIN_URL}><Icon name="building" />College login</a>
+              <a className="lg-a" href={LOGIN_URL}><Icon name="cap" />Student login</a>
             </div>
             <Link className="st" data-btn="p" href={ctaHref}>{cta}<Icon name="arrow" /></Link>
             <button className={`w-11 h-11 rounded-[10px] border items-center justify-center cursor-pointer [&_svg]:w-[22px] [&_svg]:h-[22px] !hidden nav:!inline-flex border-l200 bg-s1 text-l950`} type="button" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Icon name="menu" /></button>

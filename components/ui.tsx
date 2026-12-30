@@ -1,10 +1,9 @@
-import { Desk } from './scenes';
 import Link from 'next/link';
 import type { ReactElement, ReactNode, CSSProperties } from 'react';
 import {
   ArrowRightIcon, BookOpenIcon, BuildingsIcon, CalendarBlankIcon, CameraIcon, CaretDownIcon, ChartLineUpIcon, ChatCircleDotsIcon,
   CheckCircleIcon, CheckIcon, ClockIcon, CodeIcon, CreditCardIcon, DesktopIcon, DownloadSimpleIcon, EnvelopeIcon, EyeIcon,
-  FileTextIcon, HardDrivesIcon, HourglassIcon, ImageIcon, InfoIcon, InstagramLogoIcon, LinkedinLogoIcon, ListIcon, LockSimpleIcon,
+  FileTextIcon, GraduationCapIcon, HardDrivesIcon, HourglassIcon, ImageIcon, InfoIcon, InstagramLogoIcon, LinkedinLogoIcon, ListIcon, LockSimpleIcon,
   MagnifyingGlassIcon, MapPinIcon, MathOperationsIcon, MinusIcon, PhoneIcon, PlayIcon, QuotesIcon, ArrowsClockwiseIcon,
   ShieldCheckIcon, SparkleIcon, SquaresFourIcon, StackIcon, StarIcon, TargetIcon, TrophyIcon, UserIcon, UsersThreeIcon,
   WarningCircleIcon, XIcon, YoutubeLogoIcon,
@@ -17,7 +16,7 @@ import { btn, card, tw, type BtnKind } from './tw';
 import { ROUTES } from '@/content/routes';
 
 const ICONS: Record<string, PhosphorIcon> = {
-  arrow: ArrowRightIcon, book: BookOpenIcon, building: BuildingsIcon, cal: CalendarBlankIcon, camera: CameraIcon, chart: ChartLineUpIcon, check: CheckIcon,
+  arrow: ArrowRightIcon, book: BookOpenIcon, building: BuildingsIcon, cal: CalendarBlankIcon, camera: CameraIcon, cap: GraduationCapIcon, chart: ChartLineUpIcon, check: CheckIcon,
   alert: WarningCircleIcon, checkc: CheckCircleIcon, clock: ClockIcon, code: CodeIcon, card: CreditCardIcon, dl: DownloadSimpleIcon, eye: EyeIcon, file: FileTextIcon,
   hourglass: HourglassIcon, image: ImageIcon, info: InfoIcon, instagram: InstagramLogoIcon, layers: StackIcon, grid: SquaresFourIcon, linkedin: LinkedinLogoIcon,
   lock: LockSimpleIcon, mail: EnvelopeIcon, pin: MapPinIcon, chat: ChatCircleDotsIcon, monitor: DesktopIcon, phone: PhoneIcon, play: PlayIcon, quote: QuotesIcon,
@@ -143,17 +142,14 @@ export function Proof({ label, stats }: { label: string; stats: [string, string]
 }
 
 /** Closing call to action on every page: the desk on day one. */
-export function Band({ h, p, cta, cta2, micro, hide = true }: { h: string; p?: string; cta: ReactNode; cta2?: ReactNode; micro?: string; hide?: boolean }) {
+export function Band({ h, p, cta, cta2, micro, hide = true }: { h: ReactNode; p?: string; cta: ReactNode; cta2?: ReactNode; micro?: string; hide?: boolean }) {
   return (
-    <section className="overflow-hidden bg-[#CDC1FF] text-ink" data-hide-sticky={hide ? '' : undefined}>
-      <div className={`${tw.wrap} grid grid-cols-2 items-end gap-10 pt-20 nav:grid-cols-1 m:pt-14`}>
-        <div className="self-center pb-20 nav:pb-0">
-          <h2 className="text-balance font-head text-[clamp(38px,4.6vw,66px)] font-bold leading-[1.04] tracking-[-.045em] text-ink">{h}</h2>
-          {p && <p className="mt-5 max-w-[460px] text-pretty text-[18px] leading-7 text-ink">{p}</p>}
-          <div className={`${tw.ctaRow} mt-8 gap-x-2 [&_a:not([data-btn])]:!text-ink [&_a:not([data-btn])]:!no-underline [&_a:not([data-btn])]:rounded-xl [&_a:not([data-btn])]:bg-white/70 hover:[&_a:not([data-btn])]:bg-white [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:min-h-12 [&_a:not([data-btn])]:items-center [&_a:not([data-btn])]:px-4 [&_a:not([data-btn])]:font-medium`}>{cta}{cta2}</div>
-          {micro && <p className="mt-4 text-[14px] font-medium text-ink">{micro}</p>}
-        </div>
-        <div className="-mr-10 m:-mx-3"><Desk /></div>
+    <section className="band bg-alt text-center text-ink" data-hide-sticky={hide ? '' : undefined}>
+      <div className={`${tw.wrap} pb-4 pt-12 m:pt-10`}>
+        <h2 className="mx-auto max-w-[900px] text-balance font-head text-[clamp(32px,3.7vw,56px)] font-medium leading-[1.06] tracking-[-.035em] text-ink">{h}</h2>
+        {p && <p className="mx-auto mt-2.5 max-w-[720px] text-balance text-[17px] leading-7 text-ink">{p}</p>}
+        <div className={`${tw.ctaRow} mt-5 justify-center gap-x-3 [&_a:not([data-btn])]:!text-ink [&_a:not([data-btn])]:!no-underline [&_a:not([data-btn])]:rounded-full [&_a:not([data-btn])]:border [&_a:not([data-btn])]:border-ink [&_a:not([data-btn])]:bg-white/60 hover:[&_a:not([data-btn])]:bg-white [&_a:not([data-btn])]:inline-flex [&_a:not([data-btn])]:min-h-12 [&_a:not([data-btn])]:items-center [&_a:not([data-btn])]:px-6 [&_a:not([data-btn])]:font-medium`}>{cta}{cta2}</div>
+        {micro && <p className="mt-4 text-[14px] font-medium text-ink">{micro}</p>}
       </div>
     </section>
   );
@@ -190,7 +186,7 @@ export type AppShotName = keyof typeof APP_SHOTS;
 export function AppShot({ shot, className = '' }: { shot: AppShotName; className?: string }) {
   const [w, h] = shot === 'ctc-score' ? [1400, 667] : [1600, 1050];
   // eslint-disable-next-line @next/next/no-img-element -- static export; screenshots are pre-compressed webp
-  return <img src={`/images/app/${shot}.webp`} alt={APP_SHOTS[shot]} width={w} height={h} loading="lazy" decoding="async" data-win="" data-shot="" className={`block h-auto w-full rounded-xl border border-line/60 bg-s1 ${className}`} />;
+  return <img src={`/images/app/${shot}.webp`} alt={APP_SHOTS[shot]} width={w} height={h} loading="lazy" decoding="async" data-win="" data-shot="" className={`block h-auto w-full rounded-xl border border-line bg-s1 ${className}`} />;
 }
 export const PracticeWin = ({ shot = 'question' }: { shot?: AppShotName } & Record<string, unknown>) => <AppShot shot={shot} />;
 export const CodeWin = () => <AppShot shot="coding" />;
@@ -232,7 +228,7 @@ export function PrepDeskWin() {
   const n = PREP_DESK.length;
   const chip = 'rounded px-1.5 py-0.5 text-[12px] font-semibold leading-none';
   return (
-    <div className="block w-full overflow-hidden rounded-xl border border-line/60 bg-s1" data-win="" data-shot="" role="img" aria-label="Prep Desk listing company-wise preparation tracks">
+    <div className="block w-full overflow-hidden rounded-xl border border-line bg-s1" data-win="" data-shot="" role="img" aria-label="Prep Desk listing company-wise preparation tracks">
       <ScaleToFit width={1000}>
         <div className="flex h-[658px] flex-col bg-[#FCFBFF] px-6 py-5">
           <p className="font-head text-[26px] font-bold tracking-[-.01em] text-ink">Prep Desk</p>
