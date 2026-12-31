@@ -45,7 +45,8 @@ export default function Header({ progress }: { progress?: boolean }) {
   const path = usePathname() || ROUTES.home;
   const act = active(path);
   const isCol = act === 'col';
-  const home = path === ROUTES.home; // there the menu lies on the full-screen hero
+  const home = path === ROUTES.home;
+  const over = home || path === ROUTES.colleges; // there the menu lies on the violet hero
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -107,7 +108,7 @@ export default function Header({ progress }: { progress?: boolean }) {
           </button>
         </div>
       )}
-      <header className={`hdr sticky top-0 z-40 border-b [transition:border-color_var(--t-med),box-shadow_var(--t-med),background-color_var(--t-med)] ${scrolled ? 'border-b-line' : 'border-transparent'} ${home && !scrolled ? 'bg-transparent' : act === 'download' && !scrolled ? 'bg-alt' : 'bg-[color-mix(in_srgb,var(--bg)_97%,transparent)]'} ${home ? '-mb-[73px] m:-mb-[65px]' : ''}`}>
+      <header className={`hdr sticky top-0 z-40 border-b [transition:border-color_var(--t-med),box-shadow_var(--t-med),background-color_var(--t-med)] ${scrolled ? 'border-b-line' : 'border-transparent'} ${over && !scrolled ? 'bg-transparent' : act === 'download' && !scrolled ? 'bg-alt' : 'bg-[color-mix(in_srgb,var(--bg)_97%,transparent)]'} ${over ? '-mb-[73px] m:-mb-[65px]' : ''}`}>
         {home && <style>{`:root{--bar:${promo ? 36 : 0}px}`}</style>}
         <div className={`${tw.wrap} flex items-center gap-2 h-[72px] m:h-16`}>
           <Link className={`${tw.logo} mr-4 flex-none t:mr-1 nav:mr-auto`} href={ROUTES.home} aria-label="Crack The Campus home"><BrandLogo /></Link>

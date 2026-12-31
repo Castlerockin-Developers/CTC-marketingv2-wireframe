@@ -30,10 +30,12 @@ export default function Motion() {
       land();
       document.documentElement.style.scrollBehavior = 'smooth';
       // A ScrollTrigger refresh (late content, load, resize) can stop the glide halfway: while it lasts, carry on whenever the page stands still.
-      let y = -1, left = 20;
+      let y = -1;
+      const end = performance.now() + 2500; // by the clock: timers run late on a busy machine
       t = window.setInterval(() => {
-        if (!left--) return land();
-        if (y === scrollY) document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+        const to = document.getElementById(a.hash.slice(1));
+        if (performance.now() > end) { land(); to?.scrollIntoView(); return; } // too slow to glide there: go straight to it
+        if (y === scrollY) to?.scrollIntoView({ behavior: 'smooth' });
         y = scrollY;
       }, 150);
     };

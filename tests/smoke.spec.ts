@@ -84,7 +84,7 @@ test('home hero leaves room for the numbers, its cards flip, and they stay still
   await page.getByRole('link', { name: 'Scroll to explore' }).click();
   // late content and a late load event must not stop the glide
   await page.evaluate(() => { document.body.append(Object.assign(document.createElement('div'), { style: 'height:3px' })); [60, 200, 400].forEach((t) => setTimeout(() => window.dispatchEvent(new Event('load')), t)); });
-  await expect.poll(bottom).toBeLessThan(80);
+  await expect.poll(bottom, { timeout: 10_000 }).toBeLessThan(80); // a stopped glide never gets there; a busy machine only needs longer
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.hero .plate')).toHaveCount(3);

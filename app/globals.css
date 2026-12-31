@@ -75,6 +75,11 @@
 :root { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .25 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E") }
 /* home hero (components/HomeAudiences.tsx): stacked in the centre with the cards below; from 1024px the text stands left, the cards right. Type and gaps follow the window's height too, so a short window (a Windows laptop at 125% or 150% scaling) gets the same picture, only smaller. */
 .hero { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:calc(100svh - var(--bar,36px)); background:linear-gradient(to top,var(--bg) 2px,rgb(248 246 255/0) 60%),var(--grain),#CFC5FF } /* matte: one even violet with a fine grain, fading into the page at the foot */
+/* the same matte violet behind the first screen of /colleges/, as wide as the menu above it */
+.hero-tint { padding:clamp(100px,13svh,136px) 0 56px; background:linear-gradient(to top,var(--bg) 2px,rgb(248 246 255/0) 45%),var(--grain),#CFC5FF }
+.hero-wide { max-width:1720px; margin-inline:auto; padding-inline:5.5% }
+@media (max-width:1023px) { .hero-wide { padding-inline:var(--mar) } }
+@media (max-width:767px) { .hero-tint { padding:96px 0 40px } }
 .hero > h1 { font-weight:500; letter-spacing:-.035em }
 .hero > div > a { border-radius:99px }
 @keyframes hero-word { from { opacity:0; transform:translateY(18px); filter:blur(10px) } } /* each headline word sharpens out of a blur */
