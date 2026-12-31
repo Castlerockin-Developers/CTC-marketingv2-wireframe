@@ -130,15 +130,4 @@ export const COLLEGE_INCLUDES: [string, string[]][] = [
   ['For your students', ['Unlimited assessments', 'Unlimited AI learning', 'Contest access', 'Access to job opportunities', 'Internship offers']],
 ];
 
-export type Guide = { slug: string; title: string; summary: string; cat: string; read: string; alt: string; planned?: boolean; cover?: string };
-export const GUIDES: Guide[] = [
-  { slug: 'capgemini-game-based-aptitude-test', title: 'Capgemini game-based aptitude test: what it is and how to prepare', summary: 'What the Capgemini game-based aptitude test is, what each game measures, how scoring usually works and a 3-week practice plan.', cat: 'Company guides', read: '7 min read', alt: 'Laptop on a study desk showing company prep tiles for Infosys, Wipro and Capgemini beside DSA and system design books' },
-  { slug: 'what-is-a-proctored-exam', title: 'What is a proctored exam? A student’s guide to online proctored tests', summary: 'What online proctored exams are, what they monitor, the rules that trip students up and a checklist to prepare.', cat: 'Assessments', read: '7 min read', alt: 'Laptop on a garden table running an online coding assessment' },
-  { slug: 'time-speed-distance', title: 'Time, speed and distance: shortcuts and a 30-minute practice plan', summary: 'The four formulas that cover most placement questions, and a timed drill to make them automatic.', cat: 'Aptitude', read: '6 min read', alt: 'High-speed train pulling into a station platform below green hills', planned: true },
-  { slug: 'pseudo-code-questions', title: 'Pseudocode questions for placement: how to trace any snippet', summary: 'A three-step tracing method for loops, recursion and bit operations, with worked examples.', cat: 'Coding', read: '8 min read', alt: 'Monitors showing code beside a notebook with a hand-drawn flowchart', planned: true },
-  { slug: 'fresher-resume-format', title: 'Fresher resume format for engineering students (with examples)', summary: 'A one-page layout that passes ATS filters, with project bullet examples for CSE, ECE and Mech.', cat: 'Resume', read: '9 min read', alt: 'Student working on a laptop at a desk in a hostel room', planned: true },
-  { slug: 'hr-interview-questions', title: 'HR interview questions for freshers (with sample answers)', summary: 'The 12 questions that come up most, and how to answer them honestly in under a minute.', cat: 'Interviews', read: '10 min read', alt: 'Interview room with two chairs and a notepad on the table, overlooking a tech park', planned: true },
-  { slug: 'improve-college-placement-record', title: 'How to improve your college’s placement record', summary: 'What placement cells that improved first-round clear rates did differently, term by term.', cat: 'For colleges', read: '8 min read', alt: 'Wide stone steps leading up to a glass-fronted college building', planned: true },
-];
-
-export const POST_SLUG = 'how-to-prepare-for-campus-placement';
+export type Guide = { slug: string; title: string; summary: string; cat: string; read: string; alt: string; planned?: boolean; featured?: boolean; cover?: string };

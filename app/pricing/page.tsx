@@ -27,7 +27,7 @@ export default function Pricing() {
         <section className={`${tw.hero} ${tw.heroCompact} text-center`} style={{ paddingBottom: 40 }}>
           <div className={`${tw.wrap} ${tw.heroWrap} ${tw.enter}`}>
             <h1 className={`${tw.h1} ${tw.heroH1}`}>Simple plans for placement prep</h1>
-            <p className={`${tw.lead} ${tw.heroLead} mx-auto`} style={{ marginTop: 16 }}>Start free. Upgrade for more proctored assessments, advanced courses and placement support. Prices in INR, taxes as applicable.</p>
+            <p className={`${tw.lead} ${tw.heroLead} mx-auto`} style={{ marginTop: 16 }}>Start free. <span className="m:hidden">Upgrade for more proctored assessments, advanced courses and placement support. </span>Prices in INR, taxes as applicable.</p>
             <h2 className={tw.sr}>Plans</h2>
             <PricingPlans />
           </div>

@@ -14,7 +14,7 @@ import { SIGNUP_URL, type Faq } from '@/content/site';
 export type Link2 = [label: string, href: string];
 
 /** Page frame: header, main, footer, the doc's mobile sticky CTA, extra JSON-LD and the closing band. */
-export function Page({ children, sticky = ['Free forever plan', 'No credit card', 'Start practicing free', SIGNUP_URL], band, faq, schema, disclaim }: {
+export function Page({ children, sticky = ['', '', 'Start practicing free', SIGNUP_URL], band, faq, schema, disclaim }: {
   children: ReactNode; sticky?: [string, string, string, string] | null; schema?: object | object[]; disclaim?: string;
   band?: { h: string; p?: string; cta: Link2; link?: Link2; micro?: string };
   faq?: { h: string; items: Faq[]; link?: Link2 };
@@ -89,7 +89,7 @@ export function Steps({ h, p, items, alt, id, cta, aside }: { h: string; p?: Rea
             const [t, d, tag] = typeof s === 'string' ? [s, '', ''] : s;
             return (
               <li key={t} className="grid grid-cols-[88px_1fr] items-baseline gap-4 border-t border-line py-8 m:grid-cols-[56px_1fr] m:py-6">
-                <span className="font-head text-[44px] font-extrabold leading-none tracking-[-.03em] text-[#C4B9F6] m:text-[32px]" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                <span className="font-head text-[44px] font-extrabold leading-none tracking-[-.03em] text-line-2 m:text-[32px]" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
                 <div>{tag && <p className="mb-1.5 text-[13px] font-medium text-muted">{tag}</p>}<h3 className={tw.h3s}>{t}</h3>{d && <p className="mt-2 text-[17px] leading-7 text-body">{d}</p>}</div>
               </li>
             );

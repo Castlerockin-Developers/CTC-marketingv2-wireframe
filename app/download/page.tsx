@@ -7,8 +7,6 @@ import { SITE_URL } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
 // Content doc §3.7 Download. Installer links come from the published update feed.
-// Always read the live feed — OpenNext ISR on Cloudflare was stuck serving STALE 2.0.2.
-export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: { absolute: 'Download the CTC Desktop App (Windows, macOS, Linux)' },

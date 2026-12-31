@@ -10,16 +10,16 @@
   --ink:#1C1641; --body:#292065; --muted:#3B2E8A;
   --act:#4938B2; --act-h:#3B2E8A; --act-p:#292065; --link-c:#4938B2;
   --lav:#A294F9; --lav-h:#BCB2FA; /* --lav is 2.4:1 on light surfaces: decorative or dark-background text only */
-  --err-bg:#FDECEA; --ok-bg:#E7F6EC; --code:#0B0B0F;
-  --alt:#ECE9FE; --tint:#ECE9FE; --tint2:#D9D4FC; --line:#D9D4FC; --line2:#BCB2FA; --line-ui:#7765EC; /* lavender palette */
-  --l50:#F7F5FE; --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
+  --err-bg:#FDECEA; --ok-bg:#E9E4FF; --code:#0B0B0F;
+  --alt:#ECE7FE; --tint:#ECE7FE; --tint2:#DAD3FB; --line:#DAD3FB; --line2:#BDB1F8; --line-ui:#7765EC; /* lavender palette */
+  --l50:#F8F6FF; --l100:var(--tint); --l200:var(--line); --l300:var(--line2); --l400:var(--lav);
   --l500:var(--line-ui); --l700:var(--muted); --l800:var(--act-h); --l900:var(--body); --l950:var(--ink);
   --p300:var(--act); --p600:var(--lav); --p700:var(--lav);
-  --ok:#067647; --err:#B42318;
-  --bg:#F7F5FE; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
+  --ok:#4938B2; --err:#B42318;
+  --bg:#F8F6FF; --s1:#FFFFFF; --s2:var(--alt); --bd:var(--line); --bd2:var(--line2);
   --tx:var(--ink); --tx2:var(--body); --tx3:var(--muted);
-  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#D9D4FC;
-  --f-head:var(--font-head),'Plus Jakarta Sans',system-ui,sans-serif;
+  --link:var(--link-c); --eyebrow:var(--muted); --focus:var(--act); --ph:var(--alt); --ph2:#DAD3FB;
+  --f-head:var(--font-head),'Outfit',system-ui,sans-serif;
   --f-body:var(--font-inter),'Inter',system-ui,sans-serif;
   --f-mono:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;
   --sh-1:0 1px 2px rgba(28,22,65,.04),0 2px 8px rgba(28,22,65,.04);
@@ -35,12 +35,22 @@
   --fs-h3s:22px; --lh-h3s:30px; --fs-h4:20px; --lh-h4:28px;
   --fs-lead:19px; --lh-lead:30px; --fs-body:17px; --lh-body:28px; --fs-sm:15px; --lh-sm:24px;
   --sec:102px; --gut:24px; --mar:40px;
+  /* the hero's look, carried down every page: accent, dark panels, glow behind product shots */
+  --pop:#CFC5FF; --panel:#33278F;
+  --glow:radial-gradient(90% 120% at 0% 0%,#CFC4FF 0%,transparent 58%),radial-gradient(80% 110% at 100% 100%,#D5CBFF 0%,transparent 62%),linear-gradient(135deg,#ECE7FE,#F8F6FF);
 }
 @media (max-width:1279px) {
   :root, .site, .light { --mar:32px; --sec:80px }
 }
+/* short windows (Windows laptops at 125% or 150% display scaling): smaller type and gaps, so a section still fits the screen */
+@media (min-width:1024px) and (max-height:760px) {
+  :root, .site, .light { --fs-display:clamp(34px,3.5vw,52px); --fs-h1:clamp(32px,3.1vw,46px); --fs-h2:clamp(28px,2.6vw,38px); --fs-h3:clamp(20px,1.7vw,24px);
+    --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px; --sec:72px }
+}
 @media (max-width:767px) {
-  :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:17px; --lh-lead:27px; --fs-body:16px; --lh-body:26px;
+  :root, .site, .light { --fs-h3s:20px; --lh-h3s:28px; --fs-h4:18px; --lh-h4:26px; --fs-lead:16px; --lh-lead:26px; --fs-body:16px; --lh-body:26px;
+    /* phones: smaller titles so they stay within 2-3 lines; both meet the fluid size above at 767px */
+    --fs-h1:clamp(25px,11.9px + 3.93vw,42px); --fs-h2:clamp(23px,13.6px + 3vw,37px);
     --sec:56px; --gut:16px; --mar:20px }
 }
 
@@ -61,19 +71,120 @@
   :where(.site article p a:hover, .site article li a:hover) { text-decoration-thickness:2px }
 }
 
+/* fine paper grain for matte surfaces */
+:root { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .25 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E") }
+/* home hero (components/HomeAudiences.tsx): stacked in the centre with the cards below; from 1024px the text stands left, the cards right. Type and gaps follow the window's height too, so a short window (a Windows laptop at 125% or 150% scaling) gets the same picture, only smaller. */
+.hero { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:calc(100svh - var(--bar,36px)); background:linear-gradient(to top,var(--bg) 2px,rgb(248 246 255/0) 60%),var(--grain),#CFC5FF } /* matte: one even violet with a fine grain, fading into the page at the foot */
+/* the same matte violet behind the first screen of /colleges/, as wide as the menu above it */
+.hero-tint { padding:clamp(100px,13svh,136px) 0 56px; background:linear-gradient(to top,var(--bg) 2px,rgb(248 246 255/0) 45%),var(--grain),#CFC5FF }
+.hero-wide { max-width:1720px; margin-inline:auto; padding-inline:5.5% }
+@media (max-width:1023px) { .hero-wide { padding-inline:var(--mar) } }
+@media (max-width:767px) { .hero-tint { padding:96px 0 40px } }
+.hero > h1 { font-weight:500; letter-spacing:-.035em }
+.hero > div > a { border-radius:99px }
+@keyframes hero-word { from { opacity:0; transform:translateY(18px); filter:blur(10px) } } /* each headline word sharpens out of a blur */
+@media (prefers-reduced-motion:no-preference) { .hero-word { animation:hero-word 1s cubic-bezier(.165,.84,.44,1) backwards } }
+@media (max-width:1023px) { .hero { justify-content:center; padding:125px 5.5% 114px } .hero > h1 { font-size:clamp(44px,8.2vw,84px) } .hero > p { max-width:600px } .hero > div { justify-content:center } }
+@media (max-width:767px) { .hero { padding:84px 16px 114px } .hero > h1 { font-size:min(52px,calc((100vw - 32px)/8.7)) } } /* the first line, two words, runs the width of a phone */
+@media (min-width:1024px) {
+  .hero { justify-content:flex-start; align-items:flex-start; text-align:left; min-height:calc(100svh - var(--bar,36px) - 138px); padding:clamp(82px,12svh,150px) 5.5% clamp(20px,4svh,44px) } /* leaves 138px: the trust line and the top half of the ticket under it, cut just below the figures */
+  .hero > a { bottom:clamp(20px,4svh,44px); flex-direction:row; gap:10px } .hero > a > span { width:28px; height:28px } .hero > a svg { width:16px; height:16px }
+  .trust { padding-top:4px } .trust dl { margin-top:14px } .trust dl > div { padding-block:26px }
+  .hero > h1 { margin-top:clamp(8px,4.8svh,64px); font-size:clamp(46px,min(6.4vw,15svh),150px); line-height:1.02 }
+  .hero > p { max-width:46vw; margin-top:clamp(12px,4.2svh,52px); font-size:clamp(15px,min(3svh,1.7vw),32px) }
+  .hero > div { max-width:46vw; margin-top:clamp(16px,5.2svh,64px); gap:10px }
+}
+@media (min-width:1024px) and (max-width:1199px) { .hero > div { flex-wrap:nowrap; gap:8px } .hero > div > a { padding-inline:13px; font-size:14px; white-space:nowrap } }
+/* a laptop window with the browser's bars: tighter, so the figures under the hero are never cut through */
+@media (min-width:1024px) and (max-height:880px) { .hero { padding-bottom:3.4svh } .hero > a { bottom:3.4svh } .hero > h1 { margin-top:4.4svh } .hero > p { margin-top:3.9svh } .hero > div { margin-top:4.8svh } }
+@media (max-width:1023px) and (max-height:720px) { .hero > a { bottom:12px } }
+@media (min-width:1024px) and (max-height:760px) { .hero > div > a { min-height:40px; padding-block:8px; font-size:14px } }
+@media (min-width:1024px) and (max-height:660px) { .hero { padding-top:82px } .hero > h1 { margin-top:2svh; font-size:min(6.4vw,13.2svh) } .hero > p { margin-top:2.2svh } .hero > div { margin-top:2.6svh } } /* 1366x768 with the browser's bars */
+@media (min-width:1024px) and (max-height:600px) { .trust dl { margin-top:8px } .trust dl > div { padding-block:18px } .trust dd { font-size:40px } }
+@media (min-width:1024px) and (max-height:560px) { .trust dl > div { padding-top:42px } }
+@media (min-width:1024px) and (max-height:560px) { .hero { padding-top:74px } .hero > h1 { margin-top:10px; font-size:min(6.4vw,13svh) } .hero > :is(p,div) { margin-top:10px } } /* 1366x768 at 125% */
+
+/* the three ID cards (components/HeroCards.tsx). --s is the centre card's height; --side, --z and --late are set on each card. In the column under the buttons; from 1024px on the right. */
+.idc { --s:min(132px,42vw); --gap:.66; position:relative; z-index:-1; flex:none; width:0; height:var(--s); margin-top:30px; pointer-events:none }
+@media (min-width:768px) { .idc { --s:clamp(186px,26svh,340px) } }
+@media (min-width:1024px) { .idc { --s:min(18.2vw,52svh); --gap:.64; position:absolute; left:calc(94.5% - var(--s)*.912); top:calc(50% + 6px - var(--s)/2); margin:0 } }
+.idc-c { --h:calc(var(--s)*var(--z)); --w:calc(var(--h)*5/7); position:absolute; width:var(--w); height:var(--h); left:calc(var(--side)*var(--gap)*var(--s) - var(--w)/2); top:calc((var(--s) - var(--h))/2) }
+.idc-c > *, .idc-f { position:absolute; inset:0; display:block; border-radius:calc(var(--w)*.088) }
+.idc-s { inset:8%; box-shadow:calc(var(--h)*.03) calc(var(--h)*.07) calc(var(--h)*.12) calc(var(--h)*.06) rgb(42 31 120/.34) } /* smaller than the card, so its empty middle never shows beside a tilted one */
+.plate { transform-style:preserve-3d; transform:perspective(calc(var(--w)*3.2)) rotateY(180deg) } /* a still picture (reduced motion) shows PLACED */
+.idc-f { overflow:hidden; background:#fff } /* the sides swap by opacity while the card is edge-on: Safari ignores backface-visibility here */
+.idc-f:first-child { opacity:0 }
+.idc-f + .idc-f { transform:rotateY(180deg) }
+.idc-f::after { content:""; position:absolute; inset:0; background:rgb(26 16 80); opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .plate { animation:idc-flip 8.4s cubic-bezier(.83,0,.17,1) var(--late) infinite backwards }
+  .idc-s { animation:idc-thin 8.4s var(--late) infinite backwards }
+  .idc-f { animation:idc-swap 8.4s step-end var(--late) infinite backwards }
+  .idc-f + .idc-f { animation-name:idc-swap2 }
+  .idc-f::after { animation:idc-dim 8.4s var(--late) infinite backwards }
+}
+/* one flip to PLACED (2.4s to 3.8s) and one back (6.4s to 7.8s); the shadow narrows and the face darkens while a card is edge-on */
+@keyframes idc-flip { 0%,28.57% { transform:perspective(calc(var(--w)*3.2)) rotateY(0) } 45.24%,76.19% { transform:perspective(calc(var(--w)*3.2)) rotateY(180deg) } 92.86%,to { transform:perspective(calc(var(--w)*3.2)) rotateY(360deg) } }
+@keyframes idc-swap { 0%,84.52% { opacity:1 } 36.9% { opacity:0 } }
+@keyframes idc-swap2 { 0%,84.52% { opacity:0 } 36.9% { opacity:1 } }
+@keyframes idc-thin { 0%,28.57%,76.19% { transform:none; animation-timing-function:cubic-bezier(.64,0,.78,0) } 36.9%,84.52% { transform:scaleX(.04); animation-timing-function:cubic-bezier(.22,1,.36,1) } 45.24%,92.86%,to { transform:none } }
+@keyframes idc-dim { 0%,28.57%,76.19% { opacity:0; animation-timing-function:cubic-bezier(.64,0,.78,0) } 36.9%,84.52% { opacity:.34; animation-timing-function:cubic-bezier(.22,1,.36,1) } 45.24%,92.86%,to { opacity:0 } }
+
+/* ---------- first day at work: the drawings (components/scenes.tsx) and the paper shapes of the home page ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  .dk-draw { animation:dk-draw 6s var(--ease-out) infinite backwards }
+  .dk-fade { animation:dk-fade 6s ease infinite backwards }
+  .dk-pencil { animation:dk-pencil 6s ease-in-out infinite }
+  .dk-pen { animation:dk-pen 6s ease-in-out infinite }
+  .dk-blink { animation:dk-blink 1.6s steps(2,jump-none) infinite }
+  .dk-clock { animation:dk-clock 10s linear infinite }
+  .dk-scan { animation:dk-scan 2.4s ease-in-out infinite alternate }
+  .dk-needle { animation:dk-needle 6s cubic-bezier(.3,1.4,.5,1) infinite backwards }
+  .dk-stamp { transform-box:fill-box; transform-origin:center; animation:dk-stamp 6s var(--ease-out) infinite backwards }
+}
+/* light mode (components/lite.ts): a drawing's many moving parts rest in their finished state and the GPU moves the whole picture instead */
+html[data-lite] [class*="dk-"] { animation:none }
+html[data-lite] svg:has([class*="dk-"]) { animation:lite-float 4.5s ease-in-out infinite alternate; will-change:transform }
+@keyframes lite-float { from { transform:translateY(7px) } to { transform:translateY(-7px) } }
+.dk-needle { transform:rotate(36deg) }
+@keyframes dk-draw { 0%,10% { stroke-dashoffset:100 } 38%,94% { stroke-dashoffset:0; opacity:1 } 100% { stroke-dashoffset:0; opacity:0 } }
+@keyframes dk-fade { 0%,10%,100% { opacity:0 } 24%,94% { opacity:1 } }
+@keyframes dk-pencil { 0%,10% { transform:translate(-26px,16px) } 20% { transform:translate(-14px,28px) } 36% { transform:translate(12px,-6px) } 50%,100% { transform:translate(34px,26px) } }
+@keyframes dk-pen { 0%,10% { transform:translate(-152px,30px) } 38% { transform:none } 52%,90% { transform:translate(30px,-14px) } 100% { transform:translate(-152px,30px) } }
+@keyframes dk-blink { to { opacity:.2 } }
+@keyframes dk-clock { to { stroke-dashoffset:100 } }
+@keyframes dk-scan { to { transform:translateY(58px) } }
+@keyframes dk-needle { 0%,6% { transform:rotate(-90deg) } 30%,94% { transform:rotate(36deg) } 100% { transform:rotate(-90deg) } }
+@keyframes dk-stamp { 0%,34% { opacity:0; transform:scale(1.8) } 40%,94% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+
+/* ticket: half circles punched where the stubs tear */
+/* index card rules */
+.dk-ticket { filter:drop-shadow(0 16px 28px rgb(42 31 120 / .14)) }
+.dk-ticket > div { background:radial-gradient(circle 13px at 0 0,transparent 98%,#fff) top left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 0,transparent 98%,#fff) top right / 51% 51% no-repeat,radial-gradient(circle 13px at 0 100%,transparent 98%,#fff) bottom left / 51% 51% no-repeat,radial-gradient(circle 13px at 100% 100%,transparent 98%,#fff) bottom right / 51% 51% no-repeat }
+.foot { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(var(--alt) 100px,#2A1F78 300px) }
+.foot > img { position:absolute; z-index:-1; top:0; left:50%; width:max(100%,760px); max-width:none; height:auto; transform:translateX(-50%); mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent) } /* the painting lies behind the whole footer */
+.foot-scene { height:clamp(200px,19.5vw,380px) } /* keeps the campus itself free of text */
+.foot-dark { background:linear-gradient(rgb(42 31 120/0),rgb(42 31 120/.5) 56px); --ink:#fff; --l950:#fff; --l900:#EDE8FF; --l700:#E4DDFF; --l500:#A294F9; --l200:rgb(255 255 255/.18); --line2:rgb(255 255 255/.4); --s1:rgb(255 255 255/.1); --alt:rgb(255 255 255/.2); --tint:rgb(255 255 255/.25); --tx3:#CFC5FF; --act:#CFC5FF; --body:#fff; --focus:#fff; --err:#FFC9C4; --ok:#fff }
+
+main:has(.hero) { --sec:clamp(48px,5.4vw,78px) }
+#faq:has(+ .band) { padding-bottom:36px } #faq + .band > div { padding-top:0 }
+@media (max-width:767px) { body:has(.band + .sticky-cta) .foot { margin-top:-72px } } /* the sticky button is hidden here: the campus takes its empty slot */
+.band { position:relative } .band::after { content:""; position:absolute; inset:100% 0 auto; height:90px; background:var(--alt) } /* phones: tints the sticky bar's empty slot, so band and campus meet */
+
+/* the hero's matte colour, reused by every large panel on the home page: .wash pale, .wash-dark deep */
+.wash { background:var(--grain),#E0D8FF }
+.wash-dark { background:var(--grain),#3D2E9E }
+
 /* ---------- motion primitives (components/Motion.tsx) ---------- */
 /* Blur headings wait (hidden) for Motion.tsx to split them; reduced-motion users never hide them, and no-JS shows them after 2.5s.
    Pure CSS on purpose: an inline <head> script got swapped for an extension's injected <script> during hydration. */
 @media (prefers-reduced-motion:no-preference) {
-  :is([data-blur], main h1, main h2):not(article *, form *, .is-split) { visibility:hidden; animation:show-anyway 0s 2.5s forwards } /* safety net if JS never runs */
+  :is([data-blur], main h1, main h2):not(article *, form *, .is-split, [data-now]) { visibility:hidden; animation:show-anyway 0s 2.5s forwards } /* safety net if JS never runs */
 }
 @keyframes show-anyway { to { visibility:visible } }
 
-/* Lenis */
-html.lenis, html.lenis body { height:auto }
-.lenis.lenis-smooth { scroll-behavior:auto !important }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain }
-.lenis.lenis-stopped { overflow:clip }
+html { scrollbar-width:thin; scrollbar-color:var(--line2) var(--bg) } /* Windows always shows the scrollbar: slim and in brand colours */
+html { scroll-padding-top:80px } /* anchors land clear of the sticky menu */
 
 /* No backdrop-filter on fixed/sticky layers: re-blurring the page under them every frame caused scroll jank (77 of ~285 frames dropped). */
 
@@ -85,3 +196,33 @@ html.lenis, html.lenis body { height:auto }
 
 /* GSAP leaves not-yet-scrolled reveals hidden inline; print everything in its final state */
 @media print { [data-reveal], [data-reveal] > *, [data-blur], main h1, main h2 { opacity:1 !important; visibility:visible !important; transform:none !important; filter:none !important } }
+
+/* Top menu (components/Header.tsx): .nv menu items, .dd drop-down, .lg the two logins, .st the start button. The white hover button is ::before. */
+.hdr { --nt:var(--body); --ns:#fff; --nx:var(--act); --np:#fff; --npx:var(--ink); --npm:var(--muted); --npi:var(--act); --nib:var(--tint); --nph:#EFEBFF; --st:var(--act); --stx:#fff }
+.hdr :is(.nv,.lg-a,.st) { position:relative; isolation:isolate; display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; font-size:14px; font-weight:500; text-decoration:none!important; cursor:pointer; color:var(--nt)!important; background:none }
+.hdr :is(.nv,.st)::before { content:''; position:absolute; inset:2px 0; z-index:-1; pointer-events:none }
+.hdr .nv { gap:4px; padding-inline:12px; transition:color var(--t-fast) } .hdr .nv svg { width:16px; height:16px; transition:transform var(--t-fast) }
+.hdr .nv::before { background:var(--ns); opacity:0; transition:opacity var(--t-fast),transform var(--t-fast) }
+.hdr :is(.nv:hover,.nv-g:hover > .nv,.nv-g:focus-within > .nv,.nv[aria-expanded=true],nav:not(:hover) .nv[aria-current]) { --on:1; color:var(--nx)!important }
+.hdr :is(.nv:hover,.nv-g:hover > .nv,.nv-g:focus-within > .nv,.nv[aria-expanded=true],nav:not(:hover) .nv[aria-current])::before { opacity:1; transform:none }
+.hdr :is(.nv-g:hover > .nv,.nv[aria-expanded=true]) svg { transform:rotate(180deg) }
+.hdr .dd { position:absolute; top:calc(100% + 10px); left:-8px; z-index:60; display:grid; gap:4px; padding:14px }
+.hdr .dd::before { content:''; position:absolute; inset:-14px 0 auto; height:14px }
+.hdr .dd::after { content:''; position:absolute; inset:0; z-index:-1; background:var(--np); border-radius:16px; box-shadow:0 18px 44px rgb(20 12 60 / .24) }
+.hdr .dd-i { display:flex; gap:12px; align-items:flex-start; min-height:44px; padding:10px; border-radius:10px; text-decoration:none!important; color:inherit!important; transition:background-color var(--t-fast) } .hdr .dd-i:hover { background:var(--nph) }
+.hdr .dd-ic { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:var(--nib); color:var(--npi) } .hdr .dd-ic svg { width:20px; height:20px }
+.hdr .dd-i b { display:block; font-size:15px; line-height:22px; font-weight:600; color:var(--npx) } .hdr .dd-i b + span { display:block; font-size:13px; line-height:19px; color:var(--npm) }
+.hdr .dd-f { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:6px; padding:12px 10px 0; border-top:1px solid color-mix(in srgb,var(--npm) 30%,transparent) } .hdr .dd-f span { color:var(--npm)!important } .hdr .dd-f [data-btn] { background:var(--st)!important; color:var(--stx)!important; border-color:transparent!important }
+.hdr .lg { display:flex; align-items:center; gap:8px } .hdr .lg-a { padding-inline:12px; border-radius:10px; transition:background-color var(--t-fast) } .hdr .lg-a:hover { background:color-mix(in srgb,var(--nt) 12%,transparent) }
+.hdr .st { gap:8px; padding-inline:20px; font-size:15px; font-weight:600; color:var(--stx)!important } .hdr .st::before { background:var(--st); transition:background-color var(--t-fast),transform var(--t-fast),right var(--t-fast) } .hdr .st svg { width:16px; height:16px; transition:transform var(--t-fast) }
+@media (prefers-reduced-motion:no-preference) { .hdr .st:hover svg { transform:translateX(4px) } }
+@media (max-width:1279px) { .hdr .nv { padding-inline:8px } .hdr .lg { gap:4px } .hdr .lg-a { padding-inline:8px } .hdr .st { padding-inline:14px; font-size:14px } .hdr .st svg { display:none } }
+@media (max-width:1023px) { .hdr :is(.lg,.st) { display:none } }
+/* menu items and logins share one hover: a white button with violet text; the row runs the width of the hero */
+@media (min-width:1024px) { .hdr > div:first-of-type { max-width:none; padding-inline:5.5% } }
+.hdr :is(.nv,.lg-a) { padding-top:8px }
+.hdr .lg-a svg { width:18px; height:18px; margin-right:6px }
+.hdr :is(.nv,.lg-a)::before { content:''; position:absolute; inset:6px 0 -2px; z-index:-1; border-radius:10px; background:var(--ns); box-shadow:0 6px 16px rgb(60 44 130 / .2); opacity:0; transform:scale(.92); transition:opacity var(--t-fast),transform var(--t-fast) }
+.hdr .lg-a { transition:color var(--t-fast) } .hdr .lg-a:is(:hover,:focus-visible) { color:var(--nx)!important; background:none } .hdr .lg-a:is(:hover,:focus-visible)::before { opacity:1; transform:none }
+.hdr .st { translate:0 4px } .hdr .st::before { border-radius:99px; box-shadow:0 6px 16px rgb(60 44 130 / .22) }
+.hdr .dd { padding:18px } .hdr .dd::after { border-radius:18px } .hdr .dd-ic { background:#DDD5FF }

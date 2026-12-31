@@ -8,7 +8,10 @@ export default defineConfig({
   projects: [
     { name: 'mobile-sm', use: { viewport: { width: 320, height: 640 } } },
     { name: 'mobile', use: { viewport: { width: 375, height: 800 } } },
+    { name: 'mobile-414', use: { viewport: { width: 414, height: 896 } } },
+    { name: 'mobile-landscape', use: { viewport: { width: 568, height: 320 } } },
     { name: 'tablet', use: { viewport: { width: 768, height: 1024 } } },
+    { name: 'tablet-820', use: { viewport: { width: 820, height: 1180 } } },
     { name: 'laptop-sm', use: { viewport: { width: 1024, height: 768 } } },
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
     { name: 'desktop-lg', use: { viewport: { width: 1920, height: 1080 } } },

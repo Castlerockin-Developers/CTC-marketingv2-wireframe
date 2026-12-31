@@ -38,7 +38,7 @@ export default async function Contest() {
               <Crumb items={[['Home', ROUTES.home], ['Contests', ROUTES.codeNova3], ['Code Nova 3']]} />
               <span className={tw.eyebrow} style={{ color: 'var(--act-h)' }}><span className={tw.dot} style={{ display: 'inline-block', marginRight: 10, verticalAlign: 'middle' }} />Upcoming, registration open</span>
               <h1 className={`${tw.display} ${tw.heroH1}`}>Code Nova 3</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>A monthly Crack The Campus coding contest. Compete with students from other colleges, climb the leaderboard and win rewards that show on your CTC Score profile.</p>
+              <p className={`${tw.lead} ${tw.heroLead}`}>A monthly Crack The Campus coding contest. Compete with students from other colleges<span className="m:hidden">, climb the leaderboard</span> and win rewards<span className="m:hidden"> that show on your CTC Score profile</span>.</p>
               <div style={{ marginTop: 28 }}><Countdown iso={CONTEST.iso} seconds label="Time until Code Nova 3 starts" /></div>
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Register free</Btn>{cal}</div>
               <Micro className={tw.heroMicro} icon="monitor" style={{ marginTop: 16 }}>{CONTEST.date}, {CONTEST.time} IST, {CONTEST.duration}. Desktop app on Windows, macOS or Linux.</Micro>
@@ -62,8 +62,7 @@ export default async function Contest() {
             {[['Elite tier', CONTEST.eliteRanks, 'Premium tech hardware or course scholarships.'], ['Growth tier', CONTEST.growthRanks, 'Exclusive access to premium hiring events.'], ['Participation', 'Everyone who finishes', 'Recognition on your CTC Score profile.']].map(([h, r, p], k) => {
               const ranks = r.startsWith('Ranks ') ? r.slice(6) : '';
               return (
-                <div className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${k === 0 ? 'bg-[#211A4A] text-white' : k === 1 ? 'border border-tint2 bg-tint' : 'border border-line bg-white'}`} key={h}>
-                  {k === 0 && <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(162,148,249,.45),transparent_65%)]" />}
+                <div className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${k === 0 ? 'bg-[var(--panel)] text-white' : k === 1 ? 'border border-tint2 bg-tint' : 'border border-line bg-white'}`} key={h}>
                   <p className={`relative text-[13px] font-medium ${k === 0 ? 'text-lav' : 'text-muted'}`}>{h}</p>
                   <p className={`relative mt-4 font-head font-extrabold leading-none tracking-[-.03em] ${ranks ? 'text-[64px] m:text-[52px]' : 'text-[30px] leading-9'} ${k === 0 ? 'text-white' : 'text-ink'}`}>{ranks || r}</p>
                   {ranks && <p className={`relative mt-2 text-[14px] ${k === 0 ? 'text-white/60' : 'text-muted'}`}>Ranks</p>}

@@ -4,7 +4,7 @@ import { CompanyGrid } from './CompanyGrid';
 import { SIGNUP_URL, NOT_AFFILIATED } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
-// Content doc §3.3 Company prep hub. The doc asks for company names as text here, not logos.
+// Content doc §3.3 Company prep hub. Each card shows the company's mark beside its name.
 // The featured card is random per visit and follows hover (CompanyGrid); its round tags show only while featured.
 // Only Capgemini's rounds come from the content doc; the other tags are placeholders to verify against it.
 const COS: [name: string, body: string, href: string, link: string, tags?: string[]][] = [
@@ -34,8 +34,8 @@ export default function PrepHub() {
         ['Is company prep free?', 'Each company page has a free 10-question sample. Full mocks and section practice are included in the free plan up to its limits and fully in Pro plans.'],
       ] }}
       band={{ h: 'Your next placement test is closer than you think', p: 'Pick your company, try 10 free questions and see where you stand.', cta: ['Take a free sample test', ROUTES.mockTests], link: ['Start practicing free', SIGNUP_URL] }}>
-      <PageBanner art="/images/art/prep.webp" pos="50% 50%" eyebrow="Company prep" h1="Company-wise placement preparation"
-        sub="Each company tests a little differently. Pick yours to see the pattern, try 10 free questions and practice full mocks in test conditions."
+      <PageBanner scene="notebook" eyebrow="Company prep" h1="Company-wise placement preparation"
+        sub={<>Each company tests a little differently. Pick yours<span className="m:hidden"> to see the pattern</span>, try 10 free questions and practice full mocks<span className="m:hidden"> in test conditions</span>.</>}
         cta={['Take a free sample test', ROUTES.mockTests]} link={['Choose your company', '#companies']} crumb={<Crumb items={[['Home', ROUTES.home], ['Company prep']]} />} />
 
       <Sec id="companies">

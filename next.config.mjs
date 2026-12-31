@@ -13,7 +13,8 @@ if (process.env.VERCEL_ENV === 'production' && !process.env.NEXT_PUBLIC_APP_URL)
 // Static export for Vercel / `out/`. OpenNext sets NEXT_PRIVATE_STANDALONE and
 // needs a standalone server build; `output: 'export'` skips that directory and
 // the Cloudflare build then fails looking for pages-manifest.json.
-const staticExport = !process.env.NEXT_PRIVATE_STANDALONE;
+// Dev skips it too: with `output: 'export'`, `next dev` throws "missing param in generateStaticParams" on unknown slugs instead of a 404.
+const staticExport = !process.env.NEXT_PRIVATE_STANDALONE && process.env.NODE_ENV === 'production';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

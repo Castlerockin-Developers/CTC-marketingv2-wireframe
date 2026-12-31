@@ -5,7 +5,7 @@ import { Steps } from '@/components/blocks';
 import { LeadForm, StickyCta, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
-import { ArrowLink, Band, Btn, Card, Checks, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
+import { Band, Btn, Checks, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
@@ -25,20 +25,27 @@ const FIELDS: FieldDef[] = [
   { name: 'role', label: 'Your role', type: 'select', ph: 'Select', optional: true, options: ['TPO', 'HOD', 'Principal', 'Faculty', 'Other'] },
 ];
 
+/** round violet frame around an icon, as on the home page's tabs */
+const ROUND = 'grid size-10 flex-none place-items-center rounded-full bg-act text-white [&_svg]:h-5 [&_svg]:w-5';
+
 export default function Colleges() {
   return (
     <>
       <Header />
       <Main>
-        <section className={`${tw.hero} ${tw.heroCompact}`}>
-          <div className={`${tw.wrap} ${tw.heroWrap} ${heroGrid()} ${tw.enter}`}>
+        <section className="hero-tint relative">
+          <div className={`hero-wide ${heroGrid()} ${tw.enter}`}>
             <div>
-              <span className={tw.eyebrow}>For colleges and placement cells</span>
-              <h1 className={`${tw.h1} ${tw.heroH1}`}>Placement management and assessments for colleges</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Run placement-grade proctored exams and see every student’s readiness in one dashboard. Built for placement officers, HODs and faculty.</p>
+              <span className="text-[15px] font-semibold leading-5 text-act">For colleges and placement cells</span>
+              <h1 className={`${tw.h1} ${tw.heroH1} !text-[clamp(32px,3.9vw,68px)] !leading-[1.06]`}>Placement management and assessments for colleges</h1>
+              <p className={`${tw.lead} ${tw.heroLead}`}>Run placement-grade proctored exams and see every student’s readiness in one dashboard.<span className="m:hidden"> Built for placement officers, HODs and faculty.</span></p>
               <div className={`${tw.ctaRow} ${tw.heroCta} !hidden m:!flex`} data-hide-sticky=""><Btn blk href="#demo">Book a 20-minute demo</Btn></div>
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><ArrowLink href="#demo">Ask for a sample readiness report</ArrowLink></div>
-              <Checks className={tw.dOnly} style={{ marginTop: 28 }} items={['Proctored internal exams in a secure desktop app', 'Readiness by student, batch and department', 'Curriculum-linked practice with a 24/7 AI tutor']} />
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn kind="s" href="#demo" className="m:w-full">Ask for a sample readiness report <Icon name="arrow" /></Btn></div>
+              <ul className="mt-6 grid max-w-[720px] list-none grid-cols-3 gap-3 nav:grid-cols-1 m:!hidden">
+                {[['shield', 'Proctored internal exams in a secure desktop app'], ['chart', 'Readiness by student, batch and department'], ['book', 'Curriculum-linked practice with a 24/7 AI tutor']].map(([ic, t]) => (
+                  <li key={ic} className="rounded-[18px] border border-white/80 bg-white/60 p-4 text-[14px] font-medium leading-5 text-ink nav:flex nav:items-center nav:gap-3"><span className={`${ROUND} mb-3 nav:mb-0`}><Icon name={ic} /></span>{t}</li>
+                ))}
+              </ul>
               <div className={tw.mOnly} style={{ marginTop: 32 }}><Shot alt="Admin dashboard showing placement readiness by department"><DashWin /></Shot></div>
             </div>
             <div id="demo" data-hide-sticky="">
@@ -55,8 +62,8 @@ export default function Colleges() {
         <Sec>
           <Head h="Built for the people who own placement results" />
           <div className={`${tw.cols} ${tw.c3}`} data-reveal="kids">
-            {[['Placement officers (TPOs)', 'Track readiness across batches and run drive-style assessments.', 'target'], ['HODs and faculty', 'See department progress and set practice that matches your syllabus.', 'users'], ['Principals and management', 'Get clear reports for reviews and accreditation conversations.', 'chart']].map(([h, p], k) => (
-              <Card key={h} kicker={String(k + 1).padStart(2, '0')} title={h}>{p}</Card>
+            {[['Placement officers (TPOs)', 'Track readiness across batches and run drive-style assessments.', 'target'], ['HODs and faculty', 'See department progress and set practice that matches your syllabus.', 'users'], ['Principals and management', 'Get clear reports for reviews and accreditation conversations.', 'chart']].map(([h, p, ic]) => (
+              <article key={h} className="wash rounded-[24px] p-7 m:p-6"><span className={ROUND}><Icon name={ic} /></span><h3 className={`${tw.h3s} mb-2 mt-6`}>{h}</h3><p className="text-body">{p}</p></article>
             ))}
           </div>
         </Sec>
@@ -128,7 +135,7 @@ export default function Colleges() {
         <Band h="See your students’ readiness before the next drive." p="A 20-minute demo with your own use case. No commitment." cta={<Btn href="#demo">Book a demo</Btn>} cta2={<Link href={ROUTES.contact}>Talk to our team</Link>} />
       </Main>
       <Footer />
-      <StickyCta title="20-minute demo" sub="Free, no commitment" cta="Book a demo" href="#demo" />
+      <StickyCta cta="Book a demo" href="#demo" />
     </>
   );
 }

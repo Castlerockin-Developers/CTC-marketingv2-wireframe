@@ -24,7 +24,7 @@ export default function Coding() {
       band={{ h: 'Write working code under a timer', p: 'Start with a free foundation problem, then take a timed coding mock in the desktop app.', cta: ['Solve a free coding problem', SIGNUP_URL] }}
       sticky={['Coding practice', 'Foundation problems free', 'Start', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Coding']]} h1="Coding practice for placements"
-        sub="Placement coding rounds reward correct, working code under a timer. Practice the problem types companies use, in the language you’ll actually write in."
+        sub={<><span className="m:hidden">Placement coding rounds reward correct, working code under a timer. </span>Practice the problem types companies use, in the language you’ll actually write in.</>}
         cta={['Solve a free coding problem', SIGNUP_URL]} link={['Choose your track', '#tracks']}
         visual={<CodeWin />} />
 

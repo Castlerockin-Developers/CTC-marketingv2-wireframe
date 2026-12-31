@@ -32,7 +32,7 @@ export default function Aptitude() {
       band={{ h: 'Find your weak topics in one sitting', p: 'Take a full aptitude mock, then fix one topic a day.', cta: ['Take a free aptitude mock', SIGNUP_URL], link: ['Aptitude & Reasoning course', ROUTES.course('aptitude-reasoning')] }}
       sticky={['Aptitude practice', 'Topic quizzes free', 'Start', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Aptitude']]} h1="Campus placement aptitude test practice"
-        sub="Almost every campus drive starts with an aptitude round. Practice the topics companies test most, learn the shortcuts, then prove your speed in timed mocks."
+        sub={<><span className="m:hidden">Almost every campus drive starts with an aptitude round. </span>Practice the topics companies test most, learn the shortcuts, then prove your speed in timed mocks.</>}
         cta={['Take a free aptitude mock', SIGNUP_URL]} link={['Browse topics', '#topics']}
         visual={<PracticeWin label="Web app, aptitude" tags={['Quant', 'Time and work']} q="A can finish a job in 12 days and B in 18 days. Together, how many days?" opts={['7.2 days', '7.5 days', '8 days']} sel={0} />} />
 

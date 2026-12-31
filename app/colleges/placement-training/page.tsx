@@ -24,7 +24,7 @@ export default function PlacementTraining() {
       ] }}
       band={collegeBand('Run CRT for every batch, and see who’s keeping up')}>
       <Hero crumb={collegeCrumb('Placement training')} eyebrow="For colleges" h1="Placement training (CRT) for engineering colleges"
-        sub="Campus recruitment training (CRT) for every batch, without scheduling outside trainers for every topic. Students follow aptitude, coding and company tracks; you track progress by batch."
+        sub={<>Campus recruitment training (CRT) for every batch, without scheduling outside trainers for every topic.<span className="m:hidden"> Students follow aptitude, coding and company tracks; you track progress by batch.</span></>}
         cta={['Book a demo', DEMO]} link={['See a sample training plan', '#plan']}
         visual={<DashWin title="Batch 2026 · 8-week plan" label="Training plan" unit="complete" rows={[['Aptitude & reasoning', 78], ['Verbal', 64], ['Coding foundations', 55], ['Company tracks', 32]]} />} />
 
@@ -47,7 +47,7 @@ export default function PlacementTraining() {
         ['Weeks 2–4', 'Aptitude and coding foundations, assigned by weakness.'],
         ['Weeks 5–6', 'Company tracks for recruiters visiting your campus.'],
         ['Weeks 7–8', 'Two full proctored mock drives, then a readiness review with HODs.'],
-      ]} p="You get batch and department training plans, weekly progress reports, a readiness list before each drive and a faculty workshop at onboarding." />
+      ]} p={<>You get <span className="m:hidden">batch and department </span>training plans, weekly progress reports, a readiness list before each drive and a faculty workshop<span className="m:hidden"> at onboarding</span>.</>} />
 
       <Prose alt h="“We already have CRT trainers.”">
         <p>Keep them. Use Crack The Campus for daily practice, proctored mocks and tracking between sessions, so trainer time goes further.</p>

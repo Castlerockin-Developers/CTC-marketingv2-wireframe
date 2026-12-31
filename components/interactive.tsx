@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './ui';
 import { btn, FORM_NOTE, INP, tw } from './tw';
 import type { Faq as FaqT } from '@/content/site';
@@ -32,7 +32,7 @@ export function Faq({ items, openFirst = true }: { items: (FaqT | [ReactNode, st
 }
 
 /* ---------- Sticky mobile CTA: hidden while any [data-hide-sticky] block is on screen ---------- */
-export function StickyCta({ title, sub, cta, href = '#' }: { title: string; sub: ReactNode; cta: string; href?: string }) {
+export function StickyCta({ title, sub, cta, href = '#' }: { title?: string; sub?: ReactNode; cta: string; href?: string }) {
   const [hide, setHide] = useState(true);
   useEffect(() => {
     const vis = new Set<Element>();
@@ -44,9 +44,9 @@ export function StickyCta({ title, sub, cta, href = '#' }: { title: string; sub:
     return () => io.disconnect();
   }, []);
   return (
-    <div className={`${tw.sticky} ${hide ? 'translate-y-[110%] opacity-0 pointer-events-none' : ''}`} role="region" aria-label="Quick action">
-      <div className={tw.stickyText}><b>{title}</b>{sub}</div>
-      <a className={btn('p', { size: 'min-h-12 px-[18px]' })} data-btn="p" href={href}>{cta}</a>
+    <div className={`sticky-cta ${tw.sticky} ${hide ? 'translate-y-[110%] opacity-0 pointer-events-none' : ''}`} role="region" aria-label="Quick action">
+      {title && <div className={tw.stickyText}><b>{title}</b>{sub}</div>}
+      <a className={`${btn('p', { size: 'min-h-12 px-[18px]' })} ${title ? '' : 'flex-1 justify-center'}`} data-btn="p" href={href}>{cta}</a>
     </div>
   );
 }
@@ -55,7 +55,7 @@ export function StickyCta({ title, sub, cta, href = '#' }: { title: string; sub:
 export function FooterCol({ title, children }: { title: string; children: ReactNode }) {
   const [o, setO] = useState(false);
   return (
-    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-3 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-9 [&_a:hover]:!text-l950 [&_a:hover]:!underline t:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
+    <div className={`m:border-b border-l200 [&_ul]:list-none [&_ul]:mt-2 m:[&_ul]:mt-0 m:[&_ul]:mb-3 [&_a]:!text-l900 [&_a]:!no-underline [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-[30px] [&_a:hover]:!text-l950 [&_a:hover]:!underline t:[&_a]:min-h-11 ${o ? 'm:[&_ul]:block' : 'm:[&_ul]:hidden'}`}>
       <h2><button className="bg-transparent p-0 text-l950 font-body font-semibold text-[14px] leading-5 tracking-[.02em] cursor-default flex justify-between w-full text-left m:min-h-[52px] m:items-center m:cursor-pointer m:text-[15px] [&_svg]:hidden [&_svg]:w-5 [&_svg]:h-5 m:[&_svg]:block m:[&_svg]:transition-transform m:[&_svg]:duration-fast m:aria-expanded:[&_svg]:rotate-180" type="button" aria-expanded={o} onClick={() => setO(!o)}>{title}<Icon name="down" /></button></h2>
       {children}
     </div>
@@ -178,4 +178,34 @@ export function LeadForm({ fields, submit, subject, next, className = '', grid =
       </div>
     </div>
   );
+}
+
+/** Shows one audience's panel, picked by the URL hash (#students, #institutions, #companies); the first key is the default.
+ *  Other hashes (in-page anchors like #faq) leave the panel alone. Without JS the default panel renders. */
+export function AudienceSwitch({ panels }: { panels: Record<string, ReactNode> }) {
+  const keys = Object.keys(panels);
+  const [k, setK] = useState(keys[0]);
+  useEffect(() => {
+    const read = () => { const h = location.hash.slice(1); if (keys.includes(h)) setK(h); else if (!h) setK(keys[0]); };
+    // Clicking a #link that is already in the URL fires no hashchange, so also act on the click itself.
+    // Bubble phase on document, so in-page handlers that stop a click still win.
+    const click = (e: MouseEvent) => {
+      const h = (e.target as Element).closest?.('a[href^="#"]')?.getAttribute('href')?.slice(1);
+      if (!h || !keys.includes(h)) return;
+      if (location.hash !== '#' + h) history.pushState(null, '', '#' + h);
+      setK(h);
+    };
+    read();
+    addEventListener('hashchange', read); addEventListener('popstate', read); document.addEventListener('click', click);
+    return () => { removeEventListener('hashchange', read); removeEventListener('popstate', read); document.removeEventListener('click', click); };
+  }, [keys.join()]); // eslint-disable-line react-hooks/exhaustive-deps -- keys is a fresh array each render
+  // Motion.tsx only splits (and so un-hides) headings present at page load; globals.css hides the rest for 2.5s, so after a switch show them now
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    document.querySelectorAll('[data-blur], main h1, main h2').forEach((el) => el.classList.add('is-split'));
+  }, [k]);
+  // keyed so a switch mounts a fresh panel: the panels are server-rendered markup, and patching one into another in place breaks wherever
+  // Motion.tsx has already split a heading into word spans (the h1 kept the old audience's text)
+  return <Fragment key={k}>{panels[k]}</Fragment>;
 }

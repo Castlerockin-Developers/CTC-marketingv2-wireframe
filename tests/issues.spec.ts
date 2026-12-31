@@ -71,17 +71,19 @@ test('#20 empty case-studies page is hidden from nav, footer and sitemap', async
 
 test('#27 photo CTAs: secondary button and caption have a solid backing', async ({ page }) => {
   await visit(page, '/');
-  const alphas = await page.locator('main section').first().evaluate((s) =>
-    [...s.querySelectorAll('a:not([data-btn]), p.rounded-full')].map((el) => Number((getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [])[3] ?? 1)));
+  const alphas = await page.locator('main section[data-hide-sticky]').last().evaluate((s) =>
+    [...s.querySelectorAll('a:not([data-btn]):not(nav a), p.rounded-full')].map((el) => Number((getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [])[3] ?? 1)));
   expect(alphas.length).toBeGreaterThan(0);
   for (const a of alphas) expect(a).toBeGreaterThanOrEqual(0.5);
 });
 
 // Code review fixes
-test('page still renders when localStorage is blocked', async ({ page }) => {
+test('page still renders when storage is blocked', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
+  await page.addInitScript(() => {
+    for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('blocked', 'SecurityError'); } });
+  });
   await visit(page, '/');
   await expect(page.locator('h1')).toBeVisible();
   await page.getByRole('button', { name: 'Close banner' }).click();
@@ -89,8 +91,22 @@ test('page still renders when localStorage is blocked', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('closed promo banner stays closed while browsing, and a refresh brings it back for good', async ({ page }) => {
+  await visit(page, '/');
+  const x = page.getByRole('button', { name: 'Close banner' });
+  await x.click();
+  await page.locator('footer').getByRole('link', { name: 'About us' }).evaluate((a: HTMLElement) => a.click());
+  await page.waitForURL('**/about/');
+  await expect(page.locator('h1')).toContainText('About');
+  await expect(x).toHaveCount(0);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(x).toBeVisible();
+  await page.waitForTimeout(1500); // it used to show for a moment and then vanish
+  await expect(x).toBeVisible();
+});
+
 test('student promo banner stays off college pages and the Infosys page', async ({ page }) => {
-  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free Infosys mock test' });
+  const promo = page.locator('a[href$="/prep/infosys/#sample"]').filter({ hasText: 'Try a free mock test' });
   await visit(page, '/');
   await expect(promo).toHaveCount(1);
   for (const p of ['/colleges/', '/colleges/demo/', '/prep/infosys/']) { await visit(page, p); await expect(promo).toHaveCount(0); }
@@ -106,4 +122,25 @@ test('buttons keep their shape on keyboard focus', async ({ page }) => {
   expect(r?.visible).toBe(true);
   const unfocused = await page.locator('a[data-btn]', { hasText: r!.el }).first().evaluate((a) => { (a as HTMLElement).blur(); return getComputedStyle(a).borderRadius; });
   expect(r!.radius).toBe(unfocused);
+});
+
+test('Back returns to where the reader was', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, '/');
+  await page.evaluate(() => scrollTo(0, 2500));
+  await page.waitForTimeout(300);
+  await page.locator('footer a[href="/pricing/"], header a[href="/pricing/"]').first().evaluate((a: HTMLElement) => a.click());
+  await expect(page).toHaveURL(/\/pricing\/$/);
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => Math.abs(scrollY - 2500))).toBeLessThan(60);
+});
+
+test('a slow machine switches to light mode, a remembered one starts in it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // every frame reported 40 ms after the last one
+  await page.addInitScript(() => { let t = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => raf(() => f((t += 40))); });
+  await visit(page, '/');
+  await expect(page.locator('html[data-lite]')).toHaveCount(1, { timeout: 10_000 });
+  await page.goto('/pricing/');
+  await expect(page.locator('html[data-lite]')).toHaveCount(1, { timeout: 900 });
 });

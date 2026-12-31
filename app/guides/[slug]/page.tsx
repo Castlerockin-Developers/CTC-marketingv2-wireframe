@@ -2,11 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Article } from '@/components/Article';
 import { getGuides } from '@/lib/cms';
-import { POST_SLUG } from '@/content/site';
 
-// Guide articles from Sanity, plus the ones still written in content/guides.tsx (the first guide keeps its own page at its own path).
+// Guide articles, all from Sanity.
 export const dynamicParams = false;
-export const generateStaticParams = async () => (await getGuides()).posts.filter((p) => p.slug !== POST_SLUG).map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const slugs = (await getGuides()).posts.map((p) => ({ slug: p.slug }));
+  // static export refuses an empty list; when the CMS fallback has no guides, one placeholder path renders the 404 page
+  return slugs.length ? slugs : [{ slug: 'none' }];
+}
 
 type P = { params: Promise<{ slug: string }> };
 const find = async (slug: string) => (await getGuides()).posts.find((p) => p.slug === slug);

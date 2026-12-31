@@ -36,8 +36,9 @@ export default {
       keyframes: {
         enter: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'none' } },
         pop: { from: { opacity: '0', transform: 'scale(.97)' }, to: { opacity: '1', transform: 'none' } },
+        cue: { '0%': { opacity: '0', transform: 'translateY(-9px)' }, '35%, 60%': { opacity: '1', transform: 'none' }, '100%': { opacity: '0', transform: 'translateY(9px)' } }, // home scroll arrow
       },
-      animation: { enter: 'enter .6s var(--ease) both', pop: 'pop var(--t-med) var(--ease)' },
+      animation: { enter: 'enter .6s var(--ease) both', pop: 'pop var(--t-med) var(--ease)', cue: 'cue 1.9s ease-in-out infinite' },
     },
   },
 } satisfies Config;

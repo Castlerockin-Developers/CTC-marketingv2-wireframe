@@ -30,7 +30,7 @@ const PAIRS: [string, string, string, 'normal' | 'large' | 'ui' | 'never' | 'exe
   ['Success text', '#067647', '#FFFFFF', 'normal'], ['Coming soon tag', '#93370D', '#FFF4E5', 'normal'], ['Disabled button', '#8E89A6', '#F1EEFE', 'exempt'],
   ['Focus ring vs white', '#5B44E3', '#FFFFFF', 'ui'], ['Input border vs white', '#8E89A6', '#FFFFFF', 'ui'], ['Lavender as text on white', '#A294F9', '#FFFFFF', 'never'],
 ];
-const TYPE = [['display', 'Homepage H1', 'Plus Jakarta Sans', '56/62', '36/42', '800'], ['h1', 'Inner-page H1', 'Plus Jakarta Sans', '48/56', '32/38', '800'], ['h2', 'Section heading', 'Plus Jakarta Sans', '40/48', '28/34', '700'], ['h3', 'Card / sub-section', 'Plus Jakarta Sans', '28/36', '22/28', '700'], ['h4', 'FAQ question', 'Inter', '20/28', '18/26', '600'], ['eyebrow', 'Overline (sentence case)', 'Inter', '14/20', '14/20', '600'], ['lead', 'Hero / section intro', 'Inter', '20/32', '18/28', '400'], ['body', 'Paragraphs', 'Inter', '17/28', '16/26', '400'], ['caption', 'Legal, meta', 'Inter', '13/20', '13/20', '400'], ['score', 'CTC Score, timers', 'JetBrains Mono', '52–72', '36–52', '500']];
+const TYPE = [['display', 'Homepage H1', 'Outfit', '56/62', '36/42', '800'], ['h1', 'Inner-page H1', 'Outfit', '48/56', '32/38', '800'], ['h2', 'Section heading', 'Outfit', '40/48', '28/34', '700'], ['h3', 'Card / sub-section', 'Outfit', '28/36', '22/28', '700'], ['h4', 'FAQ question', 'Inter', '20/28', '18/26', '600'], ['eyebrow', 'Overline (sentence case)', 'Inter', '14/20', '14/20', '600'], ['lead', 'Hero / section intro', 'Inter', '20/32', '18/28', '400'], ['body', 'Paragraphs', 'Inter', '17/28', '16/26', '400'], ['caption', 'Legal, meta', 'Inter', '13/20', '13/20', '400'], ['score', 'CTC Score, timers', 'JetBrains Mono', '52–72', '36–52', '500']];
 
 const SgSec = ({ eb, h, children, raised }: { eb: string; h: string; children: React.ReactNode; raised?: boolean }) => (
   <section className={`sec ${raised ? 'raised' : ''}`} style={{ padding: '72px 0' }}><div className="wrap"><span className="eyebrow">{eb}</span><h2 className="h2" style={{ margin: '8px 0 28px' }}>{h}</h2>{children}</div></section>
@@ -74,7 +74,7 @@ export default function StyleGuide() {
           </table></div>
         </SgSec>
 
-        <SgSec eb="Typography" h="Plus Jakarta Sans, Inter and JetBrains Mono">
+        <SgSec eb="Typography" h="Outfit, Inter and JetBrains Mono">
           <div className="tablebox" style={{ overflowX: 'auto' }}><table className="lb" style={{ fontSize: 14 }}>
             <thead><tr><th>Token</th><th>Use</th><th>Font</th><th>Desktop px</th><th>Mobile px</th><th>Weight</th></tr></thead>
             <tbody>{TYPE.map((t) => <tr key={t[0]}><td>{t[0]}</td><td style={{ color: 'var(--tx)' }}>{t[1]}</td><td>{t[2]}</td><td className="pts">{t[3]}</td><td className="pts">{t[4]}</td><td>{t[5]}</td></tr>)}</tbody>

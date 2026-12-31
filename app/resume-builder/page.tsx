@@ -39,11 +39,11 @@ export default function ResumeBuilder() {
       band={{ h: 'Your resume, ready before your next drive', p: 'Fill in your projects and skills, take the AI’s suggestions and export.', cta: ['Build my resume free', SIGNUP_URL], micro: '1 AI-powered resume free · No credit card' }}
       sticky={['AI resume builder', '1 resume free', 'Build mine', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Resume builder']]} h1="AI resume builder for freshers"
-        sub="Turn your projects, internships and skills into a clean, ATS-friendly resume in minutes, with AI suggestions written for engineering freshers."
+        sub={<>Turn your projects, internships and skills into a clean, ATS-friendly resume in minutes<span className="m:hidden">, with AI suggestions written for engineering freshers</span>.</>}
         cta={['Build my resume free', SIGNUP_URL]} link={['See an example', '#example']} micro="1 AI-powered resume free · No credit card" visual={<ResumeWin />} />
 
       <Cards h="Built for students with little work experience" cols={3}
-        p="Most resume tools assume years of jobs to list. Freshers have projects, internships, coursework and contests. The builder helps you describe those clearly, in a format applicant tracking systems (ATS) can read."
+        p={<><span className="m:hidden">Most resume tools assume years of jobs to list. </span>Freshers have projects, internships, coursework and contests. The builder helps you describe those clearly<span className="m:hidden">, in a format applicant tracking systems (ATS) can read</span>.</>}
         items={[
           { t: 'ATS-friendly layout', icon: 'file', b: 'Simple structure and standard headings that tracking systems parse correctly.' },
           { t: 'Better bullet points', icon: 'spark', b: 'AI suggestions turn “did a project on X” into clear, specific achievements.' },

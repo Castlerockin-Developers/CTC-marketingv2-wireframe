@@ -1,6 +1,6 @@
 /**
  * One-off: copies the site's local contests, desktop releases and FAQ groups into Sanity, so editors start from what is live.
- * Guides are not imported: their bodies are JSX in content/guides.tsx, and a Sanity guide with the same slug would replace them.
+ * Guides have their own script: scripts/sanity-import-guides.ts.
  * Safe to re-run: fixed document ids + createOrReplace, and Sanity de-duplicates uploaded images.
  *
  *   SANITY_PROJECT_ID=tclremib SANITY_WRITE_TOKEN=<editor token> npx -y tsx scripts/sanity-import.ts

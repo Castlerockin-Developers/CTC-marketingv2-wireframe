@@ -23,7 +23,7 @@ export default function GameBased() {
       band={{ h: 'Play a challenge before your next drive', p: 'Learn one game a day until the rules feel automatic.', cta: ['Play a free challenge', SIGNUP_URL], link: ['Capgemini game practice', ROUTES.companyGame('capgemini')] }}
       sticky={['Game-based aptitude', 'Free to start', 'Play now', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], ['Game-based aptitude']]} h1="Game-based aptitude test practice"
-        sub="More recruiters now use short games instead of reasoning MCQs. Learn how they work and practice them before your next drive."
+        sub={<>More recruiters now use short games instead of reasoning MCQs. Learn how they work<span className="m:hidden"> and practice them</span> before your next drive.</>}
         cta={['Play a free challenge', SIGNUP_URL]} link={['Which companies use games?', '#companies']}
         visual={<DashWin title="Skills, from your last session" label="Game practice" unit="score" rows={[['Memory', 74], ['Attention', 66], ['Pattern recognition', 81], ['Planning', 58], ['Number sense', 70]]} />} />
 

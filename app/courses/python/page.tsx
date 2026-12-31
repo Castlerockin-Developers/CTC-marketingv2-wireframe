@@ -35,7 +35,7 @@ export default function Course() {
               <Crumb items={[['Home', ROUTES.home], ['Courses', ROUTES.courses], ['Python']]} />
               <span className={tw.eyebrow}>CTC Skill Track</span>
               <h1 className={`${tw.h1} ${tw.heroH1}`}>Python for placements</h1>
-              <p className={`${tw.lead} ${tw.heroLead}`}>Python is easy to read and quick to write, which makes it a good choice for timed coding rounds. Go from basics to placement problems with practice after every module.</p>
+              <p className={`${tw.lead} ${tw.heroLead}`}>Python is easy to read and quick to write, which makes it a good choice for timed coding rounds.<span className="m:hidden"> Go from basics to placement problems with practice after every module.</span></p>
               <Chips items={['Beginner', COURSE.duration, `${COURSE.modules} modules`, 'Certificate included']} />
               <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn href={SIGNUP_URL}>Start this course free</Btn><a className={btn('g')} data-btn="g" href="#lesson1">Preview lesson 1</a></div>
             </div>

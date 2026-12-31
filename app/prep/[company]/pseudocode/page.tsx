@@ -33,7 +33,7 @@ export default function Pseudocode() {
       band={{ h: 'Trace ten questions tonight', p: 'A timed quiz with a step-by-step explanation for every answer.', cta: ['Start a timed pseudocode quiz', SIGNUP_URL], link: ['Full Capgemini prep', ROUTES.company('capgemini')] }}
       sticky={['Pseudocode quiz', 'First quiz free', 'Start', SIGNUP_URL]}>
       <Hero crumb={[['Home', ROUTES.home], ['Company prep', ROUTES.prep], ['Capgemini', ROUTES.company('capgemini')], ['Pseudocode']]} h1="Capgemini pseudocode questions"
-        sub="Pseudocode questions look like code but test logic. Learn to trace them line by line and you’ll answer faster than students who try to guess the output."
+        sub={<>Pseudocode questions look like code but test logic. Learn to trace them line by line<span className="m:hidden"> and you’ll answer faster than students who try to guess the output</span>.</>}
         cta={['Start a timed pseudocode quiz', SIGNUP_URL]} link={['See a worked example', '#example']}
         visual={<PracticeWin label="Pseudocode quiz, question 4 of 10" tags={['Pseudocode', 'Loops']} q="x = 5; FOR i = 1 TO 3: x = x + i. What is x?" opts={['11', '8', '9']} sel={0} />} />
 

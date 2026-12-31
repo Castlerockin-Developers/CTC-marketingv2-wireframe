@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from './home';
+import { Contract, Laptop, Notebook, Report } from './scenes';
 import { btn, tw } from './tw';
 import { COMPANIES } from '@/content/site';
 import type { Quote } from '@/content/dummy';
@@ -18,26 +19,13 @@ export function Pill({ href, kind = 'act', children, className = '' }: { href: s
 /** Secondary action: a text link with a sliding arrow (light or on-dark). */
 export function TextLink({ href, children, dark, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium !no-underline ${dark ? 'rounded-xl bg-[rgba(10,24,70,.6)] px-5 !text-white backdrop-blur-md' : '!text-ink'} ${className}`}>
+    <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 rounded-full text-[16px] font-medium !no-underline ${dark ? 'bg-[color-mix(in_srgb,var(--panel)_70%,transparent)] px-5 !text-white backdrop-blur-md' : '!text-ink'} ${className}`}>
       {children}<span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
     </Link>
   );
 }
 
-/** Painted illustration card: image drifts on scroll (data-parallax), content sits on top. */
-export function Art({ src, pos = '50% 50%', className = '', shade = 'bg-[linear-gradient(180deg,rgba(8,16,48,.38),rgba(8,16,48,.05)_40%,rgba(8,16,48,.62))]', children, eager }: { src: string; pos?: string; className?: string; shade?: string; children: ReactNode; eager?: boolean }) {
-  return (
-    <div className={`relative isolate overflow-hidden rounded-[32px] m:rounded-[20px] ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export; art is pre-compressed in public/images/art */}
-      <img src={src} alt="" data-parallax loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async"
-        className="absolute inset-x-0 -top-[8%] -z-10 h-[116%] w-full object-cover" style={{ objectPosition: pos }} />
-      <div className={`absolute inset-0 -z-10 ${shade}`} />
-      {children}
-    </div>
-  );
-}
-
-export const H2 = 'font-head text-h2 font-medium tracking-[-.02em] text-ink';
+export const H2 = 'font-head text-h2 font-medium tracking-[-.03em] text-ink';
 export const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 const placedAt = (q: Quote) => COMPANIES.find((c) => q.meta.includes(`placed at ${c.name}`));
 const scoreIn = (q: Quote) => q.meta.match(/CTC Score ([\d.]+)/)?.[1];
@@ -60,22 +48,27 @@ export function Scorecard({ q }: { q: Quote }) {
   );
 }
 
-export const GLOW = 'rounded-[24px] bg-[radial-gradient(90%_120%_at_0%_0%,#DCD5FF_0%,transparent_55%),radial-gradient(80%_110%_at_100%_100%,#BFE3FF_0%,transparent_60%),linear-gradient(135deg,#EEF0FF,#F4F8FF)]';
+export const GLOW = 'rounded-[24px] [background:var(--glow)]';
 export const GLASS = 'rounded-[24px] border border-white/15 bg-white/[.08] p-8 text-white backdrop-blur-xl m:p-6';
 
-/** Painted page banner for hub pages: eyebrow, H1, one line, one filled button, optional text link. */
-export function PageBanner({ art, pos, eyebrow, h1, sub, cta, link, crumb }: { art: string; pos?: string; eyebrow?: string; h1: string; sub: string; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {
+/** Each hub page's drawing and its ground colour. */
+const BANNERS = { notebook: [Notebook, '#D3C9FF'], laptop: [Laptop, '#CDC1FF'], report: [Report, '#BDB1F8'], contract: [Contract, '#DDD5FF'] } as const;
+
+/** Page banner for hub pages: eyebrow, H1, one line, one filled button and a moving drawing. */
+export function PageBanner({ scene, eyebrow, h1, sub, cta, link, crumb }: { scene: keyof typeof BANNERS; eyebrow?: string; h1: string; sub: ReactNode; cta?: [string, string]; link?: [string, string]; crumb?: ReactNode }) {
+  const [Art, tone] = BANNERS[scene];
   return (
-    <section className="px-4 pt-2 m:px-2" data-hide-sticky>
-      <Art src={art} pos={pos} eager className="flex min-h-[520px] flex-col justify-end m:min-h-[460px]" shade="bg-[linear-gradient(180deg,rgba(8,16,48,.25),rgba(8,16,48,.15)_35%,rgba(8,16,48,.7))]">
-        <div className={`${tw.wrap} w-full pb-14 pt-24 m:pb-10`}>
-          {crumb && <div className="mb-5 text-white/80 [&_a]:!text-white/85 [&_li]:text-white/70">{crumb}</div>}
-          {eyebrow && <p className="text-[15px] font-medium text-white/85">{eyebrow}</p>}
-          <h1 className="mt-3 max-w-[820px] text-balance font-head text-h1 font-bold tracking-[-.02em] text-white [text-shadow:0_2px_24px_rgba(0,10,40,.3)]">{h1}</h1>
-          <p className="mt-5 max-w-[640px] text-lead text-white/90">{sub}</p>
-          {(cta || link) && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">{cta && <Pill href={cta[1]} kind="white">{cta[0]}</Pill>}{link && <TextLink href={link[1]} dark className="rounded-full bg-[rgba(10,24,70,.32)] px-4 backdrop-blur-md">{link[0]}</TextLink>}</div>}
+    <section className="py-14 text-ink m:py-9" style={{ background: tone }} data-hide-sticky>
+      <div className={`${tw.wrap} grid min-h-[380px] grid-cols-[7fr_5fr] items-center gap-16 nav:grid-cols-1 nav:gap-9`}>
+        <div>
+          {crumb && <div className="mb-5 [&_*]:!text-inherit">{crumb}</div>}
+          {eyebrow && <p className="text-[15px] font-medium">{eyebrow}</p>}
+          <h1 className="mt-3 text-balance font-head text-h1 font-bold tracking-[-.035em]">{h1}</h1>
+          <p className="mt-5 max-w-[600px] text-lead">{sub}</p>
+          {(cta || link) && <div className="mt-8 flex flex-wrap items-center gap-3">{cta && <Pill href={cta[1]}>{cta[0]}</Pill>}{link && <Link href={link[1]} className="inline-flex min-h-11 items-center px-3 font-medium !text-inherit !underline underline-offset-4">{link[0]}</Link>}</div>}
         </div>
-      </Art>
+        <div className="mx-auto w-full max-w-[460px]"><Art /></div>
+      </div>
     </section>
   );
 }
