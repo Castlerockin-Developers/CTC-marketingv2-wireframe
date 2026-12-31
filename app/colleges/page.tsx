@@ -5,7 +5,7 @@ import { Steps } from '@/components/blocks';
 import { LeadForm, StickyCta, type FieldDef } from '@/components/interactive';
 import { FaqSec, Main } from '@/components/sections';
 import { card, FORM_CARD, FSUB, heroGrid, split, tw } from '@/components/tw';
-import { ArrowLink, Band, Btn, Checks, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
+import { Band, Btn, Checks, DashWin, Head, Icon, PracticeWin, ProctorWin, Sec, Shot, VaultWin } from '@/components/ui';
 import { COLLEGE_INCLUDES } from '@/content/site';
 import { ROUTES } from '@/content/routes';
 
@@ -40,7 +40,7 @@ export default function Colleges() {
               <h1 className={`${tw.h1} ${tw.heroH1} !text-[clamp(32px,3.9vw,68px)] !leading-[1.06]`}>Placement management and assessments for colleges</h1>
               <p className={`${tw.lead} ${tw.heroLead}`}>Run placement-grade proctored exams and see every student’s readiness in one dashboard.<span className="m:hidden"> Built for placement officers, HODs and faculty.</span></p>
               <div className={`${tw.ctaRow} ${tw.heroCta} !hidden m:!flex`} data-hide-sticky=""><Btn blk href="#demo">Book a 20-minute demo</Btn></div>
-              <div className={`${tw.ctaRow} ${tw.heroCta}`}><ArrowLink href="#demo">Ask for a sample readiness report</ArrowLink></div>
+              <div className={`${tw.ctaRow} ${tw.heroCta}`}><Btn kind="s" href="#demo" className="m:w-full">Ask for a sample readiness report <Icon name="arrow" /></Btn></div>
               <ul className="mt-6 grid max-w-[720px] list-none grid-cols-3 gap-3 nav:grid-cols-1 m:!hidden">
                 {[['shield', 'Proctored internal exams in a secure desktop app'], ['chart', 'Readiness by student, batch and department'], ['book', 'Curriculum-linked practice with a 24/7 AI tutor']].map(([ic, t]) => (
                   <li key={ic} className="rounded-[18px] border border-white/80 bg-white/60 p-4 text-[14px] font-medium leading-5 text-ink nav:flex nav:items-center nav:gap-3"><span className={`${ROUND} mb-3 nav:mb-0`}><Icon name={ic} /></span>{t}</li>
